@@ -88,15 +88,15 @@ def test_the_duration(low, high, length, result):
 
 def test_hashtags_mentions_and_a_phrase_on_a_draft_caption():
     campaign = _campaign(required_hashtags=["clips", "Fun"], required_mentions=["example.co"],
-                         required_text="Clips   Kitty")
-    good = _pre(campaign, caption="Made with clips kitty #CLIPS #fun via @Example.co.")
+                         required_text="Made   with")
+    good = _pre(campaign, caption="Made with vertico #CLIPS #fun via @Example.co.")
     assert {k: good[k][0] for k in ("hashtags", "mentions", "text")} == {
         "hashtags": PASS, "mentions": PASS, "text": PASS}
 
     bad = _pre(campaign, caption="#clipsKitty #fun @example clipskitty")
     assert bad["hashtags"] == (FAIL, "Missing #clips")
     assert bad["mentions"] == (FAIL, "Missing @example.co")
-    assert bad["text"] == (FAIL, "Missing “Clips   Kitty”")
+    assert bad["text"] == (FAIL, "Missing “Made   with”")
 
     blank = _pre(campaign, caption="")
     assert {blank[k][0] for k in ("hashtags", "mentions", "text")} == {UNKNOWN}

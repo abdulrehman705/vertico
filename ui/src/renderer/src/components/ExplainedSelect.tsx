@@ -86,7 +86,7 @@ export default function ExplainedSelect({
         <ul
           role="listbox"
           aria-label={label}
-          className="absolute z-50 mt-1 left-0 w-full min-w-56 max-h-80 overflow-y-auto rounded-lg bg-surface border border-raised shadow-xl p-1"
+          className="absolute z-50 mt-1 left-0 w-full min-w-56 max-h-80 overflow-y-auto rounded-lg bg-surface border border-line shadow-xl p-1"
         >
           {options.map((o, i) => (
             <li

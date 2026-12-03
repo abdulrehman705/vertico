@@ -268,10 +268,10 @@ def test_bad_rules(fields, match):
 
 def test_rules_that_hold():
     out = ok({"min_seconds": 10, "max_seconds": 0, "approval_required": False, "trust_account": True,
-              "review_first": 1, "enabled": 0, "required_text": " Clips Kitty "})
+              "review_first": 1, "enabled": 0, "required_text": " Vertico "})
     assert out["min_seconds"] == 10.0 and out["max_seconds"] == 0.0
     assert (out["approval_required"], out["trust_account"], out["review_first"], out["enabled"]) == (0, 1, 1, 0)
-    assert out["required_text"] == "Clips Kitty"
+    assert out["required_text"] == "Vertico"
 
 
 def test_routing_filters():

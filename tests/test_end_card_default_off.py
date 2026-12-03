@@ -26,7 +26,7 @@ SEEDED = (
     "clips:\r\n"
     "  min_score: 61         # discard candidates scored below this (0-100).\r\n"
     "  captions: true        # burn word-synced captions into the clips\r\n"
-    "  outro: true           # append the 2.9s Clips Kitty end card to each clip.\r\n"
+    "  outro: true           # append the 2.9s Vertico end card to each clip.\r\n"
     "                        # Absent counts as true, so upgrading turns it on.\r\n"
     "\r\n"
     "scoring:\r\n"
@@ -41,7 +41,7 @@ def _installed(monkeypatch, tmp_path, bundled_text: str, user_text: str | None) 
     bundled = tmp_path / "app" / "config" / "settings.yaml"
     bundled.parent.mkdir(parents=True)
     bundled.write_bytes(bundled_text.encode("utf-8"))
-    user = local_appdata / "Clips Studio" / "settings.yaml"
+    user = local_appdata / "Vertico" / "settings.yaml"
     if user_text is not None:
         user.parent.mkdir(parents=True)
         user.write_bytes(user_text.encode("utf-8"))

@@ -13,7 +13,7 @@ export default function SportsNote({ report }: { report: SportReport }): JSX.Ele
     report.replays_grouped > 0 ? `${report.replays_grouped} ${t('replays kept with their moment')}` : ''
   ].filter(Boolean)
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-1.5 text-sm">
+    <div className="border border-line rounded-lg p-3 space-y-1.5 text-sm">
       <p>
         <span className="font-medium text-ink">{report.sport}</span>
         {report.footage === 'sideline' && <span className="text-muted"> · {t('club or phone footage')}</span>}

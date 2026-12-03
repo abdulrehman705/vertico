@@ -1,6 +1,6 @@
 """What the frozen build must and must not contain.
 
-These read clips-studio.spec as text rather than building anything: a real
+These read vertico.spec as text rather than building anything: a real
 build is two and a half hours, so the mistakes worth catching here are the
 ones that only surface in an installed copy, hours later, on someone else's
 machine.
@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SPEC = ROOT / "clips-studio.spec"
+SPEC = ROOT / "vertico.spec"
 SDK = ROOT / "sdk" / "python"
 if str(SDK) not in sys.path:
     sys.path.insert(0, str(SDK))
@@ -27,7 +27,7 @@ if str(SDK) not in sys.path:
 def _excludes() -> list[str]:
     text = SPEC.read_text(encoding="utf-8")
     block = re.search(r"^excludes = \[(.*?)^\]", text, re.S | re.M)
-    assert block, "clips-studio.spec no longer has an excludes list"
+    assert block, "vertico.spec no longer has an excludes list"
     return re.findall(r'"([^"]+)"', block.group(1))
 
 
@@ -148,7 +148,7 @@ def test_pipelines_get_the_whole_standard_library():
     text = SPEC.read_text(encoding="utf-8")
     assert "sys.stdlib_module_names - STDLIB_SKIP" in text
     skip = re.search(r"^STDLIB_SKIP = \{(.*?)^\}", text, re.S | re.M)
-    assert skip, "clips-studio.spec no longer has STDLIB_SKIP"
+    assert skip, "vertico.spec no longer has STDLIB_SKIP"
     skipped = set(re.findall(r'"([^"]+)"', skip.group(1)))
     assert {"tkinter", "_tkinter", "test"} <= skipped
     assert not {"csv", "statistics", "sqlite3", "email", "json", "multiprocessing", "zoneinfo"} & skipped
@@ -165,7 +165,7 @@ def test_script_mode_is_decided_before_the_engine_loads():
 def _stdlib_skip() -> set[str]:
     text = SPEC.read_text(encoding="utf-8")
     skip = re.search(r"^STDLIB_SKIP = \{(.*?)^\}", text, re.S | re.M)
-    assert skip, "clips-studio.spec no longer has STDLIB_SKIP"
+    assert skip, "vertico.spec no longer has STDLIB_SKIP"
     return set(re.findall(r'"([^"]+)"', skip.group(1)))
 
 
@@ -198,7 +198,7 @@ def test_the_build_refuses_another_python():
     build = _build_installer()
     assert APP_PYTHON == (3, 11)
     assert build.python_problem((3, 12, 0)) == (
-        "This build uses Python 3.12, but Clips Kitty's plugins are promised Python 3.11 (APP_PYTHON in "
+        "This build uses Python 3.12, but Vertico's plugins are promised Python 3.11 (APP_PYTHON in "
         "sdk/python/clipskitty_sdk/host.py). Build with 3.11, or change APP_PYTHON and the docs that name it.")
     assert build.python_problem((3, 11, 9)) is None
     assert build.python_problem((3, 11, 0, "final", 0)) is None

@@ -1,4 +1,4 @@
-# Live API probe — Clips Kitty local API (sandbox, 2026-10-06)
+# Live API probe — Vertico local API (sandbox, 2026-10-06)
 
 Repo: /home/user/clips-studio, branch claude/open-platform-w4eh9g. Sandbox: Linux, no GPU, no Ollama,
 FFmpeg 6.1.1 (`ffmpeg -version` → "ffmpeg version 6.1.1-3ubuntu5"), Python 3.13.16 (`python3 --version`).
@@ -16,7 +16,7 @@ Everything written by this probe lives under
   `CLIPS_STUDIO_OLLAMA_HOST` (`main.py:102`) and `CLIPS_STUDIO_DATA_DIR` (`main.py:106-108`), then
   `config["paths"]["data_dir"] = str(resolve_data_dir(config))` (`main.py:110`).
 - `core/paths.py` `resolve_data_dir()`: key is `paths.data_dir`; an absolute path is honoured as-is; a relative
-  path resolves against `_REPO_ROOT` in a checkout (`return _REPO_ROOT / raw`) or `%LOCALAPPDATA%/Clips Studio/<raw>`
+  path resolves against `_REPO_ROOT` in a checkout (`return _REPO_ROOT / raw`) or `%LOCALAPPDATA%/Vertico/<raw>`
   when frozen.
 - `config/settings.yaml:149-150` — `paths:` / `  data_dir: data` (relative → `<repo>/data` in a checkout).
 - `main.py:199-200` — the DB is opened at `<data_dir>/state.db` before the subcommand dispatch; `serve` then does
@@ -78,7 +78,7 @@ substitute built from `server/api.py` route decorators and `docs/API.md`, each c
 `probe/openapi.json` was NOT saved: the server never bound the port (section 3). The following is derived from
 the `@app.<method>("...")` decorators in the modules `create_app()` wires together, so it is the set of routes the
 live `/openapi.json` would enumerate, minus FastAPI's own `/docs`, `/redoc`, `/openapi.json` (enabled by default:
-`app = FastAPI(title="Clips Kitty API", version="0.1")` at `server/api.py:576`; documented at `docs/API.md:62-70`).
+`app = FastAPI(title="Vertico API", version="0.1")` at `server/api.py:576`; documented at `docs/API.md:62-70`).
 
 Wiring (`server/api.py`): `youtube_api.install(` :631, `uploadpost_api.install(` :646,
 `remote_render_service.install(app, config, data_dir)` :659, `woopsocial_api.install(` :666,

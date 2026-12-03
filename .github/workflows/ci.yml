@@ -131,8 +131,8 @@ jobs:
   sdk-windows:
     name: SDK (Windows)
     runs-on: windows-latest
-    # The SDK's own tests on Windows, where Clips Kitty runs, with Clips
-    # Kitty's Python (3.11) and nothing but pytest and PyYAML: the files
+    # The SDK's own tests on Windows, where Vertico runs, with 
+    # Vertico's Python (3.11) and nothing but pytest and PyYAML: the files
     # named tests/test_plugin_sdk_*.py import nothing from the engine
     # (test_plugin_sdk_package.py checks). This runner has no FFmpeg, so the
     # tests that need it skip here and run in the Plugin platform job.

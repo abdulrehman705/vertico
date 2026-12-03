@@ -1,9 +1,9 @@
 # Connected Accounts
 
-Connected Accounts belongs to the **Clips Kitty desktop engine in clips-studio**.
+Connected Accounts belongs to the **Vertico desktop engine in vertico**.
 Twitch is the first provider. Game pipelines and other integrations reuse the
 same connections; they do not implement login or receive OAuth credentials.
-There is no required Clips Kitty cloud account. Existing WoopSocial publishing
+There is no required Vertico cloud account. Existing WoopSocial publishing
 continues to use its own supported API-key workflow, independently of this feature.
 Discord authorization and bot installation are a separate integration effort.
 
@@ -21,7 +21,7 @@ Discord authorization and bot installation are a separate integration effort.
    watching your own channel needs none) and click **Connect Twitch**. Open
    Twitch's official activation page in the system browser and enter the
    displayed code.
-4. Complete consent in the browser. Clips Kitty polls at Twitch's interval and
+4. Complete consent in the browser. Vertico polls at Twitch's interval and
    displays the account once the token's client and user identity are verified.
    If Twitch or the engine doesn't answer one poll, the card keeps waiting until
    the code expires rather than ending the sign-in.
@@ -33,7 +33,7 @@ Discord authorization and bot installation are a separate integration effort.
    Twitch doesn't confirm a disconnect removed its authorization, the card says
    so, and the app can be removed under Connections in Twitch's settings.
 
-On Windows, Clips Kitty stores tokens in its own credential store (core/secrets,
+On Windows, Vertico stores tokens in its own credential store (core/secrets,
 Windows DPAPI), one entry per account. Elsewhere it uses the macOS Keychain or a
 Linux Secret Service through `keyring`, which is installed only there. An
 unavailable or locked OS credential store is an error; this system does **not**
@@ -103,7 +103,7 @@ application in Twitch's connections settings. A local credential deletion
 failure is reported rather than claiming disconnection succeeded.
 
 Twitch uses **device authorization**, which has no redirect callback or OAuth
-`state` parameter. Its advertised capability is `pkce: false`; Clips Kitty does
+`state` parameter. Its advertised capability is `pkce: false`; Vertico does
 not pretend it supports authorization-code PKCE.
 
 Provider requests use fixed HTTPS endpoints, bounded timeouts, TLS verification,

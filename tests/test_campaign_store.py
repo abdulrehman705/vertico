@@ -306,7 +306,7 @@ def test_recover_sending_never_leaves_a_row_sending(db):
     assert row["status_reason"] == "Check Discord: it may have been posted"
     assert db.get_submission(new)["status"] == "sending"
 
-    recovered = db.recover_sending_submissions("Clips Kitty closed while sending. Check the channel.")
+    recovered = db.recover_sending_submissions("Vertico closed while sending. Check the channel.")
     assert recovered == 1
     assert db.get_submission(new)["status"] == "awaiting_confirmation"
 

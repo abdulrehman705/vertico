@@ -1,6 +1,6 @@
 # Feedback relay (Cloudflare Worker)
 
-This tiny worker is what lets Clips Kitty users send bug reports and
+This tiny worker is what lets Vertico users send bug reports and
 feature requests **without a GitHub account**. The app posts the report
 here; the worker checks it (proof-of-work challenge, per-IP daily limit,
 size caps, field validation, honeypot) and files it as a GitHub Issue
@@ -13,7 +13,7 @@ using a token that only exists in the worker's secrets: never in the app.
 
 2. **GitHub token**: github.com → Settings → Developer settings →
    Fine-grained personal access tokens → Generate new token:
-   - Repository access: *Only select repositories* → `clips-studio`
+   - Repository access: *Only select repositories* → `vertico`
    - Permissions → Repository → **Issues: Read and write**
      and **Contents: Read and write** (Contents is only for screenshot
      uploads to the `feedback-assets` branch: skip it to disable those).
@@ -62,7 +62,7 @@ secret:
 
 ```bash
 # as the bot account: Settings -> Developer settings -> fine-grained PAT
-#   repository access: ColinGPT9/clips-studio only
+#   repository access: abdulrehman705/vertico only
 #   permissions: Issues Read+Write, Contents Read+Write (screenshots branch)
 npx wrangler secret put GITHUB_TOKEN     # paste the BOT's token
 npx wrangler deploy

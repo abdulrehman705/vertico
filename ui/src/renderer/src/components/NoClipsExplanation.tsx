@@ -44,7 +44,7 @@ export default function NoClipsExplanation({ outcome, compact }: Props): JSX.Ele
 
   return (
     <div
-      className={`border border-raised/60 rounded-lg p-3 space-y-2 ${size} max-w-2xl`}
+      className={`border border-line rounded-lg p-3 space-y-2 ${size} max-w-2xl`}
       role="note"
     >
       <p className="font-medium text-ink">{t('No clips from this video, and nothing went wrong.')}</p>
@@ -69,7 +69,7 @@ export default function NoClipsExplanation({ outcome, compact }: Props): JSX.Ele
           </p>
           <p className="text-muted">
             {t(
-              'Clips Kitty is tuned for IRL, just chatting, podcasts, vlogs and interviews. It is what it was built and tested on.'
+              'Vertico is tuned for IRL, just chatting, podcasts, vlogs and interviews. It is what it was built and tested on.'
             )}
           </p>
         </>

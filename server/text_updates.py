@@ -55,7 +55,7 @@ def approval_message(item_id, line, *, joke=True, content=None, disabled=False):
     buttons = [('Approve', 'approve', 3), ('Deny', 'deny', 4)]
     if joke:
         buttons.append(('Damage Control', 'dmca', 2))
-    return {'content': (content or f'🐱 Clips Kitty · #{item_id}\n{line}')[:2000],
+    return {'content': (content or f'🐱 Vertico · #{item_id}\n{line}')[:2000],
             'allowed_mentions': {'parse': []},
             'components': [{'type': 1, 'components': [
                 {'type': 2, 'style': style, 'label': label, 'custom_id': f'{intent}:{item_id}',
@@ -121,7 +121,7 @@ def ensure_event(d, item_id, event, item, *, now, model=None, baseline=False):
         plain = f'📣 Posted #{item_id} to {platforms}.'
     elif event in ('run_failed', 'publish_failed', 'rejected'):
         label = {'run_failed': 'Processing failed', 'publish_failed': 'Publishing failed', 'rejected': 'A post was rejected'}[event]
-        plain = f'{label} for clip #{item_id}. Open Clips Kitty to review it.'
+        plain = f'{label} for clip #{item_id}. Open Vertico to review it.'
     line = '' if baseline else plain
     if not baseline and model is not None:
         result = _json(model, 'Write one short natural sentence for a factual upbeat clip notification, at most 300 characters, '
@@ -412,20 +412,20 @@ class TextUpdates:
         if job and job['status'] != 'done':
             return f"#{item_id} is {job['status']}."
         if request and request['state'] == 'baseline':
-            return 'Open Clips Kitty to decide.'
+            return 'Open Vertico to decide.'
         if request and request['answer']:
             place = 'in the app' if request['answered_where'] == 'app' else 'on Discord'
             if request['answer'] == 'deny':
                 return f'⛔ Denied {place}. Skipped #{item_id}. The clips stay in your library.'
             if item['publish_state'] == 'ask' and item['publish_error']:
-                return f'#{item_id} needs review. Publishing failed; open Clips Kitty.'
+                return f'#{item_id} needs review. Publishing failed; open Vertico.'
             if item['publish_state'] != 'done':
                 return f'✅ Approved {place}. Posting #{item_id}…'
         rows = d.conn.execute('SELECT * FROM clip_publishes WHERE video_id=?', (item['video_id'],)).fetchall()
         if rows and all(r['state'] == 'published' for r in rows):
             return f'#{item_id} is already posted.'
         if any(r['state'] in ('failed', 'rejected') for r in rows):
-            return f'#{item_id} has a failed post. Open Clips Kitty to review it.'
+            return f'#{item_id} has a failed post. Open Vertico to review it.'
         times = sorted(r['scheduled_for'] for r in rows if r['scheduled_for'] and r['state'] in ('queued', 'processing', 'sending'))
         if times:
             platforms = ', '.join(sorted({r['platform'] for r in rows}))
@@ -433,7 +433,7 @@ class TextUpdates:
         if item['publish_state'] != 'ask':
             return f"#{item_id} is {item['publish_state'] or item['state']}."
         if request and self.clock() - request['created_at'] >= TTL:
-            return 'Expired. Open Clips Kitty to decide.'
+            return 'Expired. Open Vertico to decide.'
         return ''
 
     def _send(self, d, row):
@@ -444,7 +444,7 @@ class TextUpdates:
             return
         if row['event'] == 'ask' and (row['answer'] or not waiting(d, row['item_id'], self.clock())):
             return
-        content = None if row['event'] == 'ask' else f"🐱 Clips Kitty · #{row['item_id']} · {row['event']}\n{row['line']}"
+        content = None if row['event'] == 'ask' else f"🐱 Vertico · #{row['item_id']} · {row['event']}\n{row['line']}"
         payload = approval_message(row['item_id'], row['line'], joke=value['show_dmca'], content=content)
         if row['event'] != 'ask':
             payload['components'] = []

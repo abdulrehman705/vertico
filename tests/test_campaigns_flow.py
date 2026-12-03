@@ -143,4 +143,4 @@ def test_an_assisted_post_is_submitted_by_hand_then_confirmed(app, fake):
     _pass(app, time.time())
     confirmed = app.post(f"{path}/record", headers=HEADERS, json={"outcome": "confirmed"}).json()
     assert confirmed["status"] == "confirmed"
-    assert fake.messages == [], "Clips Kitty posted nothing for an assisted campaign"
+    assert fake.messages == [], "Vertico posted nothing for an assisted campaign"

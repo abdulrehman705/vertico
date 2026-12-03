@@ -40,7 +40,7 @@ function CheckRow({ check }: { check: PreflightCheck }): JSX.Element {
     warn: 'bg-yellow-500/15 text-yellow-400'
   }[state]
   return (
-    <div className="flex gap-3 py-2.5 border-b border-raised/40 last:border-0">
+    <div className="flex gap-3 py-2.5 border-b border-line last:border-0">
       <span
         className={`size-6 shrink-0 rounded-full grid place-items-center text-xs font-bold ${tone}`}
         aria-label={state === 'ok' ? 'ready' : state === 'bad' ? 'missing' : 'warning'}
@@ -100,7 +100,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
       return p
     } catch (e) {
       setError(
-        'Could not reach the Clips Kitty engine. If you just installed, give it a few seconds and try again.'
+        'Could not reach the Vertico engine. If you just installed, give it a few seconds and try again.'
       )
       return null
     } finally {
@@ -259,7 +259,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
 
   return (
     <div className="fixed inset-0 z-50 bg-base/95 backdrop-blur-sm grid place-items-center p-6">
-      <div className="w-full max-w-2xl bg-surface border border-raised/60 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden">
         {/* progress rail */}
         <div className="flex">
           {steps.map((label, i) => (
@@ -279,9 +279,9 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
           {/* ---------------------------------------------- 0: welcome */}
           {step === 0 && (
             <>
-              <h2 className="text-2xl font-bold">Welcome to Clips Kitty</h2>
+              <h2 className="text-2xl font-bold">Welcome to Vertico</h2>
               <p className="text-sm text-muted mt-3 leading-relaxed">
-                Paste a link to a YouTube video, Twitch VOD or Kick VOD and Clips Kitty finds
+                Paste a link to a YouTube video, Twitch VOD or Kick VOD and Vertico finds
                 the best moments, crops them to fit a phone screen, and writes captions and
                 titles for you.
               </p>
@@ -301,7 +301,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
             <>
               <h2 className="text-2xl font-bold">Setting up</h2>
               <p className="text-sm text-muted mt-3 leading-relaxed">
-                Everything Clips Kitty needs came with it, apart from the AI model that picks
+                Everything Vertico needs came with it, apart from the AI model that picks
                 the moments worth clipping. We&apos;re fetching the one that suits your graphics
                 card now — it downloads once and then works offline.
               </p>
@@ -337,7 +337,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
 
               {pre && (
                 <>
-                  <div className="mt-4 bg-raised/40 border border-raised rounded-lg px-4 py-3">
+                  <div className="mt-4 bg-raised/40 border border-line rounded-lg px-4 py-3">
                     <p className="text-xs text-muted">
                       {stats?.gpu ? `Detected: ${stats.gpu.name}` : 'No graphics card detected'}
                     </p>
@@ -428,7 +428,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
         </div>
 
         {/* ---------------------------------------------- footer */}
-        <div className="flex items-center gap-2 px-7 py-4 border-t border-raised/60 bg-base/40">
+        <div className="flex items-center gap-2 px-7 py-4 border-t border-line bg-base/40">
           {step > 0 && (
             <button className="btn-ghost" onClick={() => setStep((n) => n - 1)}>
               Back

@@ -1,3 +1,88 @@
+# =============================================================================
+#  Vertico .gitignore
+#  Everything below stays on your machine and is never uploaded to GitHub:
+#  your videos and clips, secrets and sign-ins, downloaded AI models, installed
+#  dependencies, build output, logs, and editor/OS clutter.
+# =============================================================================
+
+# ---- Secrets and sign-ins (each user creates their own) ---------------------
+config/client_secret*.json
+*token*.json
+credentials.json
+service-account*.json
+cookies.txt
+*.cookies.txt
+session.secret
+# Environment files with real values. The committed *.example and
+# whop-app/.env.development files hold placeholders only.
+.env
+.env.local
+.env.*.local
+.env.production
+.envrc
+# Cloudflare Worker secrets for local `wrangler dev` (feedback-relay/, twitch-proxy/)
+.dev.vars
+.wrangler/
+# Code-signing certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# ---- Local AI / Claude Code settings ----------------------------------------
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ---- Downloaded AI model weights (fetched on first run, often GBs) ----------
+*.onnx
+*.safetensors
+*.gguf
+*.ckpt
+*.pth
+
+# ---- Logs --------------------------------------------------------------------
+/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Node.js (ui/, web/, whop-app/) ------------------------------------------
+node_modules/
+*.tsbuildinfo
+.eslintcache
+.npm/
+# Next.js and Vercel output (web/, whop-app/)
+.next/
+/web/out/
+/whop-app/out/
+.vercel/
+
+# ---- Operating system clutter ------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- Editors and IDEs --------------------------------------------------------
+/.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+#  Project-specific rules
+# =============================================================================
+
 # Runtime artifacts (downloads, transcripts, rendered clips)
 data/
 
@@ -9,7 +94,7 @@ exports/
 *.webm
 
 # ...except the prebuilt end cards, which are build inputs, not user content.
-# clips-studio.spec bundles this folder so the common clip formats never spend
+# vertico.spec bundles this folder so the common clip formats never spend
 # ~20s rendering a card the app could have shipped. Without this exception they
 # are ignored by the *.mp4 rule above: present on the machine that generated
 # them, absent from every clone and from the release build.
@@ -73,11 +158,11 @@ MANIFEST
 #   before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
-#   Ours is not generated. clips-studio.spec is hand-written and is the only
+#   Ours is not generated. vertico.spec is hand-written and is the only
 #   place that says what goes inside the installer — which bundled binaries,
 #   which model weights, which packages to leave out. Without it a clean clone
 #   cannot build a release at all, so the blanket rule above must not eat it.
-!clips-studio.spec
+!vertico.spec
 
 # Installer logs
 pip-log.txt

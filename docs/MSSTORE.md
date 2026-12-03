@@ -1,4 +1,4 @@
-# Publishing Clips Kitty to the Microsoft Store
+# Publishing Vertico to the Microsoft Store
 
 Follow this with Partner Center open in another window. It assumes you have
 never submitted an app before.
@@ -59,7 +59,7 @@ start again from that URL. Do not enter payment details.
 
 A **payout account** and **tax profile** are a different thing and are also not
 needed: those exist to pay money *to* you, and only matter for paid apps or
-in-app purchases. Clips Kitty is free, so skip them.
+in-app purchases. Vertico is free, so skip them.
 
 ### The publisher display name is public and permanent
 
@@ -86,8 +86,8 @@ signup. It cannot be undone afterwards.
 
 In Partner Center: **Apps and games → New product → MSIX or PWA app**.
 
-Search for **Clips Kitty** and reserve it if it is free. If it is taken, try
-`Clips Kitty - AI Video Clipper`. Do not add descriptive words just for search
+Search for **Vertico** and reserve it if it is free. If it is taken, try
+`Vertico - AI Video Clipper`. Do not add descriptive words just for search
 reach. Store policy 10.1.1 says the product name "must not contain marketing
 or descriptive text, including extraneous use of keywords", and a name that
 breaks it fails certification.
@@ -101,14 +101,14 @@ exists.
 future release does not have to go looking. None of these are secrets. Every
 one ships inside the manifest of the package itself.
 
-**Where they came from:** Partner Center → Clips Kitty → General → **View
+**Where they came from:** Partner Center → Vertico → General → **View
 product identity**.
 
 | Partner Center calls it | Goes into | Value |
 |---|---|---|
 | Package/Identity/Name | `identityName` | `ClipsStudio.ClipsStudio` |
 | Package/Identity/Publisher | `publisher` | `CN=82A1C822-C6B7-41D5-889B-160627060939` |
-| Package/Properties/PublisherDisplayName | `publisherDisplayName` | `Clips Studio` |
+| Package/Properties/PublisherDisplayName | `publisherDisplayName` | `Vertico` |
 | Package Family Name | *(nothing: quote it in support requests)* | `ClipsStudio.ClipsStudio_315g1r74a6w58` |
 | Store ID | *(the links below)* | `9NB6XT7DSQZZ` |
 
@@ -118,7 +118,7 @@ and the website then, not before, because they 404 until it publishes:
 - Web listing: `https://apps.microsoft.com/detail/9NB6XT7DSQZZ`
 - Opens the Store app directly: `ms-windows-store://pdp/?productid=9NB6XT7DSQZZ`
 
-**The publisher display name is "Clips Kitty", not a personal name**, so the
+**The publisher display name is "Vertico", not a personal name**, so the
 listing does not show who owns the account.
 
 A mismatch in any of the three is not caught at build time. It fails at upload,
@@ -147,7 +147,7 @@ package for testing requires it as well.
 `--skip-backend` reuses the frozen Python engine from a previous build, which
 saves several minutes when you are only changing packaging.
 
-The result is `release/Clips Kitty-<version>-x64.appx`, around 6 GB.
+The result is `release/Vertico-<version>-x64.appx`, around 6 GB.
 
 ### About the version number
 
@@ -198,7 +198,7 @@ commands to install it, which need an **admin** PowerShell:
 ```powershell
 Import-Certificate -FilePath "build\msix-signing\test.cer" `
     -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-Add-AppxPackage "build\msix-signing\ClipsStudio-1.1.2-x64.appx"
+Add-AppxPackage "build\msix-signing\Vertico-1.1.2-x64.appx"
 ```
 
 To remove it again: `Get-AppxPackage *ClipsStudio* | Remove-AppxPackage`
@@ -247,11 +247,11 @@ From the app overview, click **Start submission**.
   Changing this later is a metadata-only submission: no package upload, the
   published listing stays live throughout, and with manual publishing it only
   changes when you click.
-- **Privacy policy URL:** `https://colingpt9.github.io/clips-studio/privacy.html`
+- **Privacy policy URL:** `https://abdulrehman705.github.io/vertico/privacy.html`
   This is **required**. Store policy 10.5.1 says Win32 and Desktop Bridge
   products "must always have privacy policies".
-- **Website:** `https://colingpt9.github.io/clips-studio/`
-- **Support contact:** `https://github.com/ColinGPT9/clips-studio/issues`
+- **Website:** `https://abdulrehman705.github.io/vertico/`
+- **Support contact:** `https://github.com/abdulrehman705/vertico/issues`
 
 System requirements, taken from the README rather than invented:
 
@@ -269,7 +269,7 @@ response to user input, and it requires the metadata to disclose it and a way
 for users to report bad output. The in-app Feedback Hub covers the last part.
 
 **Do not declare a third-party purchase API.** An earlier version of this page
-said to, and that was wrong. Nothing in Clips Kitty is for sale: the donate
+said to, and that was wrong. Nothing in Vertico is for sale: the donate
 button is optional, it buys nothing, and in Store builds it hands PayPal to the
 *system browser* rather than opening a payment page inside the app (see
 `ui/src/main/distribution.ts`). No purchase API is used and no transaction
@@ -283,7 +283,7 @@ payment page hosted inside the app.
 
 ### Age rating
 
-Complete the IARC questionnaire honestly. For Clips Kitty the answers are all
+Complete the IARC questionnaire honestly. For Vertico the answers are all
 "no": no violence, no sexual content, no gambling, no profanity generated by
 the app, no user-to-user communication, no location sharing, no advertising.
 
@@ -299,7 +299,7 @@ Expect PEGI 3 / ESRB Everyone.
 
 ### Packages
 
-Upload `release/Clips Kitty-<version>-x64.appx`.
+Upload `release/Vertico-<version>-x64.appx`.
 
 Microsoft's docs recommend `.msixupload` for Store submissions, but that
 recommendation is for **UWP apps packaged in Visual Studio**, where the wrapper
@@ -320,7 +320,7 @@ Put the certification tester's instructions in **Notes for certification**.
 This is the single highest-value field in the whole submission, because what
 the tester will see on first run is unusual:
 
-> Clips Kitty processes video locally using an AI model that is downloaded on
+> Vertico processes video locally using an AI model that is downloaded on
 > first run, so the first launch shows a model download of roughly 3-5 GB with
 > a progress bar. This is model weights (data), not executable code. Nothing is
 > uploaded; all processing is on-device.

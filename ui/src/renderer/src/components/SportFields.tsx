@@ -15,7 +15,7 @@ import ExplainedSelect from './ExplainedSelect'
 /** The Sports toggle's choices, under a video or a watched channel: which
  *  sport, which moments to keep, who to favour and the story reels to make.
  *  Each explains itself in a tooltip. The match's own events are typed in Ask
- *  Clips Kitty. The whole match is always clipped, and a club recording is
+ *  Vertico. The whole match is always clipped, and a club recording is
  *  told apart from a TV broadcast by itself. Rendered into the caller's row,
  *  the way Longform's output choice is. */
 export default function SportFields({
@@ -107,7 +107,7 @@ export default function SportFields({
         <label key={reel.id} className="flex items-center gap-1.5 text-sm cursor-pointer shrink-0" title={t(reel.title)}>
           <input
             type="checkbox"
-            className="size-4 accent-[#38BDF8]"
+            className="size-4 accent-accent"
             aria-label={`${t(reel.label)}${suffix}`}
             checked={(value.reels ?? []).includes(reel.id)}
             onChange={(e) => {

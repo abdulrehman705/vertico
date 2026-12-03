@@ -1,4 +1,4 @@
-"""Reusable local account connections owned by Clips Kitty, never plugins."""
+"""Reusable local account connections owned by Vertico, never plugins."""
 
 from connected_accounts.models import AccountError, Provider, TokenStore
 from connected_accounts.service import ConnectedAccounts

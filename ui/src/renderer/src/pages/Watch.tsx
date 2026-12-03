@@ -35,7 +35,7 @@ const PLACEHOLDER: Record<WatchPlatform, string> = {
   kick: 'https://kick.com/channel or channel name'
 }
 
-/** Watched channels: a creator posts, Clips Kitty clips it, nobody pastes a link.
+/** Watched channels: a creator posts, Vertico clips it, nobody pastes a link.
  *
  *  Everything here is off until switched on, and each channel is its own
  *  go-ahead. The page only shows and edits; the watching itself happens in
@@ -221,7 +221,7 @@ export default function Watch({
         <h1 className="text-xl font-bold">{t('Watched channels')}</h1>
         <AwayToggle />
         <p className="text-sm text-muted">
-          {t('When a channel posts, Clips Kitty clips the new video and publishes the clips the way you set it up.')}
+          {t('When a channel posts, Vertico clips the new video and publishes the clips the way you set it up.')}
         </p>
       </div>
 
@@ -232,7 +232,7 @@ export default function Watch({
         (aiStatus.active.local ? (
           <OpenRouterPrompt
             prominent
-            title={t('Running Clips Kitty on a small, always-on PC?')}
+            title={t('Running Vertico on a small, always-on PC?')}
             body={t(
               'Use OpenRouter with your own key: the AI runs in the cloud, while this PC watches, downloads, clips and publishes. Billed by OpenRouter to your account.'
             )}
@@ -286,14 +286,14 @@ export default function Watch({
             <h2 className="font-semibold">{t('Watch channels')}</h2>
             <p className="text-sm text-muted mt-1 max-w-2xl">
               {status?.enabled
-                ? `${t('Each channel is checked every')} ${status.interval_minutes} ${t('minutes while Clips Kitty is open. Hands-off channels are queued, clipped and published with nobody at the PC, so leave Clips Kitty running.')}`
+                ? `${t('Each channel is checked every')} ${status.interval_minutes} ${t('minutes while Vertico is open. Hands-off channels are queued, clipped and published with nobody at the PC, so leave Vertico running.')}`
                 : t('Off. Nothing is checked, queued or published until you switch it on.')}
             </p>
           </div>
           <label className="inline-flex items-center gap-2 text-sm shrink-0">
             <input
               type="checkbox"
-              className="size-4 accent-[#38BDF8]"
+              className="size-4 accent-accent"
               checked={Boolean(status?.enabled)}
               disabled={busy || status === null}
               onChange={(e) => void act(() => api.setAutomation({ enabled: e.target.checked }))}
@@ -305,7 +305,7 @@ export default function Watch({
         <label className="flex items-start gap-2 text-sm cursor-pointer">
           <input
             type="checkbox"
-            className="size-4 mt-0.5 accent-[#38BDF8]"
+            className="size-4 mt-0.5 accent-accent"
             checked={Boolean(status?.delete_sources)}
             disabled={busy || status === null}
             onChange={(e) => void act(() => api.setAutomation({ delete_sources: e.target.checked }))}
@@ -323,7 +323,7 @@ export default function Watch({
           <label className="flex items-start gap-2 text-sm cursor-pointer">
             <input
               type="checkbox"
-              className="size-4 mt-0.5 accent-[#38BDF8]"
+              className="size-4 mt-0.5 accent-accent"
               checked={tray}
               onChange={(e) => void setKeepInTray(e.target.checked)}
             />
@@ -331,7 +331,7 @@ export default function Watch({
               {t('Keep watching when the window is closed')}
               <span className="block text-xs text-muted">
                 {t(
-                  'Closing the window leaves Clips Kitty running in the system tray. Quit it from the tray icon. Windows going to sleep still stops it.'
+                  'Closing the window leaves Vertico running in the system tray. Quit it from the tray icon. Windows going to sleep still stops it.'
                 )}
               </span>
             </span>
@@ -431,7 +431,7 @@ export default function Watch({
                   <label key={id} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="size-4 accent-[#38BDF8]"
+                      className="size-4 accent-accent"
                       checked={platforms.includes(id)}
                       onChange={(e) =>
                         setAddPlatforms(
@@ -477,7 +477,7 @@ export default function Watch({
               >
                 <input
                   type="checkbox"
-                  className="size-4 accent-[#38BDF8]"
+                  className="size-4 accent-accent"
                   checked={on}
                   onChange={(e) => {
                     const next = { ...addClip }
@@ -534,7 +534,7 @@ export default function Watch({
                 value={addClip.pipeline ?? { id: '' }}
                 pipelines={gamingPipelines?.filter((p) => p.category === 'gaming' || p.id === addClip.pipeline?.id) ?? null}
                 label={t('Gaming detector')}
-                defaultChoiceLabel={t('All games (Clips Kitty)')}
+                defaultChoiceLabel={t('All games (Vertico)')}
                 showSettings={false}
                 name={t('Watched channel')}
                 onChange={(choice) => {
@@ -600,7 +600,7 @@ export default function Watch({
                 <label className="flex items-center gap-2 cursor-pointer text-sm">
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#38BDF8]"
+                    className="size-4 accent-accent"
                     checked={addOnlyMine}
                     onChange={(e) => setAddOnlyMine(e.target.checked)}
                   />
@@ -623,7 +623,7 @@ export default function Watch({
         {platform === 'kick' && (
           <p className="text-xs text-warn">
             {t(
-              'Kick has no official way to list a channel’s videos. Clips Kitty uses the same unofficial one its Kick downloads rely on, so it can stop working without notice.'
+              'Kick has no official way to list a channel’s videos. Vertico uses the same unofficial one its Kick downloads rely on, so it can stop working without notice.'
             )}
           </p>
         )}

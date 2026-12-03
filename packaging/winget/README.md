@@ -1,6 +1,6 @@
 # winget manifests
 
-`winget install ColinGPT9.ClipsKitty`. Accepted into winget-pkgs at 2.0.0
+`winget install abdulrehman705.Vertico`. Accepted into winget-pkgs at 2.0.0
 ([#425676](https://github.com/microsoft/winget-pkgs/pull/425676), October 2026); each new
 version is an update pull request.
 
@@ -12,7 +12,7 @@ distribution channel the project has.
 ## Submitting a new version
 
 1. Update `PackageVersion` in all three files, and in
-   `ColinGPT9.ClipsKitty.installer.yaml` update `InstallerUrl`,
+   `abdulrehman705.Vertico.installer.yaml` update `InstallerUrl`,
    `InstallerSha256` and `ReleaseDate`.
 
    The hash must be the real one for the file at that URL:
@@ -25,14 +25,14 @@ distribution channel the project has.
    copy the three files to:
 
    ```
-   manifests/c/ColinGPT9/ClipsKitty/<version>/
+   manifests/a/abdulrehman705/Vertico/<version>/
    ```
 
 3. Validate before opening the pull request:
 
    ```
-   winget validate --manifest manifests/c/ColinGPT9/ClipsKitty/<version>
-   winget install --manifest manifests/c/ColinGPT9/ClipsKitty/<version>
+   winget validate --manifest manifests/a/abdulrehman705/Vertico/<version>
+   winget install --manifest manifests/a/abdulrehman705/Vertico/<version>
    ```
 
    The second one actually installs it. Do that in a VM or Windows Sandbox
@@ -42,12 +42,12 @@ distribution channel the project has.
 4. Open the pull request. An automated pipeline validates and test-installs it,
    then a moderator reviews.
 
-Alternatively `wingetcreate update ColinGPT9.ClipsKitty --version <v> --urls <url>`
+Alternatively `wingetcreate update abdulrehman705.Vertico --version <v> --urls <url>`
 does steps 1 and 2 and opens the pull request for you.
 
 ## Two things that could get it rejected
 
-**The installer is a web installer.** `ClipsKitty-Web-Setup-<v>.exe` is under a
+**The installer is a web installer.** `Vertico-Web-Setup-<v>.exe` is under a
 megabyte and downloads the payload from Hugging Face when it runs: **6.7 GB as
 of 2.0.0**, not the 2 GB this file used to say, because the bundled Ollama
 runtime and Whisper weights arrived since. winget itself is fine with that; it

@@ -191,14 +191,14 @@ export default function YouTubeCard(): JSX.Element {
       </div>
 
       {status.enabled && (
-        <div className="space-y-3 border-t border-raised/60 pt-3">
+        <div className="space-y-3 border-t border-line pt-3">
           {status.connected ? (
             <div className="space-y-2">
               <ul className="space-y-1">
                 {(status.accounts ?? []).map((account) => (
                   <li
                     key={account.id}
-                    className="flex items-center justify-between gap-2 text-sm border border-raised/60 rounded-lg px-3 py-2"
+                    className="flex items-center justify-between gap-2 text-sm border border-line rounded-lg px-3 py-2"
                   >
                     <span className="truncate">
                       {account.handle || account.title}
@@ -349,7 +349,7 @@ function SetupWizard(props: WizardProps): JSX.Element {
         <p className="text-xs font-medium text-warn">{t('Read this first')}</p>
         <p className="text-[11px]">
           {t(
-            'Until your Google Cloud project passes YouTube’s free audit, YouTube locks every video uploaded through it to private - permanently. You cannot make it public afterwards in Studio; the only fix is uploading it again from an audited project. Clips Kitty checks after each upload and tells you if it happened.'
+            'Until your Google Cloud project passes YouTube’s free audit, YouTube locks every video uploaded through it to private - permanently. You cannot make it public afterwards in Studio; the only fix is uploading it again from an audited project. Vertico checks after each upload and tells you if it happened.'
           )}
         </p>
         <button className="text-[11px] text-accent hover:underline" onClick={open(AUDIT_FORM)}>

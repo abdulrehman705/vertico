@@ -249,7 +249,7 @@ export default function YouTubeMetadataForm({
 
       {/* YouTube requires an explicit answer here and rejects the upload
           without one, so there is deliberately no pre-selected default. */}
-      <fieldset className="border border-raised/60 rounded-lg p-3 space-y-2">
+      <fieldset className="border border-line rounded-lg p-3 space-y-2">
         <legend className="label px-1">{t('Audience')}</legend>
         <p className="text-xs text-muted">{t('Is this video made for kids?')}</p>
         <div className="flex gap-4 text-sm">
@@ -297,7 +297,7 @@ export default function YouTubeMetadataForm({
         </span>
       </label>
 
-      <details className="border border-raised/60 rounded-lg">
+      <details className="border border-line rounded-lg">
         <summary className="px-3 py-2 text-xs cursor-pointer hover:bg-raised/40 rounded-lg">
           {t('More options')}
         </summary>

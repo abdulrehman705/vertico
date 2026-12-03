@@ -217,7 +217,7 @@ Both-formats job: `Worker._both_formats` runs `process_video` then `process_long
 
 ## 9. State and storage
 
-### 9.1 Files on disk (under `paths.data_dir`, resolved by `core/paths.py:resolve_data_dir`: absolute as given; relative -> repo root in a checkout, `%LOCALAPPDATA%/Clips Studio/<raw>` when frozen; `core/paths.py:17-50`)
+### 9.1 Files on disk (under `paths.data_dir`, resolved by `core/paths.py:resolve_data_dir`: absolute as given; relative -> repo root in a checkout, `%LOCALAPPDATA%/Vertico/<raw>` when frozen; `core/paths.py:17-50`)
 
 | Path | Written by | Notes |
 |---|---|---|

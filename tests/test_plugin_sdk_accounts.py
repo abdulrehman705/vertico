@@ -167,7 +167,7 @@ def test_a_code_that_is_not_a_plain_word_is_ignored(service):
     with pytest.raises(AccountOperationError) as error:
         ConnectedAccounts().twitch.context()
     assert error.value.code == "" and "never-echo" not in str(error.value)
-    assert str(error.value) == "Clips Kitty has not granted that account operation for this run."
+    assert str(error.value) == "Vertico has not granted that account operation for this run."
 
 
 def test_chat_permission_without_events_is_refused_at_validation(plugin_source):

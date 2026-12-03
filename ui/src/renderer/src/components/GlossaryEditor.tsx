@@ -49,7 +49,7 @@ export default function GlossaryEditor({ clipId }: { clipId: number }): JSX.Elem
   }
 
   return (
-    <details className="border border-raised/60 rounded-lg">
+    <details className="border border-line rounded-lg">
       <summary className="px-3 py-2 text-xs cursor-pointer hover:bg-raised/40 rounded-lg">
         {t('Words to keep as they are')}
         <span className="text-muted ml-2">{kept.length}</span>
@@ -105,7 +105,7 @@ export default function GlossaryEditor({ clipId }: { clipId: number }): JSX.Elem
                   key={term}
                   disabled={busy}
                   onClick={() => rule(term, 'auto')}
-                  className="px-2 py-0.5 rounded-full text-[11px] border border-raised text-muted hover:text-ink disabled:opacity-50"
+                  className="px-2 py-0.5 rounded-full text-[11px] border border-line text-muted hover:text-ink disabled:opacity-50"
                   title={t("Undo — let the app decide about this word again")}
                 >
                   {term} ✕

@@ -14,25 +14,25 @@ Every version number in the platform, where it lives, and what it promises.
 
 ## Which release runs plugins
 
-Clips Kitty 2.1.0 is the first release that runs plugins, and it comes with SDK 1.3.0.
+Vertico 2.1.0 is the first release that runs plugins, and it comes with SDK 1.3.0.
 
-Clips Kitty bundles the SDK from the commit it is built from, so each release brings the SDK of its commit: 2.1.0 brings SDK 1.3.0. For an SDK newer than the latest release, run Clips Kitty from source: [From source](../../README.md#from-source).
+Vertico bundles the SDK from the commit it is built from, so each release brings the SDK of its commit: 2.1.0 brings SDK 1.3.0. For an SDK newer than the latest release, run Vertico from source: [From source](../../README.md#from-source).
 
-## The edit step and older Clips Kitty
+## The edit step and older Vertico
 
-The edit step ([Steps](steps.md#suggest-edits-the-edit-step)) is new in the same plugin contract, 1, with SDK 1.3.0. A Clips Kitty without it refuses to install a plugin with `outputs: [edits]`, saying "output 'edits' is planned, not supported by plugin API 1" (or calling it an unknown output, in a copy from before SDK 1.2.0). It checks the manifest before the app version, so that is what it says, not that it needs a newer Clips Kitty, and an old copy can't be changed to say otherwise. Clips Kitty's online list can still show your editor to it. Say in your plugin's description which Clips Kitty it needs.
+The edit step ([Steps](steps.md#suggest-edits-the-edit-step)) is new in the same plugin contract, 1, with SDK 1.3.0. A Vertico without it refuses to install a plugin with `outputs: [edits]`, saying "output 'edits' is planned, not supported by plugin API 1" (or calling it an unknown output, in a copy from before SDK 1.2.0). It checks the manifest before the app version, so that is what it says, not that it needs a newer Vertico, and an old copy can't be changed to say otherwise. Vertico's online list can still show your editor to it. Say in your plugin's description which Vertico it needs.
 
-Which `requires.clips_kitty` an editor declares: 2.1.0, the first release that runs plugins, has the edit step, so every Clips Kitty that can install a plugin can run an editor, and `">=2.0"`, as every template has, is right.
+Which `requires.clips_kitty` an editor declares: 2.1.0, the first release that runs plugins, has the edit step, so every Vertico that can install a plugin can run an editor, and `">=2.0"`, as every template has, is right.
 
-## Connected accounts and older Clips Kitty
+## Connected accounts and older Vertico
 
-The `twitch.*` permissions and `job.accounts` ([Connected accounts in a pipeline](connected-accounts-sdk.md)) are not in Clips Kitty 2.1.0. That release refuses a manifest naming one, saying "unknown permission 'twitch.context.read'", and, as with the edit step, it checks the manifest before the app version, so it never says a newer Clips Kitty is needed. Set `requires.clips_kitty` to the first release that ships Connected Accounts (the one after 2.1.0; the changelog names it), so newer copies and the online list know, and say in the plugin's description which Clips Kitty it needs.
+The `twitch.*` permissions and `job.accounts` ([Connected accounts in a pipeline](connected-accounts-sdk.md)) are not in Vertico 2.1.0. That release refuses a manifest naming one, saying "unknown permission 'twitch.context.read'", and, as with the edit step, it checks the manifest before the app version, so it never says a newer Vertico is needed. Set `requires.clips_kitty` to the first release that ships Connected Accounts (the one after 2.1.0; the changelog names it), so newer copies and the online list know, and say in the plugin's description which Vertico it needs.
 
 ## `requires.clips_kitty`
 
 A range of app versions: `">=2.0"`, `">=2.0, <3"`, `"~=2.1"` (2.1 and later 2.x). Operators are `>=`, `<=`, `>`, `<`, `==`, `!=` and `~=`, joined by commas; every part must hold.
 
-It is **checked** (built) when a plugin is planned, installed or rolled back to, when a job naming it is added, and when that job runs. A plugin an app update leaves behind stays installed and says why it can't run. An app version Clips Kitty can't read (a development build) is not held against a plugin.
+It is **checked** (built) when a plugin is planned, installed or rolled back to, when a job naming it is added, and when that job runs. A plugin an app update leaves behind stays installed and says why it can't run. An app version Vertico can't read (a development build) is not held against a plugin.
 
 Pick the lowest version you tested with, and an upper bound only when you know a later major version breaks you.
 

@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 ColinGPT9. The Clips Kitty SDK; see sdk/python/LICENSE.
+# Copyright (c) 2026 ColinGPT9. The Vertico SDK; see sdk/python/LICENSE.
 """Connected-account actions authorized for the current plugin run.
 
 The host selects one connection and channel from the source video, checks
 manifest permissions and OAuth scopes, and retains provider credentials.
 This helper cannot select another account or send arbitrary API requests.
-No Clips Kitty account, provider login or raw token belongs in a plugin.
+No Vertico account, provider login or raw token belongs in a plugin.
 """
 from __future__ import annotations
 
@@ -23,42 +23,42 @@ ENDPOINT_ENV = "CLIPSKITTY_ACCOUNT_ENDPOINT"
 CAPABILITY_ENV = "CLIPSKITTY_ACCOUNT_CAPABILITY"
 ROUTE = "/plugin-accounts/perform"
 HEADER = "X-Clips-Kitty-Capability"
-# The refusal's fixed code from Clips Kitty: a lower-case word, nothing else.
+# The refusal's fixed code from Vertico: a lower-case word, nothing else.
 ERROR_HEADER = "X-Clips-Kitty-Error"
 _CODE = re.compile(r"[a-z_]{1,40}")
 
-# This SDK's own message for each status. A code below, when Clips Kitty sends
+# This SDK's own message for each status. A code below, when Vertico sends
 # one, says more than its status does: two refusals can share a status.
 _STATUS_MESSAGES = {
-    400: "Clips Kitty refused that account request. Check the values passed to it.",
-    401: "Twitch needs reconnecting in Clips Kitty's Settings.",
-    403: "Clips Kitty has not granted that account operation for this run.",
+    400: "Vertico refused that account request. Check the values passed to it.",
+    401: "Twitch needs reconnecting in Vertico's Settings.",
+    403: "Vertico has not granted that account operation for this run.",
     404: "That Twitch item isn't available any more.",
-    409: "Clips Kitty already attempted that account operation. Check its outcome in the app.",
-    412: "Clips Kitty hasn't verified this video's Twitch timeline, so it can't make "
+    409: "Vertico already attempted that account operation. Check its outcome in the app.",
+    412: "Vertico hasn't verified this video's Twitch timeline, so it can't make "
          "a Twitch link or VOD clip for it.",
     429: "This run has reached its connected-account operation limit.",
-    503: "Clips Kitty's Twitch connection isn't available right now.",
+    503: "Vertico's Twitch connection isn't available right now.",
 }
 _CODE_MESSAGES = {
     "missing_scope": "The Twitch connection doesn't include the Twitch permission this needs. "
-                     "Reconnect Twitch in Clips Kitty's Settings with that permission ticked.",
+                     "Reconnect Twitch in Vertico's Settings with that permission ticked.",
     "permission_denied": "Twitch allows that only for the connected account's own channel.",
     "provider_unavailable": "Twitch could not be reached or is having trouble. Try again later.",
     "rate_limited": "Twitch is limiting requests right now. Try again later.",
-    "provider_not_configured": "Twitch isn't set up in Clips Kitty's Settings.",
-    "credential_store_unavailable": "Clips Kitty couldn't read the Twitch connection from this PC's "
+    "provider_not_configured": "Twitch isn't set up in Vertico's Settings.",
+    "credential_store_unavailable": "Vertico couldn't read the Twitch connection from this PC's "
                                     "credential store.",
-    "unavailable": "That part of Clips Kitty's Twitch support isn't running right now.",
+    "unavailable": "That part of Vertico's Twitch support isn't running right now.",
 }
-GENERIC_MESSAGE = "Clips Kitty could not complete that account operation."
+GENERIC_MESSAGE = "Vertico could not complete that account operation."
 
 
 class AccountOperationError(RuntimeError):
     """A host operation that is unavailable, not granted or refused by Twitch.
 
-    ``status`` is the HTTP status (0 when Clips Kitty didn't answer) and
-    ``code`` the fixed word Clips Kitty gave for the refusal, or "" when it
+    ``status`` is the HTTP status (0 when Vertico didn't answer) and
+    ``code`` the fixed word Vertico gave for the refusal, or "" when it
     gave none: for example ``not_permitted`` (this run isn't allowed) and
     ``missing_scope`` (the Twitch connection lacks the permission) are both 403.
     """
@@ -82,7 +82,7 @@ def _refusal(error):
 
 
 class ConnectedAccounts:
-    """Only the account actions granted by Clips Kitty for this run.
+    """Only the account actions granted by Vertico for this run.
 
     Use ``job.accounts.twitch.context()`` or ``ConnectedAccounts().twitch``.
     ``available`` is false when running a standalone SDK sample, when the
@@ -111,7 +111,7 @@ class ConnectedAccounts:
 
     def _perform(self, operation, parameters):
         if not self.available:
-            raise AccountOperationError("Clips Kitty has not granted account operations for this run.")
+            raise AccountOperationError("Vertico has not granted account operations for this run.")
         data = json.dumps({"operation": operation, "parameters": parameters,
                            "request_id": uuid.uuid4().hex}).encode("utf-8")
         req = urllib.request.Request(self._endpoint, data=data, method="POST",
@@ -128,7 +128,7 @@ class ConnectedAccounts:
             raise _refusal(error) from None
         except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError):
             # Never retry a write automatically after an ambiguous timeout.
-            raise AccountOperationError("Clips Kitty's account service did not answer. Check its outcome in the app.") from None
+            raise AccountOperationError("Vertico's account service did not answer. Check its outcome in the app.") from None
 
 
 class Twitch:
@@ -151,7 +151,7 @@ class Twitch:
     def timestamp_link(self, seconds=0):
         """Source-media time mapped to a VOD link by a verified host timeline.
 
-        Clips Kitty verifies the timeline itself when this run's file is the
+        Vertico verifies the timeline itself when this run's file is the
         whole Twitch archive (how watched channels download). Otherwise this
         raises AccountOperationError with status 412.
         """

@@ -716,7 +716,7 @@ export default function GamingLayoutEditor({
   if (mini)
     return (
       <div
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-xl border border-raised/60 bg-surface shadow-2xl pl-3 pr-1.5 py-1.5 text-sm"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-xl border border-line bg-surface shadow-2xl pl-3 pr-1.5 py-1.5 text-sm"
         role="dialog"
         aria-label={t('Choose a layout')}
       >
@@ -743,7 +743,7 @@ export default function GamingLayoutEditor({
       <div
         ref={panelRef}
         className={`bg-surface overflow-y-auto space-y-3 p-4 ${
-          full ? 'w-full h-full' : 'border border-raised/60 rounded-2xl w-full max-w-[1280px] max-h-full'
+          full ? 'w-full h-full' : 'border border-line rounded-2xl w-full max-w-[1280px] max-h-full'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -798,7 +798,7 @@ export default function GamingLayoutEditor({
                     aria-checked={selected}
                     onClick={() => pick(id)}
                     className={`rounded-lg p-1 text-[10px] flex flex-col items-center gap-1 border ${
-                      selected ? 'border-accent bg-accent/10 text-accent' : 'border-raised hover:border-muted text-muted'
+                      selected ? 'border-accent bg-accent/10 text-accent' : 'border-line hover:border-muted text-muted'
                     }`}
                     title={t(PRESETS[id].label)}
                   >
@@ -867,7 +867,7 @@ export default function GamingLayoutEditor({
                     onError={() => {
                       fetch(frameUrl)
                         .then(async (r) => setFrameError((await r.json().catch(() => ({}))).detail || t('Couldn’t read a frame.')))
-                        .catch(() => setFrameError(t('Couldn’t reach Clips Kitty’s engine for a frame.')))
+                        .catch(() => setFrameError(t('Couldn’t reach Vertico’s engine for a frame.')))
                     }}
                   />
                 </>
@@ -1003,7 +1003,7 @@ export default function GamingLayoutEditor({
                 max={0.98}
                 step={0.01}
                 value={scrub}
-                className="flex-1 accent-[#38BDF8]"
+                className="flex-1 accent-accent"
                 aria-label={t('Moment in the video')}
                 onChange={(e) => setScrub(Number(e.target.value))}
                 onPointerUp={() => setAt(scrub)}
@@ -1019,7 +1019,7 @@ export default function GamingLayoutEditor({
                     setScrub(f)
                   }}
                   className={`flex-1 aspect-video rounded-md overflow-hidden bg-base border-2 ${
-                    Math.abs(at - f) < 0.001 ? 'border-accent' : 'border-transparent hover:border-raised'
+                    Math.abs(at - f) < 0.001 ? 'border-accent' : 'border-transparent hover:border-line'
                   }`}
                   aria-label={`${t('Frame')} ${i + 1}`}
                 >
@@ -1276,7 +1276,7 @@ export default function GamingLayoutEditor({
               )}
               {boxes.game && (
                 <button className="btn-ghost !py-1 w-full" onClick={() => setBoxes((b) => ({ ...b, game: null }))}>
-                  {t('Let Clips Kitty pick the game area')}
+                  {t('Let Vertico pick the game area')}
                 </button>
               )}
             </div>
@@ -1288,7 +1288,7 @@ export default function GamingLayoutEditor({
             <label className="flex items-center gap-2 text-xs text-muted mr-auto cursor-pointer">
               <input
                 type="checkbox"
-                className="size-4 accent-[#38BDF8]"
+                className="size-4 accent-accent"
                 checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
               />

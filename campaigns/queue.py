@@ -72,7 +72,7 @@ SWITCHED_OFF = "That campaign is switched off"
 NO_DESTINATION = "The webhook to post to is missing: pick one or submit it by hand"
 NO_TOKEN = ("This webhook's link isn't stored on this PC: paste it again in Settings → Discord "
             "(Edit), or submit it by hand")
-RATE_LIMITED = "Discord asked Clips Kitty to slow down: it tries again shortly"
+RATE_LIMITED = "Discord asked Vertico to slow down: it tries again shortly"
 REFUSED = "Discord refused the message: change it, then retry"
 SENT_IT = "Posted in Discord. This doesn't mean the campaign accepted it."
 
@@ -428,7 +428,7 @@ def attach(db, *, items, campaign_ids, now, mode: str = "after_publish", provide
             raise ValueError("Pick the platforms to submit")
         for platform in dict.fromkeys(platforms):
             if platform not in PLATFORMS:
-                raise ValueError(f"Clips Kitty can't submit {platform or 'those'} posts to a campaign")
+                raise ValueError(f"Vertico can't submit {platform or 'those'} posts to a campaign")
             pairs.append((int(item["clip_id"]), platform))
     if not pairs:
         raise ValueError("Pick a clip to submit")
@@ -1176,7 +1176,7 @@ def submit(db, sub_id: int, *, now):
 
 def retry(db, sub_id: int, *, now, send_again: bool = False):
     """Try a failed send again; or, only with `send_again` (the UI asks
-    first, since it may post twice), send again one Clips Kitty can't vouch
+    first, since it may post twice), send again one Vertico can't vouch
     for (awaiting confirmation with nobody recorded as the sender)."""
     row = _get(db, sub_id)
     if row["status"] == "awaiting_confirmation":

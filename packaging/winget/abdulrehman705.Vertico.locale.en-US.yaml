@@ -1,19 +1,19 @@
-PackageIdentifier: ColinGPT9.ClipsKitty
+PackageIdentifier: abdulrehman705.Vertico
 PackageVersion: 2.1.0
 PackageLocale: en-US
-Publisher: ColinGPT9
-PublisherUrl: https://github.com/ColinGPT9
-PublisherSupportUrl: https://github.com/ColinGPT9/clips-studio/issues
-PrivacyUrl: https://colingpt9.github.io/clips-studio/privacy.html
-Author: ColinGPT9
-PackageName: Clips Kitty
-PackageUrl: https://colingpt9.github.io/clips-studio/
+Publisher: abdulrehman705
+PublisherUrl: https://github.com/abdulrehman705
+PublisherSupportUrl: https://github.com/abdulrehman705/vertico/issues
+PrivacyUrl: https://abdulrehman705.github.io/vertico/privacy.html
+Author: abdulrehman705 (based on Clips Studio by ColinGPT9)
+PackageName: Vertico
+PackageUrl: https://abdulrehman705.github.io/vertico/
 License: AGPL-3.0-or-later
-LicenseUrl: https://github.com/ColinGPT9/clips-studio/blob/main/LICENSE
-Copyright: Copyright (c) 2026 ColinGPT9
+LicenseUrl: https://github.com/abdulrehman705/vertico/blob/main/LICENSE
+Copyright: Copyright (c) 2026 ColinGPT9; modifications Copyright (c) 2026 Abdul Rehman
 ShortDescription: Turn long videos into vertical clips using AI that runs on your own PC.
 Description: |-
-  Clips Kitty finds the best moments in a long video and cuts them into vertical
+  Vertico finds the best moments in a long video and cuts them into vertical
   clips for Shorts, TikTok and Reels. It works from a YouTube, Twitch or Kick link,
   or from a video file on your disk.
 
@@ -27,7 +27,7 @@ Description: |-
   jokes and catchphrases to score their moments better.
 
   Stable releases; the known issues are listed openly in the repository.
-Moniker: clips-kitty
+Moniker: vertico
 Tags:
   - ai
   - video
@@ -41,11 +41,11 @@ Tags:
   - local-ai
   - open-source
   - content-creation
-ReleaseNotesUrl: https://github.com/ColinGPT9/clips-studio/releases/tag/v2.1.0
+ReleaseNotesUrl: https://github.com/abdulrehman705/vertico/releases/tag/v2.1.0
 Documentations:
   - DocumentLabel: Known issues
-    DocumentUrl: https://github.com/ColinGPT9/clips-studio/blob/main/KNOWN-ISSUES.md
+    DocumentUrl: https://github.com/abdulrehman705/vertico/blob/main/KNOWN-ISSUES.md
   - DocumentLabel: Changelog
-    DocumentUrl: https://github.com/ColinGPT9/clips-studio/blob/main/CHANGELOG.md
+    DocumentUrl: https://github.com/abdulrehman705/vertico/blob/main/CHANGELOG.md
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0

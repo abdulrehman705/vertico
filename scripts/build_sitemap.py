@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SITEMAP = SITE / "sitemap.xml"
-BASE = "https://colingpt9.github.io/clips-studio/"
+BASE = "https://abdulrehman705.github.io/vertico/"
 
 # Home first, then the pages that bring people in from search, then the ones
 # they read once they are here.

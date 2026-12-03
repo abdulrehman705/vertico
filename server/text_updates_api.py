@@ -146,7 +146,7 @@ def install(app, *, runtime, session_secret, broadcaster):
                 channel = str(opened.get('id') or '') if isinstance(opened, dict) else ''
             if not channel:
                 raise HTTPException(400, 'Pick a private channel or allow the bot to open your DM.')
-            result = runtime.bot.send(channel, {'content': 'Clips Kitty test message. Approval buttons will appear on new requests.',
+            result = runtime.bot.send(channel, {'content': 'Vertico test message. Approval buttons will appear on new requests.',
                                                 'allowed_mentions': {'parse': []}})
             ok = result.kind == 'ok'
             texts.store_settings(d, {'channel_id': channel, 'test_ok': ok, 'test_owner': uid if ok else '',

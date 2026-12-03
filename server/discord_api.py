@@ -1,4 +1,4 @@
-"""Settings → Discord: signing in, and the webhooks Clips Kitty may post to.
+"""Settings → Discord: signing in, and the webhooks Vertico may post to.
 
 The routes over campaigns/service.py, which holds every rule (and is tested
 in CI's main job, which has no FastAPI). Every route that changes something

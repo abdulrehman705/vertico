@@ -2,7 +2,7 @@
 #   QUICK SETUP — edit these lines, ignore everything below
 # ==============================================================
 
-model: gemma:7b        # your AI model (see: python main.py models)
+model: gemma3:4b        # your AI model (see: python main.py models)
 channel: ""            # your channel, e.g. "@YourHandle"
 
 content_language: auto # language of the streams you clip: auto = detect per
@@ -11,7 +11,7 @@ content_language: auto # language of the streams you clip: auto = detect per
                        # the wrong language — captions burn in this language.
 
 auto_upload: false     # true = post Shorts to YouTube automatically
-                       # (needs one-time setup: README "Enable uploads")
+                       # (needs one-time setup: docs/GUIDE.md "Publish to YouTube")
                        # NOTE: this is the command-line daemon only. To publish
                        # from the editor instead, turn on Settings -> Publish
                        # to YouTube; it ignores both of these keys.
@@ -20,7 +20,7 @@ privacy: public        # public / unlisted / private for posted Shorts.
                        # NOTE: until your API project passes YouTube's free
                        # audit, YouTube locks API uploads to private whatever
                        # this says — permanently, and it cannot be undone in
-                       # Studio. See README "Posting publicly".
+                       # Studio. See docs/GUIDE.md "Posting publicly".
 
 # ==============================================================
 #   Advanced settings — defaults are fine for most people
@@ -68,7 +68,7 @@ clips:
                         # (turn on the 60s+ toggle for TikTok-length clips)
   vertical: true        # true 9:16 1080x1920 with YOLOv8 subject tracking
   captions: true        # burn word-synced captions into the clips
-  outro: false          # append the 2.9s Clips Kitty end card to each clip.
+  outro: false          # append the 2.9s Vertico end card to each clip.
                         # Off by default; Settings > Branding turns it on.
                         # Stream-copied, so the clip is never re-encoded.
                         # Absent counts as false.
@@ -144,8 +144,8 @@ upload:
 feedback:
   # Where the in-app Feedback Hub sends reports (a Cloudflare Worker that
   # files them as GitHub Issues — users need no account; see
-  # feedback-relay/README.md to deploy). Empty = reports save to a file.
-  relay_url: "https://clips-studio-feedback.clipsstudio.workers.dev"
+  # feedback-relay/README.md to deploy your own). Empty = reports save to a file.
+  relay_url: ""
 
 paths:
   data_dir: data

@@ -57,7 +57,7 @@ export default function PublishedDiscordLinks({ clipId }: { clipId: number }): J
 
   if (!destinations.length || !posts.length) return null
   return (
-    <section className="border border-raised/60 rounded-lg p-3 space-y-2">
+    <section className="border border-line rounded-lg p-3 space-y-2">
       <h3 className="label">{t('Published links')}</h3>
       <label className="block text-xs space-y-1">
         <span>{t('Send links to Discord')}</span>

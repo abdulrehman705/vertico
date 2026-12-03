@@ -43,7 +43,7 @@ def main() -> int:
     DEST.parent.mkdir(parents=True, exist_ok=True)
     print(f"Fetching the basketball detector ({REPO} at {REVISION[:7]}) ...")
     try:
-        req = urllib.request.Request(URL, headers={"User-Agent": "clips-studio"})
+        req = urllib.request.Request(URL, headers={"User-Agent": "vertico"})
         with urllib.request.urlopen(req, timeout=600) as r:
             data = r.read()
     except OSError as e:

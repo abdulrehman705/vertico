@@ -1,7 +1,7 @@
 # VS Code + Open VSX — research notes
 
 - Platform: Visual Studio Code extensions, distributed through the Visual Studio Marketplace (Microsoft) and the Open VSX Registry (Eclipse Foundation)
-- Tier: 2 (Track C: what makes an extension ecosystem successful, and what mistakes should Clips Kitty avoid?)
+- Tier: 2 (Track C: what makes an extension ecosystem successful, and what mistakes should Vertico avoid?)
 - Date read: 2026-10-06
 - Question for this platform: how a mature, central-registry ecosystem handles manifests, runtime security, verification, signing, kill switches, version pinning and pre-releases, and what the 2025 Open VSX incidents teach about registries that run CI over third-party code.
 
@@ -113,7 +113,7 @@ Both. Extensions run locally in the extension host; in remote setups `extensionK
 - Post-publication kill switch: a block list the client consults and acts on (auto-disable or uninstall, with a notice). Cheap to add to a static index (a `blocklist.json` with ids and version ranges) and the single most useful response tool both registries rely on.
 - Package signing with a registry key and a published `sha256`: a static index can still publish the hash of the pinned ref's archive at index-build time.
 - Verification that states exactly what it proves (domain or repository ownership, time in good standing) and nothing more; Open VSX's public ownership claim via a GitHub issue is a zero-cost, auditable process a Git index can copy.
-- Trusted publishing: if Clips Kitty ever accepts uploads rather than Git refs, prefer OIDC from the developer's CI over long-lived tokens.
+- Trusted publishing: if Vertico ever accepts uploads rather than Git refs, prefer OIDC from the developer's CI over long-lived tokens.
 
 ## 12. Avoid
 
@@ -121,7 +121,7 @@ Both. Extensions run locally in the extension host; in remote setups `extensionK
 - Long-lived publish tokens without prefix, expiry or easy revocation (Open VSX, October 2025).
 - Claiming a "sandbox" or "permissions" the runtime does not enforce; VS Code's own docs avoid that, and `capabilities.untrustedWorkspaces: 'limited'` shows how a half-enforced declaration reads: the host enforces what it can and the rest is the extension's promise. Label such fields "declared", not "enforced" (H5).
 - Treating download counts as trust signals: Eclipse itself says bots inflated GlassWorm's counts (H10 caution).
-- Trusting a pack's publisher transitively for its dependencies without saying so; VS Code states it, Clips Kitty should show it in the install dialog.
+- Trusting a pack's publisher transitively for its dependencies without saying so; VS Code states it, Vertico should show it in the install dialog.
 - Relying on a 6-month-plus verification waiting period as the only trust tier: it is honest but leaves new, legitimate developers unverified for half a year; pair it with a cheaper "repository ownership proven" tier.
 
 ## 13. Sources (all read 2026-10-06)

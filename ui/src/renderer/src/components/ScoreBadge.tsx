@@ -2,11 +2,11 @@
 export default function ScoreBadge({ score }: { score: number }): JSX.Element {
   const cls =
     score >= 80
-      ? 'bg-accent/20 text-accent'
+      ? 'bg-accent text-white'
       : score >= 65
-        ? 'bg-accent/10 text-accent/80'
-        : 'bg-raised text-muted'
+        ? 'bg-surface text-accent ring-1 ring-accent/30'
+        : 'bg-surface text-muted ring-1 ring-line'
   return (
-    <span className={`px-2 py-0.5 rounded-md text-sm font-bold tabular-nums ${cls}`}>{score}</span>
+    <span className={`px-2 py-0.5 rounded-md text-sm font-bold tabular-nums shadow-sm ${cls}`}>{score}</span>
   )
 }

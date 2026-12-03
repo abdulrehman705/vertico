@@ -147,7 +147,7 @@ def test_startup_settles_cut_off_sends_after_the_uploads_and_before_the_loop(tmp
     db = StateDB(tmp_path / "state.db")
     row = db.get_submission(sub_id)
     assert (row["status"], row["sent_by"], row["status_reason"]) == (
-        "awaiting_confirmation", "", "Clips Kitty closed while sending. Check the channel.")
+        "awaiting_confirmation", "", "Vertico closed while sending. Check the channel.")
     db.close()
 
 

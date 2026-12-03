@@ -12,7 +12,8 @@ export interface Appearance {
 }
 
 export const FONTS = [
-  { label: 'Default (Segoe UI)', value: "'Segoe UI', system-ui, sans-serif" },
+  { label: 'Default (system)', value: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" },
+  { label: 'Segoe UI', value: "'Segoe UI', system-ui, sans-serif" },
   { label: 'Arial', value: 'Arial, sans-serif' },
   { label: 'Verdana (high legibility)', value: 'Verdana, sans-serif' },
   { label: 'Tahoma', value: 'Tahoma, sans-serif' },
@@ -24,10 +25,11 @@ export const FONTS = [
 export const DEFAULT_APPEARANCE: Appearance = {
   font: FONTS[0].value,
   scale: 100,
-  textColor: '#f1f5f9'
+  textColor: '#151823'
 }
 
-const KEY = 'clips-studio-appearance'
+// v2: the app became light; a text colour saved for the dark theme would be unreadable.
+const KEY = 'vertico-appearance-v2'
 
 export function loadAppearance(): Appearance {
   try {

@@ -303,7 +303,7 @@ export default function TimelineEditor({
   const [ytStatus, setYtStatus] = useState<YouTubeStatus | null>(null)
   const [upStatus, setUpStatus] = useState<UploadPostStatus | null>(null)
   const [wsStatus, setWsStatus] = useState<UploadPostStatus | null>(null)
-  // WoopSocial is the one Clips Kitty leads with; Upload-Post is the
+  // WoopSocial is the one Vertico leads with; Upload-Post is the
   // alternative for anyone who needs what it does that WoopSocial does not.
   const [provider, setProvider] = useState<Provider>('woopsocial')
   // Both, not just the toggle: a tab that can only say 'not connected'
@@ -1329,7 +1329,7 @@ export default function TimelineEditor({
   })
 
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-3">
+    <div className="border border-line rounded-lg p-3 space-y-3">
       {showKeys && (
         <div
           className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6"
@@ -1339,7 +1339,7 @@ export default function TimelineEditor({
           aria-label={t("Keyboard shortcuts")}
         >
           <div
-            className="bg-surface border border-raised/60 rounded-2xl p-5 w-full max-w-md"
+            className="bg-surface border border-line rounded-2xl p-5 w-full max-w-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
@@ -1372,7 +1372,7 @@ export default function TimelineEditor({
               ).map(([k, what]) => (
                 <div key={k} className="flex items-center gap-3">
                   <dt className="shrink-0">
-                    <kbd className="bg-raised border border-raised/80 rounded px-1.5 py-0.5 text-xs font-mono">
+                    <kbd className="bg-raised border border-line rounded px-1.5 py-0.5 text-xs font-mono">
                       {k}
                     </kbd>
                   </dt>
@@ -1500,7 +1500,7 @@ export default function TimelineEditor({
             tabIndex={0}
           >
             {/* time ruler */}
-            <div className="absolute top-0 inset-x-0 h-4 border-b border-raised/40 pointer-events-none">
+            <div className="absolute top-0 inset-x-0 h-4 border-b border-line pointer-events-none">
               {ruler.ticks.map((t) => (
                 <div key={t} className="absolute top-0 h-full" style={{ left: pct(t) }}>
                   <div className="absolute bottom-0 left-0 w-px h-1.5 bg-muted/60" />
@@ -1628,7 +1628,7 @@ export default function TimelineEditor({
       </div>
 
       {/* ── editing tabs (grouped, CapCut-style) ── */}
-      <div className="flex gap-0.5 border-b border-raised/60 text-xs overflow-x-auto" role="tablist">
+      <div className="flex gap-0.5 border-b border-line text-xs overflow-x-auto" role="tablist">
         {tabs.map((t) => {
           const changed =
             (t.id === 'captions' && (styleDirty || captionsDirty || wordEdits.length > 0 || speakerDirty)) ||
@@ -1816,7 +1816,7 @@ export default function TimelineEditor({
 
       {/* caption font & style for this clip */}
       {activeTab === 'captions' && (
-        <div className="border border-raised/60 rounded-lg p-3">
+        <div className="border border-line rounded-lg p-3">
           <label
             className="flex items-center gap-1.5 cursor-pointer text-xs mb-2"
             title={t("Burn captions into this clip. Off keeps the clip without captions when you edit it; Apply or Update preview to see it.")}
@@ -1852,7 +1852,7 @@ export default function TimelineEditor({
 
       {/* watermark / branding for this clip */}
       {activeTab === 'watermark' && (
-        <div className="border border-raised/60 rounded-lg p-3 space-y-2">
+        <div className="border border-line rounded-lg p-3 space-y-2">
           {!watermark ? (
             <button
               className="bg-raised px-2.5 py-1.5 rounded-md text-xs hover:bg-raised/70"
@@ -1933,7 +1933,7 @@ export default function TimelineEditor({
             max={200}
             value={Math.round(edit.volume * 100)}
             disabled={edit.mute_all}
-            className="w-24 accent-[#38BDF8]"
+            className="w-24 accent-accent"
             onChange={(e) => setEdit({ ...edit, volume: Number(e.target.value) / 100 })}
             onMouseUp={() => setHistory((h) => [...h.slice(-30), { edit }])}
           />
@@ -1945,7 +1945,7 @@ export default function TimelineEditor({
             <select
               value={edit[k]}
               onChange={(e) => push({ ...edit, [k]: Number(e.target.value) })}
-              className="bg-base border border-raised rounded px-1 py-0.5"
+              className="bg-base border border-line rounded px-1 py-0.5"
             >
               <option value={0}>off</option>
               <option value={0.3}>0.3s</option>
@@ -2034,7 +2034,7 @@ export default function TimelineEditor({
             <select
               value={edit.speed ?? 1}
               onChange={(e) => push({ ...edit, speed: Number(e.target.value) })}
-              className="bg-base border border-raised rounded px-1 py-0.5"
+              className="bg-base border border-line rounded px-1 py-0.5"
             >
               {[0.75, 1, 1.25, 1.5, 2].map((s) => (
                 <option key={s} value={s}>
@@ -2048,7 +2048,7 @@ export default function TimelineEditor({
             <input
               value={edit.hook?.text ?? ''}
               placeholder={t("big top text for the first seconds, e.g. WAIT FOR IT…")}
-              className="flex-1 bg-base border border-raised rounded px-2 py-1"
+              className="flex-1 bg-base border border-line rounded px-2 py-1"
               onChange={(e) =>
                 setEdit({
                   ...edit,
@@ -2064,7 +2064,7 @@ export default function TimelineEditor({
             <select
               value={edit.hook.seconds}
               onChange={(e) => push({ ...edit, hook: { ...edit.hook!, seconds: Number(e.target.value) } })}
-              className="bg-base border border-raised rounded px-1 py-0.5"
+              className="bg-base border border-line rounded px-1 py-0.5"
               aria-label={t("How long the hook title stays on screen")}
             >
               {[2, 3, 5, 8].map((s) => (
@@ -2081,7 +2081,7 @@ export default function TimelineEditor({
             <input
               value={edit.music?.path ?? ''}
               placeholder={t("background music — loops under the clip")}
-              className="flex-1 bg-base border border-raised rounded px-2 py-1"
+              className="flex-1 bg-base border border-line rounded px-2 py-1"
               onChange={(e) =>
                 setEdit({
                   ...edit,
@@ -2126,7 +2126,7 @@ export default function TimelineEditor({
                   min={5}
                   max={100}
                   value={Math.round(edit.music.volume * 100)}
-                  className="w-20 accent-[#38BDF8]"
+                  className="w-20 accent-accent"
                   onChange={(e) =>
                     setEdit({ ...edit, music: { ...edit.music!, volume: Number(e.target.value) / 100 } })
                   }

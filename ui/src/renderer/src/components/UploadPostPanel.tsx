@@ -297,7 +297,7 @@ export default function UploadPostPanel({
               className={`px-2.5 py-1 rounded-lg border transition-colors ${
                 provider === p
                   ? 'border-accent bg-accent/15 text-ink'
-                  : 'border-raised text-muted hover:text-ink'
+                  : 'border-line text-muted hover:text-ink'
               }`}
             >
               {PROVIDER_LABEL[p]}
@@ -347,7 +347,7 @@ export default function UploadPostPanel({
                 className={`px-3 py-1.5 rounded-lg text-xs border transition-colors ${
                   on
                     ? 'border-accent bg-accent/15 text-ink'
-                    : 'border-raised text-muted hover:text-ink'
+                    : 'border-line text-muted hover:text-ink'
                 } ${!linked ? 'opacity-50' : ''}`}
               >
                 {on ? '✓ ' : !linked ? '○ ' : ''}
@@ -450,7 +450,7 @@ export default function UploadPostPanel({
             const mine = overrides[id] ?? {}
             const needs = Object.entries(cap.requires)
             return (
-              <div key={id} className="border border-raised/60 rounded-lg">
+              <div key={id} className="border border-line rounded-lg">
                 <button
                   className="w-full flex items-center justify-between px-2.5 py-1.5 text-xs"
                   onClick={() => setExpanded(open ? null : id)}
@@ -558,7 +558,7 @@ export default function UploadPostPanel({
               className={`px-3 py-1.5 rounded-lg border transition-colors ${
                 when === id
                   ? 'border-accent bg-accent/15 text-ink'
-                  : 'border-raised text-muted hover:text-ink'
+                  : 'border-line text-muted hover:text-ink'
               }`}
             >
               {label}
@@ -621,7 +621,7 @@ export default function UploadPostPanel({
       {error && <p className="text-xs text-error">{error}</p>}
 
       {rows.length > 0 && (
-        <div className="space-y-1.5 border-t border-raised/60 pt-3">
+        <div className="space-y-1.5 border-t border-line pt-3">
           <p className="label">{t('Where it went')}</p>
           {rows.map((row) => {
             const via = rowProvider(row)

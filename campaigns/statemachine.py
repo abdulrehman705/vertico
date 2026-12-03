@@ -132,7 +132,7 @@ REASONS = {
     "destination_unusable": "The webhook can't be used: submit it by hand or pick another",
     "send_ambiguous": "Check Discord: it may have been posted",
     "sending_stale": "Check Discord: it may have been posted",
-    "restart": "Clips Kitty closed while sending. Check the channel.",
+    "restart": "Vertico closed while sending. Check the channel.",
     "send_gone": "The webhook is gone: submit it by hand or pick another",
     "send_denied": "The webhook isn't allowed to post there any more",
     "send_forum": "This channel is a forum: set Forum on the destination",

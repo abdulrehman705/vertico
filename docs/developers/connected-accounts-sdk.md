@@ -1,6 +1,6 @@
 # Connected accounts in a pipeline
 
-Clips Kitty owns account connections. A pipeline does not register an OAuth
+Vertico owns account connections. A pipeline does not register an OAuth
 client, run a login flow, store Twitch tokens, or ask the creator to connect an
 account again. Connections belong to the main application and can be reused by
 game-specific pipelines and other integrations.
@@ -44,8 +44,8 @@ because the account was disconnected, consent was revoked, a required scope is
 missing, or Twitch is unavailable. `AccountOperationError.status` is the HTTP
 status: 400 a refused argument, 401 Twitch needs reconnecting, 403 not granted,
 404 gone, 412 the video's Twitch timeline is not verified, 429 a limit, 502 or
-503 Twitch or the connection is unavailable (0 when Clips Kitty didn't answer).
-`AccountOperationError.code` is the fixed word Clips Kitty gave, which tells
+503 Twitch or the connection is unavailable (0 when Vertico didn't answer).
+`AccountOperationError.code` is the fixed word Vertico gave, which tells
 apart refusals that share a status, and the error's message follows it:
 
 | `code` | Status | Meaning |
@@ -60,17 +60,17 @@ apart refusals that share a status, and the error's message follows it:
 | `run_limit` | 429 | This run's own request limit |
 | `rate_limited` | 429 | Twitch's rate limit |
 | `provider_unavailable` | 503 | Twitch could not be reached or is having trouble |
-| `unavailable`, `provider_not_configured`, `credential_store_unavailable` | 503 | A part of Clips Kitty's Twitch support isn't running or set up |
+| `unavailable`, `provider_not_configured`, `credential_store_unavailable` | 503 | A part of Vertico's Twitch support isn't running or set up |
 | `failed` | 502 | Anything else |
 
-A code is "" when Clips Kitty sent none. No response body or provider text
+A code is "" when Vertico sent none. No response body or provider text
 reaches the message. Standalone SDK samples do not grant real account access.
 
-A plugin that uses these needs a Clips Kitty that knows the `twitch.*`
+A plugin that uses these needs a Vertico that knows the `twitch.*`
 permissions. Set `requires.clips_kitty` to the first release that bundles
-Connected Accounts. An older Clips Kitty refuses the manifest as naming an
+Connected Accounts. An older Vertico refuses the manifest as naming an
 unknown permission, before it compares versions, so it says nothing about
-needing a newer release ([Versioning](versioning.md#connected-accounts-and-older-clips-kitty)).
+needing a newer release ([Versioning](versioning.md#connected-accounts-and-older-vertico)).
 
 | Manifest permission | SDK operation | Host restrictions |
 | --- | --- | --- |

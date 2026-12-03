@@ -93,7 +93,7 @@ export default function BrandingEditor(): JSX.Element {
   }
 
   return (
-    <div className="w-full space-y-3 border-t border-raised/60 pt-3">
+    <div className="w-full space-y-3 border-t border-line pt-3">
       <div className="flex items-center gap-2 flex-wrap">
         <p className="label shrink-0">Branding profile</p>
         <select

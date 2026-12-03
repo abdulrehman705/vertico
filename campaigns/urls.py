@@ -1,7 +1,7 @@
 """A submission's public link: where it comes from, and checking one.
 
 Nothing is ever invented. A link comes from a provider's row (WoopSocial or
-Upload-Post), from a YouTube video Clips Kitty uploaded itself, or from the
+Upload-Post), from a YouTube video Vertico uploaded itself, or from the
 user. When none of those has one yet, the answer says why and the submission
 keeps waiting.
 """
@@ -69,7 +69,7 @@ BLOCKED_PROVIDER = ("The link the publisher returned doesn't look like a public 
 PRIVATE = "This video is private on YouTube"
 STILL_PRIVATE = ("Still not public on YouTube a day after its scheduled time: "
                  "check it, then enter its link")
-UPLOAD_GONE = ("Clips Kitty no longer has this YouTube upload's record (its clip was deleted): "
+UPLOAD_GONE = ("Vertico no longer has this YouTube upload's record (its clip was deleted): "
                "check the link, then confirm it")
 
 
@@ -125,7 +125,7 @@ def validate(platform: str, url: str) -> tuple[str, str]:
         return "", "That isn't a link to a post"
     found = platform_of(text)
     if found is None:
-        return "", "Clips Kitty can't tell which platform that link is on"
+        return "", "Vertico can't tell which platform that link is on"
     if found != platform:
         return "", f"That's a {platform_label(found)} link, not a {platform_label(platform)} one"
     host = _CANONICAL_HOSTS.get(host, host)

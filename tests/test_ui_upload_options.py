@@ -5,7 +5,7 @@ link, and the engine's POST /videos/local takes the same options
 (server/api.py LocalVideoIn). The app's request (lib/api.ts addLocalVideo)
 names each field it sends, so an option added to the list and the engine but
 not to that request was dropped for uploads without a word: the chosen Gaming
-detector, Sports and the clip direction ran as Clips Kitty's own scoring.
+detector, Sports and the clip direction ran as Vertico's own scoring.
 
 Read from the source, as tests/test_ui_steps.py reads the job form's: the
 request has no harness of its own.

@@ -3,7 +3,7 @@ import { api, errorText } from '../lib/api'
 import { t } from '../lib/i18n'
 import { workerSummary, type RemoteRenderState, type RenderWorker } from '../lib/remoteRender'
 
-const DOCS = 'https://github.com/ColinGPT9/clips-studio/blob/main/docs/REMOTE-RENDERING.md'
+const DOCS = 'https://github.com/abdulrehman705/vertico/blob/main/docs/REMOTE-RENDERING.md'
 
 /** Remote rendering: another PC of yours renders the clips, so this one
  *  stays free. Lives under Settings → Advanced settings, off by default:
@@ -69,7 +69,7 @@ export default function RemoteRenderCard(): JSX.Element {
       <label className="flex items-start gap-3 cursor-pointer">
         <input
           type="checkbox"
-          className="size-4 mt-0.5 accent-[#38BDF8]"
+          className="size-4 mt-0.5 accent-accent"
           checked={s.enabled}
           disabled={busy}
           onChange={(e) => void run(() => api.setRemoteRender({ enabled: e.target.checked }))}
@@ -77,7 +77,7 @@ export default function RemoteRenderCard(): JSX.Element {
         <span>
           <span className="text-sm font-medium">{t('Remote rendering')}</span>
           <span className="block text-xs text-muted">
-            {t('Another computer of yours renders the clips, so this one stays free while a long stream is processed. Both need Clips Kitty, on the same network or the same Tailscale tailnet.')}{' '}
+            {t('Another computer of yours renders the clips, so this one stays free while a long stream is processed. Both need Vertico, on the same network or the same Tailscale tailnet.')}{' '}
             <button className="underline" onClick={() => void window.studio.openExternal(DOCS)}>
               {t('How it works')}
             </button>
@@ -214,7 +214,7 @@ export default function RemoteRenderCard(): JSX.Element {
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#38BDF8]"
+                    className="size-4 accent-accent"
                     checked={tp.enabled}
                     disabled={busy}
                     onChange={(e) => void run(() => api.setThisPcWorker({ enabled: e.target.checked }))}
@@ -224,7 +224,7 @@ export default function RemoteRenderCard(): JSX.Element {
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#38BDF8]"
+                    className="size-4 accent-accent"
                     checked={tp.draining}
                     disabled={busy || !tp.enabled}
                     onChange={(e) => void run(() => api.setThisPcWorker({ draining: e.target.checked }))}
@@ -284,7 +284,7 @@ function RenderOn({
           <input
             type="radio"
             name="render-on"
-            className="mt-1 accent-[#38BDF8]"
+            className="mt-1 accent-accent"
             checked={mode === value}
             disabled={disabled}
             onChange={() => onPick(value)}

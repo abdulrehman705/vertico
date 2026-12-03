@@ -123,7 +123,7 @@ def test_with_no_client_id_sign_in_is_off_and_everything_else_works(db, tmp_path
         with pytest.raises(DiscordError) as caught:
             service.start_sign_in(db, discord_oauth.PendingSignIns(), purpose=purpose, port=8765, now=NOW)
         assert caught.value.code == "not_configured"
-        assert caught.value.message == "Discord sign-in isn't set up in this version of Clips Kitty."
+        assert caught.value.message == "Discord sign-in isn't set up in this version of Vertico."
     dest = _add(db, tmp_path)
     assert dest["state"] == "connected"
     sent = service.send_test_message(db, tmp_path, FakeDiscordHTTP((200, {"id": "600000000000000001",
@@ -460,7 +460,7 @@ def test_the_test_message_posts_and_links_to_itself(db, tmp_path):
     got = service.send_test_message(db, tmp_path, http, dest["id"])
     assert got == {"ok": True, "error": "",
                    "message_url": f"https://discord.com/channels/{GUILDS[0]['id']}/{CHANNEL_ID}/600000000000000001"}
-    assert http.calls[0]["json"]["content"] == "Clips Kitty test message. You can delete it."
+    assert http.calls[0]["json"]["content"] == "Vertico test message. You can delete it."
     assert http.calls[0]["json"]["allowed_mentions"] == {"parse": []}
     assert db.get_destination(dest["id"])["last_sent_at"] > 0
 
@@ -469,7 +469,7 @@ def test_a_forum_destination_tests_in_a_new_thread_or_its_own(db, tmp_path):
     forum = _add(db, tmp_path, is_forum=True)
     http = FakeDiscordHTTP((200, {"id": "1", "channel_id": "700000000000000005"}))
     service.send_test_message(db, tmp_path, http, forum["id"])
-    assert http.calls[0]["json"]["thread_name"] == "Clips Kitty test"
+    assert http.calls[0]["json"]["thread_name"] == "Vertico test"
     service.update_destination(db, tmp_path, FakeDiscordHTTP(), forum["id"], thread_id="700000000000000001")
     http.add((200, {"id": "2", "channel_id": "700000000000000001"}))
     service.send_test_message(db, tmp_path, http, forum["id"])

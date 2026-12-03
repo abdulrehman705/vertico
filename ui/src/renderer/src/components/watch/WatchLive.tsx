@@ -17,7 +17,7 @@ const TONE: Record<string, string> = {
   learned: 'text-accent'
 }
 
-/** The live panel: that Clips Kitty is watching, what it is doing this
+/** The live panel: that Vertico is watching, what it is doing this
  *  second, and the last few things it did. Big enough to read on a screen
  *  recording, and fed by the engine's own steps rather than guessed. */
 export default function WatchLive(): JSX.Element | null {
@@ -64,7 +64,7 @@ export default function WatchLive(): JSX.Element | null {
 
   return (
     <section
-      className={`card space-y-3 border ${on ? 'border-success/40' : 'border-raised'}`}
+      className={`card space-y-3 border ${on ? 'border-success/40' : 'border-line'}`}
       aria-label={t('Live')}
       aria-live="polite"
     >
@@ -104,7 +104,7 @@ export default function WatchLive(): JSX.Element | null {
       )}
 
       {live.events.length > 0 && (
-        <ul className="space-y-1 border-t border-raised/60 pt-2">
+        <ul className="space-y-1 border-t border-line pt-2">
           {live.events.slice(0, 8).map((e, i) => (
             <li key={`${e.at}-${i}`} className="text-sm flex gap-3">
               <span className="text-xs text-muted w-20 shrink-0 tabular-nums pt-0.5">

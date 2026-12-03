@@ -116,7 +116,7 @@ export default function YouTubeThumbnail({
   }
 
   return (
-    <fieldset className="border border-raised/60 rounded-lg p-3 space-y-2">
+    <fieldset className="border border-line rounded-lg p-3 space-y-2">
       <legend className="label px-1">{t('Thumbnail')}</legend>
 
       <div className="grid grid-cols-3 gap-2">
@@ -128,7 +128,7 @@ export default function YouTubeThumbnail({
             onClick={() => pick(at)}
             aria-label={`${t('Use the frame at')} ${at.toFixed(1)}s`}
             className={`relative rounded-md overflow-hidden border-2 transition-colors ${
-              chosenAt === at ? 'border-accent' : 'border-transparent hover:border-raised'
+              chosenAt === at ? 'border-accent' : 'border-transparent hover:border-line'
             }`}
           >
             <img
@@ -151,7 +151,7 @@ export default function YouTubeThumbnail({
               onClick={() => pickGenerated(i)}
               aria-label={`${t('Use generated thumbnail')} ${i + 1}`}
               className={`relative rounded-md overflow-hidden border-2 transition-colors ${
-                chosenGenerated === i ? 'border-accent' : 'border-transparent hover:border-raised'
+                chosenGenerated === i ? 'border-accent' : 'border-transparent hover:border-line'
               }`}
             >
               <img

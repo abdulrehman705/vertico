@@ -41,12 +41,12 @@ function client(session = 'desktop-session') {
 
 async function main() {
   const absent = client('')
-  await assert.rejects(absent.connectedAccounts.status(), /requires the Clips Kitty desktop app/)
-  await assert.rejects(absent.streamWorkflows.startMonitor('twitch:123'), /requires the Clips Kitty desktop app/)
-  await assert.rejects(absent.streamWorkflows.stopMonitor('twitch:123'), /requires the Clips Kitty desktop app/)
-  await assert.rejects(absent.streamWorkflows.streams('twitch:123'), /requires the Clips Kitty desktop app/)
-  await assert.rejects(absent.streamWorkflows.bindRecording('twitch:123', {}), /requires the Clips Kitty desktop app/)
-  await assert.rejects(absent.streamWorkflows.retryRecording('twitch:123', '456'), /requires the Clips Kitty desktop app/)
+  await assert.rejects(absent.connectedAccounts.status(), /requires the Vertico desktop app/)
+  await assert.rejects(absent.streamWorkflows.startMonitor('twitch:123'), /requires the Vertico desktop app/)
+  await assert.rejects(absent.streamWorkflows.stopMonitor('twitch:123'), /requires the Vertico desktop app/)
+  await assert.rejects(absent.streamWorkflows.streams('twitch:123'), /requires the Vertico desktop app/)
+  await assert.rejects(absent.streamWorkflows.bindRecording('twitch:123', {}), /requires the Vertico desktop app/)
+  await assert.rejects(absent.streamWorkflows.retryRecording('twitch:123', '456'), /requires the Vertico desktop app/)
   assert.equal(absent.calls.length, 0, 'a browser without desktop authentication must make no account request')
 
   const c = client()

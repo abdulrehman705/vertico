@@ -184,7 +184,7 @@ export default function YouTubePanel({
 
   if (!status.connected) {
     return (
-      <div className="border border-raised/60 rounded-lg p-3 space-y-2">
+      <div className="border border-line rounded-lg p-3 space-y-2">
         <p className="text-sm font-medium">{t('YouTube')}</p>
         <p className="text-xs text-muted">
           {status.has_client
@@ -203,7 +203,7 @@ export default function YouTubePanel({
   if (progress) {
     const pct = Math.round(progress.fraction * 100)
     return (
-      <div className="border border-raised/60 rounded-lg p-3 space-y-3">
+      <div className="border border-line rounded-lg p-3 space-y-3">
         <p className="text-sm font-medium">{progress.message || t('Publishing…')}</p>
         <div
           className="h-2 rounded-full bg-raised overflow-hidden"
@@ -313,9 +313,9 @@ export default function YouTubePanel({
       </button>
       {notice && <p className="text-xs text-error">{notice}</p>}
 
-      <details className="border border-raised/60 rounded-lg">
+      <details className="border border-line rounded-lg">
         <summary className="px-3 py-2 text-xs cursor-pointer hover:bg-raised/40 rounded-lg">
-          {t("What Clips Kitty can't set")}
+          {t("What Vertico can't set")}
         </summary>
         <div className="p-3 pt-0 text-[11px] text-muted space-y-1">
           <p>
@@ -338,7 +338,7 @@ function PublishedBanner({ record }: { record: PublishRecord }): JSX.Element {
   return (
     <div
       className={`border rounded-lg p-3 space-y-1 text-xs ${
-        bad ? 'border-warn/60 bg-warn/10' : 'border-raised/60'
+        bad ? 'border-warn/60 bg-warn/10' : 'border-line'
       }`}
     >
       <p className="font-medium">

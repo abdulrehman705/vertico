@@ -43,7 +43,7 @@ export default function PipelineFields({
   missingText?: string
   /** Shows a ✕ that takes this row away. */
   onRemove?: () => void
-  /** An empty selection leaves finding to Clips Kitty's built-in detector. */
+  /** An empty selection leaves finding to Vertico's built-in detector. */
   defaultChoiceLabel?: string
   /** Gaming uses detector defaults alongside the shared gaming controls. */
   showSettings?: boolean
@@ -155,7 +155,7 @@ export default function PipelineFields({
                 {spec.type === 'boolean' ? (
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#38BDF8]"
+                    className="size-4 accent-accent"
                     checked={Boolean(v)}
                     onChange={(e) => set(n, spec, e.target.checked)}
                   />

@@ -6,9 +6,9 @@ import { woopTargetLabel, type WoopAccount } from '../lib/woopTargets'
 
 /** Settings for publishing through WoopSocial.
  *
- *  The provider Clips Kitty leads with, and the default in the editor.
+ *  The provider Vertico leads with, and the default in the editor.
  *  Bring-your-own-key like the other one: the creator's own account, their
- *  own connected socials, their own allowance. Clips Kitty holds no shared
+ *  own connected socials, their own allowance. Vertico holds no shared
  *  key and pays for nothing.
  *
  *  Why this one first: their free plan connects two accounts with API
@@ -224,7 +224,7 @@ export default function WoopSocialCard(): JSX.Element {
           <h3 className="font-semibold">{t('Publish through WoopSocial')}</h3>
           <p className="text-xs text-muted mt-1 max-w-xl">
             {t(
-              'Send a clip to YouTube, TikTok, Instagram and more in one go, through your own WoopSocial account. Their free plan connects two accounts. Your accounts are connected on WoopSocial, not here, so Clips Kitty never asks for a social password.'
+              'Send a clip to YouTube, TikTok, Instagram and more in one go, through your own WoopSocial account. Their free plan connects two accounts. Your accounts are connected on WoopSocial, not here, so Vertico never asks for a social password.'
             )}
           </p>
         </div>
@@ -242,9 +242,9 @@ export default function WoopSocialCard(): JSX.Element {
 
       {status.enabled && (
         <>
-          <p className="text-[11px] text-muted border-l-2 border-raised pl-2">
+          <p className="text-[11px] text-muted border-l-2 border-line pl-2">
             {t(
-              'Publishing this way sends the clip and its details to WoopSocial, which delivers them to the platforms you pick. Everything else in Clips Kitty still runs on your PC.'
+              'Publishing this way sends the clip and its details to WoopSocial, which delivers them to the platforms you pick. Everything else in Vertico still runs on your PC.'
             )}
           </p>
 
@@ -331,7 +331,7 @@ export default function WoopSocialCard(): JSX.Element {
                       className={`px-2.5 py-1 rounded-lg text-xs border ${
                         on
                           ? 'border-success/50 text-success'
-                          : 'border-raised text-muted hover:text-ink'
+                          : 'border-line text-muted hover:text-ink'
                       }`}
                       disabled={busy}
                       onClick={() => void connect(p.id)}
@@ -352,7 +352,7 @@ export default function WoopSocialCard(): JSX.Element {
           )}
 
           {!status.has_key && (
-            <div className="border border-raised rounded-lg p-3 space-y-2">
+            <div className="border border-line rounded-lg p-3 space-y-2">
               {/* Numbered, because "copy your API key from their dashboard"
                   is one sentence that assumes the reader has met an API key
                   before. Most creators have not, and that is the step they
@@ -398,13 +398,13 @@ export default function WoopSocialCard(): JSX.Element {
                   and 32 were rejected. */}
               <p className="text-xs text-warn">
                 {t(
-                  'Worth knowing: YouTube allows about 5 posts a day on the free plan. Use the posts-a-day setting when you publish and Clips Kitty spreads them out for you.'
+                  'Worth knowing: YouTube allows about 5 posts a day on the free plan. Use the posts-a-day setting when you publish and Vertico spreads them out for you.'
                 )}
               </p>
               {affiliate && (
                 <p className="text-[11px] text-muted">
                   {t(
-                    'Affiliate link - Clips Kitty may earn a commission if you sign up through it, at no extra cost to you.'
+                    'Affiliate link - Vertico may earn a commission if you sign up through it, at no extra cost to you.'
                   )}
                 </p>
               )}

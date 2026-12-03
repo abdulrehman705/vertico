@@ -34,7 +34,7 @@ AUDIENCE_MESSAGES = {
     "source_timeline_unknown": "Viewer nominations need this stream's chat timing matched to its Twitch VOD, "
                                "then a verified whole-VOD download or explicit local-source alignment.",
     "account_unavailable": "Reconnect Twitch in Settings to read viewer nominations.",
-    "storage_unavailable": "Clips Kitty couldn't open its viewer nomination storage.",
+    "storage_unavailable": "Vertico couldn't open its viewer nomination storage.",
 }
 
 

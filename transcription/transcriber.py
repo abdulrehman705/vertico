@@ -26,14 +26,14 @@ from core.models import Segment
 _CUBLAS12 = ("cublasLt64_12.dll", "cublas64_12.dll")   # the first is the second's dependency
 _GPU_LIBRARY_ERROR = re.compile(r"cublas|cudnn|cuda", re.IGNORECASE)
 _NO_CUBLAS12 = ("GPU transcription needs NVIDIA's cuBLAS 12 (cublas64_12.dll), which isn't on this PC. "
-                "Reinstalling Clips Kitty brings it back (from source: pip install -r requirements.txt).")
+                "Reinstalling Vertico brings it back (from source: pip install -r requirements.txt).")
 
 
 def _cublas12_dirs() -> list[Path]:
     """Where cuBLAS 12 may be, the app's own copy first."""
     dirs: list[Path] = []
     if getattr(sys, "frozen", False):
-        # Where the installed app's build puts it (clips-studio.spec), found
+        # Where the installed app's build puts it (vertico.spec), found
         # even if the namespace package doesn't import in the frozen app.
         dirs.append(Path(getattr(sys, "_MEIPASS", "")) / "nvidia" / "cublas" / "bin")
     try:

@@ -216,7 +216,7 @@ function StorageCard(): JSX.Element {
             {done && <span className="text-xs text-muted">{done}</span>}
           </div>
 
-          <p className="text-[11px] text-muted/80 border-t border-raised/60 pt-2">
+          <p className="text-[11px] text-muted/80 border-t border-line pt-2">
             {t('Source videos')}: {info.sources.files} · {GB(info.sources.bytes)}.{' '}
             {t(
               'These are the biggest thing on disk and are NOT touched - editing, re-rendering and translated burns all read them. Delete a video from the Dashboard to remove its source along with its clips.'
@@ -276,7 +276,7 @@ function VideoStorageCard(): JSX.Element {
         {info.videos.map((v) => (
           <div
             key={v.video_id}
-            className="flex items-center gap-3 text-xs border-t border-raised/50 pt-2"
+            className="flex items-center gap-3 text-xs border-t border-line pt-2"
           >
             <div className="flex-1 min-w-0">
               <p className="truncate">{v.title}</p>
@@ -314,7 +314,7 @@ function VideoStorageCard(): JSX.Element {
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-3 border-t border-raised/60 pt-2">
+      <div className="flex items-center gap-3 border-t border-line pt-2">
         <span className="text-xs text-muted">
           {t('Total on disk')}: {GB(info.total_bytes)}
         </span>
@@ -365,7 +365,7 @@ function AppearanceCard(): JSX.Element {
           step={12.5}
           value={appearance.scale}
           onChange={(e) => update({ scale: Number(e.target.value) })}
-          className="w-full mt-1 accent-[#38BDF8]"
+          className="w-full mt-1 accent-accent"
         />
       </div>
       <div className="flex items-end gap-3">
@@ -378,7 +378,7 @@ function AppearanceCard(): JSX.Element {
             type="color"
             value={appearance.textColor}
             onChange={(e) => update({ textColor: e.target.value })}
-            className="mt-1 h-10 w-16 bg-raised rounded-lg cursor-pointer border border-raised"
+            className="mt-1 h-10 w-16 bg-raised rounded-lg cursor-pointer border border-line"
           />
         </div>
         <button className="btn-ghost" onClick={() => update(DEFAULT_APPEARANCE)}>
@@ -407,7 +407,7 @@ function UpdateCard(): JSX.Element {
     // API must degrade to "updates unavailable", never take the window down.
     const updater = window.studio?.update
     if (!updater) {
-      setState({ state: 'error', message: 'Updates are unavailable — restart Clips Kitty.' })
+      setState({ state: 'error', message: 'Updates are unavailable — restart Vertico.' })
       return
     }
     updater.prefs().then((p) => setChannel(p.channel))
@@ -415,7 +415,7 @@ function UpdateCard(): JSX.Element {
   }, [])
 
   const line = ((): string => {
-    if (!asked && !state) return 'Clips Kitty checks for updates when it starts.'
+    if (!asked && !state) return 'Vertico checks for updates when it starts.'
     switch (state?.state) {
       case 'checking':
         return 'Checking…'
@@ -444,7 +444,7 @@ function UpdateCard(): JSX.Element {
       case 'error':
         return `Could not check: ${state.message ?? 'unknown error'}`
       default:
-        return 'Clips Kitty checks for updates when it starts.'
+        return 'Vertico checks for updates when it starts.'
     }
   })()
 
@@ -513,7 +513,7 @@ function SetupCard(): JSX.Element {
         <p className="text-sm text-muted">Checking what this install has…</p>
       ) : missing.length === 0 ? (
         <p className="text-sm text-muted">
-          Everything Clips Kitty needs is installed and working.
+          Everything Vertico needs is installed and working.
         </p>
       ) : (
         <div className="text-sm">
@@ -549,12 +549,12 @@ function NotificationsCard(): JSX.Element {
     <div className="card space-y-3">
       <h3 className="font-semibold">{t('Notifications')}</h3>
       <p className="text-sm text-muted">
-        {t('Desktop notifications while a queue processes. Only shown when Clips Kitty is not the window you are looking at.')}
+        {t('Desktop notifications while a queue processes. Only shown when Vertico is not the window you are looking at.')}
       </p>
       <label className="flex items-center gap-2 cursor-pointer text-sm">
         <input
           type="checkbox"
-          className="size-4 accent-[#38BDF8]"
+          className="size-4 accent-accent"
           checked={onFinish}
           onChange={(e) => {
             setOnFinish(e.target.checked)
@@ -566,7 +566,7 @@ function NotificationsCard(): JSX.Element {
       <label className="flex items-center gap-2 cursor-pointer text-sm">
         <input
           type="checkbox"
-          className="size-4 accent-[#38BDF8]"
+          className="size-4 accent-accent"
           checked={onEmpty}
           onChange={(e) => {
             setOnEmpty(e.target.checked)
@@ -695,7 +695,7 @@ function YouTubeCookiesSetting(): JSX.Element {
       <label
         className="flex items-center gap-3 text-sm"
         title={t(
-          'Only if YouTube keeps refusing downloads with "Sign in to confirm you\'re not a bot". Clips Kitty then asks once more as you, with your YouTube sign-in. Firefox: sign in to YouTube in Firefox. A cookies.txt file: export one from a browser signed in to YouTube with a cookies.txt extension. Chrome and Edge lock theirs while open, so they are not offered. Every other download stays signed out.'
+          'Only if YouTube keeps refusing downloads with "Sign in to confirm you\'re not a bot". Vertico then asks once more as you, with your YouTube sign-in. Firefox: sign in to YouTube in Firefox. A cookies.txt file: export one from a browser signed in to YouTube with a cookies.txt extension. Chrome and Edge lock theirs while open, so they are not offered. Every other download stays signed out.'
         )}
       >
         <span>{t('YouTube cookies')}</span>
@@ -763,7 +763,7 @@ function BrandingCard(): JSX.Element {
             }
           }}
         />
-        <span className="text-sm">{t('Add the Clips Kitty end card to every clip')}</span>
+        <span className="text-sm">{t('Add the Vertico end card to every clip')}</span>
       </label>
     </div>
   )
@@ -771,7 +771,7 @@ function BrandingCard(): JSX.Element {
 
 export default function Settings(): JSX.Element {
   return (
-    <div className="p-6 space-y-5 max-w-xl">
+    <div className="p-6 max-w-6xl xl:columns-2 xl:gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid [&>h2]:[column-span:all]">
       <h2 className="text-2xl font-bold">{t('Settings')}</h2>
 
       <LanguageCard />
@@ -796,7 +796,7 @@ export default function Settings(): JSX.Element {
       <ConnectedAccountsCard />
 
       {/* WoopSocial first: its free plan covers most creators, and it is
-          the one Clips Kitty recommends. Upload-Post last, as the
+          the one Vertico recommends. Upload-Post last, as the
           alternative for anyone who wants Bluesky, thumbnails or a queue. */}
       <WoopSocialCard />
       <YouTubeCard />
@@ -813,7 +813,7 @@ export default function Settings(): JSX.Element {
         <h3 className="font-semibold">{t('Advanced settings')}</h3>
         <MinScoreSetting />
         <YouTubeCookiesSetting />
-        <p className="text-xs text-muted border-t border-raised/60 pt-3">{t('For multi-PC setups')}</p>
+        <p className="text-xs text-muted border-t border-line pt-3">{t('For multi-PC setups')}</p>
         <RemoteRenderCard />
       </div>
 

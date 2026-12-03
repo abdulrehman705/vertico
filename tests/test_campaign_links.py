@@ -1,4 +1,4 @@
-"""Discord links pasted into Clips Kitty: a campaign's channel (or a message in
+"""Discord links pasted into Vertico: a campaign's channel (or a message in
 it), and a webhook URL for a destination.
 
 A webhook URL's last part is a token that lets anyone post to the channel, so

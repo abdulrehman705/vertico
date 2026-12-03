@@ -1,22 +1,90 @@
 @import 'tailwindcss';
 
-/* Navy + sky design tokens (see DESIGN-V2.md, "Visual theme") */
+/* Light theme: soft grey page, white cards, violet accent. Every component
+   reads these tokens, so the whole app follows a change made here. */
 @theme {
-  --color-base: #0a1628;
-  --color-surface: #13243d;
-  --color-raised: #1c3354;
-  --color-accent: #38bdf8;
-  --color-accent-strong: #0ea5e9;
-  --color-ink: #f1f5f9;
-  --color-muted: #94a3b8;
-  --color-success: #34d399;
-  --color-warn: #fbbf24;
-  --color-error: #f87171;
+  --color-base: #f4f5fa;
+  --color-surface: #ffffff;
+  --color-raised: #eceef5;
+  --color-line: #e0e3ee;
+  --color-accent: #7c3aed;
+  --color-accent-strong: #6d28d9;
+  --color-accent-2: #db2777;
+  --color-ink: #151823;
+  --color-muted: #5d6478;
+  --color-success: #059669;
+  --color-warn: #b45309;
+  --color-error: #dc2626;
+  /* Status text written with Tailwind's pale -300/-400 shades was picked for
+     a dark background; on white those fail contrast, so they map to the
+     darker shade of the same hue. */
+  --color-red-400: #dc2626;
+  --color-amber-300: #b45309;
+  --color-amber-400: #b45309;
+  --color-yellow-400: #a16207;
+  --color-green-400: #059669;
+  --color-blue-400: #2563eb;
+  --color-purple-400: #7c3aed;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-rise: rise 0.28s ease-out both;
 }
 
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+html {
+  color-scheme: light;
+}
 body {
   @apply bg-base text-ink antialiased;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  background-image:
+    radial-gradient(900px 480px at 88% -12%, rgb(124 58 237 / 0.09), transparent 60%),
+    radial-gradient(700px 420px at 0% 100%, rgb(219 39 119 / 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+::selection {
+  background: rgb(124 58 237 / 0.22);
+}
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--color-accent);
+}
+/* Slim scrollbars that match the surface instead of the OS default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9cddb transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9cddb;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a9afc2;
+}
+/* Page titles and section titles, the same on every screen. */
+main h2 {
+  letter-spacing: -0.02em;
+}
+main h3 {
+  letter-spacing: -0.01em;
+}
+select {
+  cursor: pointer;
 }
 
 /* Accessibility (WCAG 2.1 / AODA):
@@ -40,21 +108,51 @@ body {
 /* Shared primitives (Tailwind v4: custom classes can't @apply each other,
    so the button base styles are repeated in both variants) */
 .card {
-  @apply bg-surface rounded-xl p-4 border border-raised/60;
+  @apply bg-surface rounded-2xl p-4 border border-line;
+  box-shadow:
+    0 1px 2px rgb(21 24 35 / 0.04),
+    0 10px 28px -18px rgb(21 24 35 / 0.18);
 }
 .btn-accent {
-  @apply px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-accent text-base hover:bg-accent-strong;
+  @apply px-4 py-2 rounded-xl font-semibold transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed text-white active:scale-[0.98];
+  background-image: linear-gradient(135deg, var(--color-accent), #a21caf 135%);
+  box-shadow: 0 6px 16px -8px rgb(124 58 237 / 0.7);
+}
+.btn-accent:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px -8px rgb(124 58 237 / 0.85);
 }
 .btn-ghost {
-  @apply px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-raised text-ink hover:bg-raised/70;
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed bg-surface text-ink border border-line hover:bg-raised hover:border-muted/40 active:scale-[0.98];
+  box-shadow: 0 1px 2px rgb(21 24 35 / 0.05);
 }
 /* Disabled matches .btn-ghost / .btn-accent above: a field that cannot be
    used has to look it, or "greyed out until it applies" reads as broken. */
 .input {
-  @apply bg-raised text-ink rounded-lg px-3 py-2 w-full outline-none border border-transparent focus:border-accent placeholder:text-muted/60 disabled:opacity-40 disabled:cursor-not-allowed;
+  @apply bg-surface text-ink rounded-xl px-3 py-2 w-full outline-none border border-line transition-colors hover:border-muted/50 focus:border-accent placeholder:text-muted/70 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+.input:focus {
+  box-shadow: 0 0 0 3px rgb(124 58 237 / 0.16);
+}
+/* Progress: one track + fill used by every bar in the app. */
+.progress-track {
+  @apply rounded-full bg-raised overflow-hidden;
+}
+.progress-fill {
+  @apply h-full rounded-full transition-[width] duration-700 ease-out;
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent-2) 42%,
+    #f9a8d4 50%,
+    var(--color-accent-2) 58%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
 }
 .label {
-  @apply text-xs uppercase tracking-wider text-muted;
+  @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-muted;
 }
 
 /* Scroll containers that navigate by gesture (timeline pan/zoom) — no

@@ -18,7 +18,7 @@ def db(tmp_path):
 
 def test_message_shape_and_joke_switch():
     message = texts.approval_message(42, 'A viewer clip is ready.', joke=True)
-    assert message['content'] == '🐱 Clips Kitty · #42\nA viewer clip is ready.'
+    assert message['content'] == '🐱 Vertico · #42\nA viewer clip is ready.'
     assert message['allowed_mentions'] == {'parse': []}
     buttons = message['components'][0]['components']
     assert [(b['style'], b['custom_id']) for b in buttons] == [(3, 'approve:42'), (4, 'deny:42'), (2, 'dmca:42')]

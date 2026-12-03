@@ -12,6 +12,38 @@ export interface JobProgress {
   videoId: string
   /** Remote rendering only: where the current clip is ("on Gaming PC · rendering"). */
   remote?: string
+  /** The pipeline stage the last event named ('transcribe', 'render'…). */
+  stage?: string
+  /** What is known about progress inside that stage ("Clip 3 of 10", "42% of this step"). */
+  detail?: string
+  /** When the last progress event arrived, so the UI can say how fresh it is. */
+  lastEventAt?: number
+  /** 'render' for a clip being re-rendered: one step, not the whole pipeline. */
+  kind?: string
+}
+
+/** The steps shown to the user, in order, and the engine stages each covers. */
+export const STEPS: { id: string; label: string; stages: string[] }[] = [
+  { id: 'download', label: 'Download', stages: ['download', 'downloaded'] },
+  { id: 'transcribe', label: 'Transcribe', stages: ['transcribe'] },
+  { id: 'analyze', label: 'Find moments', stages: ['signals', 'analyze'] },
+  { id: 'rank', label: 'Rank', stages: ['ranking', 'understand', 'reactions', 'edit'] },
+  { id: 'render', label: 'Render', stages: ['render'] }
+]
+
+/** Index of the step a stage belongs to, or -1 before the first event. */
+export function stepIndex(stage: string | undefined): number {
+  return STEPS.findIndex((s) => s.stages.includes(stage ?? ''))
+}
+
+export function formatElapsed(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  return h > 0
+    ? `${h}h ${m.toString().padStart(2, '0')}m`
+    : `${m}:${s.toString().padStart(2, '0')}`
 }
 
 const STAGES: Record<string, { base: number; weight: number; label: string }> = {
@@ -54,7 +86,14 @@ export const progressStore: { current: JobProgress } = { current: { ...emptyProg
 export function applyEvent(p: JobProgress, e: StudioEvent): JobProgress {
   if (e.type === 'job') {
     if (e.status === 'running')
-      return { ...emptyProgress, active: true, label: 'Starting…', startedAt: Date.now() }
+      return {
+        ...emptyProgress,
+        active: true,
+        label: e.job_type === 'render' ? 'Re-rendering a clip' : 'Starting…',
+        kind: e.job_type,
+        startedAt: Date.now(),
+        lastEventAt: Date.now()
+      }
     if (e.status === 'done' || e.status === 'failed' || e.status === 'cancelled')
       return { ...emptyProgress }
   }
@@ -71,12 +110,20 @@ export function applyEvent(p: JobProgress, e: StudioEvent): JobProgress {
   const title = e.title || p.title
   const videoId = e.video_id || p.videoId
   const stage = STAGES[e.stage ?? '']
-  if (!stage) return { ...p, active: true, startedAt, title, videoId }
+  if (!stage) return { ...p, active: true, startedAt, title, videoId, lastEventAt: Date.now() }
 
   let within = 0.5
-  if (typeof e.fraction === 'number') within = e.fraction
-  else if (typeof e.clip === 'number' && e.total) within = (e.clip - 1) / e.total
-  else if (typeof e.current === 'number' && e.total) within = Math.max(0, e.current - 1) / e.total
+  let detail = ''
+  if (typeof e.fraction === 'number') {
+    within = e.fraction
+    detail = `${Math.round(Math.min(1, Math.max(0, within)) * 100)}% of this step`
+  } else if (typeof e.clip === 'number' && e.total) {
+    within = (e.clip - 1) / e.total
+    detail = `Clip ${e.clip} of ${e.total}`
+  } else if (typeof e.current === 'number' && e.total) {
+    within = Math.max(0, e.current - 1) / e.total
+    detail = `Part ${e.current} of ${e.total}`
+  }
 
   const [lo, hi] = e.span ?? [0, 1]
   const fraction = Math.min(0.99, lo + (hi - lo) * (stage.base + stage.weight * Math.min(1, Math.max(0, within))))
@@ -100,6 +147,10 @@ export function applyEvent(p: JobProgress, e: StudioEvent): JobProgress {
     fraction: Math.max(fraction, p.fraction), // progress never moves backwards
     startedAt,
     videoId,
+    stage: e.stage,
+    kind: p.kind,
+    detail,
+    lastEventAt: Date.now(),
     ...(remote ? { remote } : {})
   }
 }
@@ -113,6 +164,10 @@ export function etaSeconds(p: JobProgress, now: number): number | null {
 }
 
 export function formatEta(seconds: number): string {
+  if (seconds >= 3600) {
+    const h = Math.floor(seconds / 3600)
+    return `${h}h ${Math.round((seconds % 3600) / 60).toString().padStart(2, '0')}m`
+  }
   const m = Math.floor(seconds / 60)
   const s = Math.round(seconds % 60)
   return m > 0 ? `${m}m ${s.toString().padStart(2, '0')}s` : `${s}s`

@@ -1,5 +1,5 @@
-# Made by python -m clipskitty_sdk new. This keeps these out of git. Clips
-# Kitty copies everything in a plugin's folder when it installs it from the
+# Made by python -m clipskitty_sdk new. This keeps these out of git. 
+# Vertico copies everything in a plugin's folder when it installs it from the
 # folder (all but .git and __pycache__), so keep virtual environments, test
 # videos and frames next to the folder, not inside it.
 __pycache__/

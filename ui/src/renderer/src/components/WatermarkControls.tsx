@@ -185,7 +185,7 @@ export default function WatermarkControls({
             />
             <div className="flex gap-2 flex-wrap text-xs items-center">
               <select
-                className="bg-base border border-raised rounded px-1.5 py-1"
+                className="bg-base border border-line rounded px-1.5 py-1"
                 value={config.font}
                 onChange={(e) => onChange({ font: e.target.value })}
               >
@@ -203,7 +203,7 @@ export default function WatermarkControls({
                   max={120}
                   value={config.font_size ?? 42}
                   onChange={(e) => onChange({ font_size: Number(e.target.value) })}
-                  className="bg-base border border-raised rounded px-1 py-1 w-14"
+                  className="bg-base border border-line rounded px-1 py-1 w-14"
                 />
               </label>
               <label className="flex items-center gap-1">
@@ -212,7 +212,7 @@ export default function WatermarkControls({
                   type="color"
                   value={config.color ?? '#FFFFFF'}
                   onChange={(e) => onChange({ color: e.target.value })}
-                  className="h-7 w-9 bg-raised rounded cursor-pointer border border-raised"
+                  className="h-7 w-9 bg-raised rounded cursor-pointer border border-line"
                 />
               </label>
               <label className="flex items-center gap-1 cursor-pointer">
@@ -256,7 +256,7 @@ export default function WatermarkControls({
             max={100}
             value={Math.round((config.opacity ?? 0.85) * 100)}
             onChange={(e) => onChange({ opacity: Number(e.target.value) / 100 })}
-            className="flex-1 accent-[#38BDF8]"
+            className="flex-1 accent-accent"
           />
           <span className="tabular-nums w-8">{Math.round((config.opacity ?? 0.85) * 100)}%</span>
         </label>
@@ -269,7 +269,7 @@ export default function WatermarkControls({
               max={45}
               value={Math.round((config.scale ?? 0.18) * 100)}
               onChange={(e) => onChange({ scale: Number(e.target.value) / 100 })}
-              className="flex-1 accent-[#38BDF8]"
+              className="flex-1 accent-accent"
             />
             <span className="tabular-nums w-8">{Math.round((config.scale ?? 0.18) * 100)}%</span>
           </label>
@@ -282,7 +282,7 @@ export default function WatermarkControls({
             max={12}
             value={Math.round((config.padding ?? 0.04) * 100)}
             onChange={(e) => onChange({ padding: Number(e.target.value) / 100 })}
-            className="flex-1 accent-[#38BDF8]"
+            className="flex-1 accent-accent"
           />
           <span className="tabular-nums w-8">{Math.round((config.padding ?? 0.04) * 100)}%</span>
         </label>

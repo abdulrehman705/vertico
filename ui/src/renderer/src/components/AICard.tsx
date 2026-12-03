@@ -19,7 +19,7 @@ import { forgetAIStatus } from '../lib/useAIStatus'
  *       key. Claude and Gemini say why their plans can't be used.
  *
  *  Every cloud option is bring-your-own-key: the user's key and account, the
- *  provider's bill. Clips Kitty has no key of its own and proxies nothing.
+ *  provider's bill. Vertico has no key of its own and proxies nothing.
  *  Nothing switches on until the user has pasted their own key and picked a
  *  model. The tiers come from the engine (GET /ai), so a new provider lands
  *  in the right place without touching this file. The key is write-only: the
@@ -100,7 +100,7 @@ export default function AICard({ onOpenModels }: { onOpenModels?: () => void }):
         run={run}
         onOpenModels={onOpenModels}
       />
-      <div className="border-t border-raised/60" />
+      <div className="border-t border-line" />
       <JobChoice job="stt" title={t('Transcription')} status={status} hint={hint} busy={busy} run={run} />
 
       {notice && <p className="text-xs text-success">{notice}</p>}
@@ -180,7 +180,7 @@ function JobChoice({
         tone="local"
         tagline={
           job === 'ai'
-            ? t('Runs AI on your computer. No API key needed, nothing sent anywhere. The first choice for Clips Kitty.')
+            ? t('Runs AI on your computer. No API key needed, nothing sent anywhere. The first choice for Vertico.')
             : t('Transcribes on your computer. No API key needed, nothing sent anywhere.')
         }
       >
@@ -243,7 +243,7 @@ function JobChoice({
                   role="radio"
                   aria-checked={usePlan === plan}
                   className={`rounded px-2.5 py-1 text-xs border ${
-                    usePlan === plan ? 'border-accent/60 bg-accent/10 text-ink' : 'border-raised/60 text-muted'
+                    usePlan === plan ? 'border-accent/60 bg-accent/10 text-ink' : 'border-line text-muted'
                   }`}
                   onClick={() => setUsePlan(plan)}
                 >
@@ -305,7 +305,7 @@ function TierRow({
   return (
     <div
       className={`rounded-lg border p-3 transition-colors ${
-        checked ? 'border-accent/60 bg-accent/5' : 'border-raised/60 hover:border-raised'
+        checked ? 'border-accent/60 bg-accent/5' : 'border-line hover:border-line'
       }`}
     >
       <label className="flex gap-3 cursor-pointer">
@@ -315,7 +315,7 @@ function TierRow({
           checked={checked}
           disabled={busy}
           onChange={onSelect}
-          className="mt-1 size-4 accent-[#38BDF8] shrink-0"
+          className="mt-1 size-4 accent-accent shrink-0"
         />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2 flex-wrap">
@@ -458,14 +458,14 @@ function ProviderPanel({
       {provider.oauth && !provider.has_key && (
         <div className="space-y-2">
           <p className="text-xs text-muted">
-            {t('Sign in with your')} {provider.label} {t('account and approve Clips Kitty. It gets a key of your own, on your')}{' '}
+            {t('Sign in with your')} {provider.label} {t('account and approve Vertico. It gets a key of your own, on your')}{' '}
             {provider.label} {t('credits: nothing to copy or paste. Add credit on')} {provider.label}{' '}
             {t('first, or start with its free models.')}
           </p>
           {waiting ? (
             <div className="space-y-1">
               <p className="text-xs text-accent">
-                {t('Waiting for you to approve Clips Kitty in your browser…')}{' '}
+                {t('Waiting for you to approve Vertico in your browser…')}{' '}
                 <button className="text-muted hover:underline" onClick={() => setWaiting(false)}>
                   {t('Cancel')}
                 </button>
@@ -503,7 +503,7 @@ function ProviderPanel({
                 >
                   {t('Create a key on')} {provider.label} ↗
                 </button>{' '}
-                {t('and paste it here. Clips Kitty checks it before keeping it.')}
+                {t('and paste it here. Vertico checks it before keeping it.')}
               </p>
               <KeyField provider={provider} busy={busy} run={run} />
             </div>
@@ -677,7 +677,7 @@ function ProviderPanel({
       <p className="text-[11px] text-muted leading-snug">
         {provider.id === 'openrouter' ? (
           <>
-            {t("Prices shown are OpenRouter's current listed prices. API usage is charged to your OpenRouter account; Clips Kitty doesn't provide or pay for it.")}{' '}
+            {t("Prices shown are OpenRouter's current listed prices. API usage is charged to your OpenRouter account; Vertico doesn't provide or pay for it.")}{' '}
             <button
               className="text-accent hover:underline"
               onClick={() => void window.studio.openExternal('https://openrouter.ai/docs/faq')}
@@ -687,7 +687,7 @@ function ProviderPanel({
           </>
         ) : (
           <>
-            {t('Billed by')} {provider.label} {t("to your account. Clips Kitty doesn't provide or pay for API use.")}{' '}
+            {t('Billed by')} {provider.label} {t("to your account. Vertico doesn't provide or pay for API use.")}{' '}
             <button
               className="text-accent hover:underline"
               onClick={() => void window.studio.openExternal(provider.pricing_url)}

@@ -1,4 +1,4 @@
-"""Export an external plugin's SDK moments through Clips Kitty's renderer.
+"""Export an external plugin's SDK moments through Vertico's renderer.
 
 This developer demo accepts original synthetic test media only. It uses no
 detector, model, or renderer copied from the plugin, and downloads nothing.
