@@ -242,7 +242,7 @@ export default function WoopSocialCard(): JSX.Element {
 
       {status.enabled && (
         <>
-          <p className="text-[11px] text-muted border-l-2 border-raised pl-2">
+          <p className="text-[11px] text-muted border-l-2 border-line pl-2">
             {t(
               'Publishing this way sends the clip and its details to WoopSocial, which delivers them to the platforms you pick. Everything else in Clips Kitty still runs on your PC.'
             )}
@@ -331,7 +331,7 @@ export default function WoopSocialCard(): JSX.Element {
                       className={`px-2.5 py-1 rounded-lg text-xs border ${
                         on
                           ? 'border-success/50 text-success'
-                          : 'border-raised text-muted hover:text-ink'
+                          : 'border-line text-muted hover:text-ink'
                       }`}
                       disabled={busy}
                       onClick={() => void connect(p.id)}
@@ -352,7 +352,7 @@ export default function WoopSocialCard(): JSX.Element {
           )}
 
           {!status.has_key && (
-            <div className="border border-raised rounded-lg p-3 space-y-2">
+            <div className="border border-line rounded-lg p-3 space-y-2">
               {/* Numbered, because "copy your API key from their dashboard"
                   is one sentence that assumes the reader has met an API key
                   before. Most creators have not, and that is the step they

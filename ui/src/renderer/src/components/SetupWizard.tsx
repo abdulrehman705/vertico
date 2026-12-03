@@ -40,7 +40,7 @@ function CheckRow({ check }: { check: PreflightCheck }): JSX.Element {
     warn: 'bg-yellow-500/15 text-yellow-400'
   }[state]
   return (
-    <div className="flex gap-3 py-2.5 border-b border-raised/40 last:border-0">
+    <div className="flex gap-3 py-2.5 border-b border-line last:border-0">
       <span
         className={`size-6 shrink-0 rounded-full grid place-items-center text-xs font-bold ${tone}`}
         aria-label={state === 'ok' ? 'ready' : state === 'bad' ? 'missing' : 'warning'}
@@ -259,7 +259,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
 
   return (
     <div className="fixed inset-0 z-50 bg-base/95 backdrop-blur-sm grid place-items-center p-6">
-      <div className="w-full max-w-2xl bg-surface border border-raised/60 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden">
         {/* progress rail */}
         <div className="flex">
           {steps.map((label, i) => (
@@ -337,7 +337,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
 
               {pre && (
                 <>
-                  <div className="mt-4 bg-raised/40 border border-raised rounded-lg px-4 py-3">
+                  <div className="mt-4 bg-raised/40 border border-line rounded-lg px-4 py-3">
                     <p className="text-xs text-muted">
                       {stats?.gpu ? `Detected: ${stats.gpu.name}` : 'No graphics card detected'}
                     </p>
@@ -428,7 +428,7 @@ export default function SetupWizard({ onClose }: { onClose: () => void }): JSX.E
         </div>
 
         {/* ---------------------------------------------- footer */}
-        <div className="flex items-center gap-2 px-7 py-4 border-t border-raised/60 bg-base/40">
+        <div className="flex items-center gap-2 px-7 py-4 border-t border-line bg-base/40">
           {step > 0 && (
             <button className="btn-ghost" onClick={() => setStep((n) => n - 1)}>
               Back

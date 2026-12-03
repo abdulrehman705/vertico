@@ -76,7 +76,7 @@ export default function ClipCard({
         }${suggested ? ', suggested edit' : ''}${exported ? ', exported' : ''}${selected ? ', selected' : ''}`}
         aria-pressed={selected}
         className={`w-full text-left rounded-xl overflow-hidden bg-surface border transition-colors ${
-          selected ? 'border-accent' : 'border-raised/60 hover:border-raised'
+          selected ? 'border-accent' : 'border-line hover:border-line'
         }`}
       >
         <div ref={boxRef} className="aspect-[9/16] bg-base relative">

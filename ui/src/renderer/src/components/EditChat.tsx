@@ -53,7 +53,7 @@ export default function EditChat({
   }
 
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-2">
+    <div className="border border-line rounded-lg p-3 space-y-2">
       <p className="font-medium">
         Ask the AI to fix this clip
         <span className="block text-[10px] text-muted font-normal mt-0.5">

@@ -155,7 +155,7 @@ export default function Models(): JSX.Element {
   if (!info) return <div className="p-6 text-muted">Loading…</div>
 
   return (
-    <div className="p-6 space-y-5 max-w-3xl">
+    <div className="p-6 space-y-5 max-w-4xl">
       <h2 className="text-2xl font-bold">Models</h2>
       {cloudNote || (
         // Highlighted when the card is under the "Under 6 GB VRAM" tier or
@@ -172,7 +172,7 @@ export default function Models(): JSX.Element {
         {info.installed.map((m) => {
           const isActive = info.active === `ollama/${m.name}`
           return (
-            <div key={m.name} className="flex items-center gap-3 border-t border-raised/50 pt-3">
+            <div key={m.name} className="flex items-center gap-3 border-t border-line pt-3">
               <div className="flex-1">
                 <p className="font-medium">
                   {m.name}
@@ -258,7 +258,7 @@ export default function Models(): JSX.Element {
           </thead>
           <tbody>
             {info.recommendations.map((r) => (
-              <tr key={r.hardware} className="border-t border-raised/50">
+              <tr key={r.hardware} className="border-t border-line">
                 <td className="py-2 pr-6 align-top text-muted">{r.hardware}</td>
                 <td className="py-2 pr-6 align-top font-mono text-xs whitespace-nowrap">
                   {r.model}
@@ -294,7 +294,7 @@ export default function Models(): JSX.Element {
               </thead>
               <tbody>
                 {info.other_models.map((r) => (
-                  <tr key={r.purpose} className="border-t border-raised/50">
+                  <tr key={r.purpose} className="border-t border-line">
                     <td className="py-2 pr-6 align-top text-muted">{r.purpose}</td>
                     <td className="py-2 pr-6 align-top font-mono text-xs whitespace-nowrap">
                       {r.model}

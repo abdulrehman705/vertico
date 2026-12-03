@@ -37,7 +37,7 @@ export default function EditSuggestions({
   return (
     <section className="space-y-2" aria-label={t('Suggested edits')}>
       {cards.map((card) => (
-        <div key={card.id} className="border border-raised/60 rounded-lg p-2.5 space-y-1 text-xs">
+        <div key={card.id} className="border border-line rounded-lg p-2.5 space-y-1 text-xs">
           <p className="font-medium text-ink">{card.title}</p>
           {card.parts.map((part) => (
             <p key={part} className="text-muted">

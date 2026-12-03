@@ -107,7 +107,7 @@ export default function ScheduleView({ onClose }: { onClose: () => void }): JSX.
 
         {note && <p className="text-xs text-muted">{note}</p>}
 
-        <div className="flex-1 overflow-y-auto border border-raised rounded-lg divide-y divide-raised">
+        <div className="flex-1 overflow-y-auto border border-line rounded-lg divide-y divide-raised">
           {loading && <p className="p-3 text-sm text-muted">{t('Loading…')}</p>}
           {!loading && posts.length === 0 && (
             <p className="p-3 text-sm text-muted">

@@ -910,6 +910,15 @@ class Worker(threading.Thread):
         # nothing put back: the next start re-ran the job on a clip that was
         # no longer there. The render itself never reads the database.
         content_lang = detected_language(video_id, data_dir / "transcripts")
+        # Wide framing's headline is the clip's title as it is now, so a
+        # title changed in the editor is the one burned in.
+        from video import wide as _wide
+
+        _headline = _wide.headline_of(clip["title"] or "")
+        if _headline and _wide.wanted(self.config, render_opts):
+            render_opts["wide_title"] = _headline
+        else:
+            render_opts.pop("wide_title", None)
         final_path, rendered_opts = _render_files(
             source, candidate, segments, clip_dir, self.config, render_opts, content_lang
         )

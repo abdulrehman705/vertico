@@ -138,7 +138,7 @@ export default function TranslationReview({
         const isOpen = open === item.language
         const dirty = Boolean(draft[item.language])
         return (
-          <div key={item.language} className="border border-raised/60 rounded-md">
+          <div key={item.language} className="border border-line rounded-md">
             <button
               className="w-full text-left px-2 py-1.5 text-xs flex items-center gap-2 hover:bg-raised/40 rounded-md"
               onClick={() => setOpen(isOpen ? null : item.language)}

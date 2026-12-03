@@ -9,6 +9,8 @@ import Settings from './pages/Settings'
 import Watch from './pages/Watch'
 import FeedbackHub from './components/FeedbackHub'
 import ModelSwitcher from './components/ModelSwitcher'
+import NavIcon from './components/NavIcon'
+import SidebarJob from './components/SidebarJob'
 import SetupWizard, { setupDone } from './components/SetupWizard'
 import UpdateBanner from './components/UpdateBanner'
 import { activeLocale, t } from './lib/i18n'
@@ -24,19 +26,19 @@ type Page = 'dashboard' | 'queue' | 'watch' | 'studio' | 'creators' | 'marketpla
 
 const GITHUB_URL = 'https://github.com/ColinGPT9/clips-studio'
 
-const NAV: { id: Page; label: string; icon: string }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: '◧' },
-  { id: 'queue', label: 'Queue', icon: '≡' },
-  { id: 'watch', label: 'Watched channels', icon: '◎' },
+const NAV: { id: Page; label: string }[] = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'queue', label: 'Queue' },
+  { id: 'watch', label: 'Watched channels' },
   // Renamed in 1.1.3. The previous label matched an existing product closely
   // enough to block the Microsoft Store listing, so do not change it back —
   // "Clip Editor" is also just what the page is.
-  { id: 'studio', label: 'Clip Editor', icon: '✂' },
-  { id: 'creators', label: 'Creators', icon: '◉' },
+  { id: 'studio', label: 'Clip Editor' },
+  { id: 'creators', label: 'Creators' },
   // Community pipelines: browse the registry, install, manage (plugins/).
-  { id: 'marketplace', label: 'Marketplace', icon: '⊞' },
-  { id: 'models', label: 'Models', icon: '⬢' },
-  { id: 'settings', label: 'Settings', icon: '⚙' }
+  { id: 'marketplace', label: 'Marketplace' },
+  { id: 'models', label: 'Models' },
+  { id: 'settings', label: 'Settings' }
 ]
 
 export interface StudioTarget {
@@ -156,7 +158,7 @@ export default function App(): JSX.Element {
   return (
     <ClipUpdatesProvider><div className="flex h-screen" key={locale}>
       <ApprovalCards onOpen={videoId => { setStudioTarget({videoId}); setPage('studio') }} />
-      <aside className="w-52 shrink-0 bg-surface border-r border-raised/60 flex flex-col">
+      <aside className="w-56 shrink-0 bg-surface border-r border-line flex flex-col">
         {/* Same lockup as the website header: Clippy, then the name and
             tagline stacked beside him. `min-w-0` on the text column so a
             longer translated tagline wraps instead of pushing Clippy out of
@@ -170,7 +172,7 @@ export default function App(): JSX.Element {
             className="shrink-0 w-[34px] h-[34px]"
           />
           <div className="min-w-0">
-            <h1 className="text-lg font-bold leading-tight">
+            <h1 className="text-lg font-bold leading-tight tracking-tight">
               Clips <span className="text-accent">Kitty</span>
             </h1>
             <p className="text-xs text-muted mt-px">{t('local-first AI clipping')}</p>
@@ -181,13 +183,22 @@ export default function App(): JSX.Element {
             <button
               key={item.id}
               onClick={() => setPage(item.id)}
-              className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors ${
+              aria-current={page === item.id ? 'page' : undefined}
+              className={`relative w-full text-left px-3 py-2 rounded-xl flex items-center gap-3 text-sm transition-colors ${
                 page === item.id
-                  ? 'bg-accent/15 text-accent font-medium'
+                  ? 'bg-accent/[0.10] text-accent font-semibold'
                   : 'text-muted hover:bg-raised hover:text-ink'
               }`}
             >
-              <span aria-hidden>{item.icon}</span>
+              {page === item.id && (
+                <span
+                  className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-accent"
+                  aria-hidden
+                />
+              )}
+              <span className={page === item.id ? 'text-accent' : ''}>
+                <NavIcon name={item.id} />
+              </span>
               {t(item.label)}
               {item.id === 'watch' && watching > 0 && (
                 <span
@@ -204,11 +215,12 @@ export default function App(): JSX.Element {
         </nav>
         {/* Pinned below the nav: reachable from every page — bugs don't
             only happen on the Dashboard. */}
+        <SidebarJob />
         <div className="px-3 pb-1">
           <FeedbackHub />
         </div>
         <ModelSwitcher />
-        <div className="px-5 py-4 border-t border-raised/60">
+        <div className="px-5 py-4 border-t border-line">
           <a
             href={GITHUB_URL}
             target="_blank"

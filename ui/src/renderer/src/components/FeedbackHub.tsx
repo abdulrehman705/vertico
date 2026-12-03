@@ -205,7 +205,7 @@ export default function FeedbackHub(): JSX.Element {
           aria-label={t('Feedback Hub')}
         >
           <div
-            className="bg-surface border border-raised/60 rounded-2xl p-5 w-full max-w-xl max-h-[85vh] overflow-y-auto space-y-4"
+            className="bg-surface border border-line rounded-2xl p-5 w-full max-w-xl max-h-[85vh] overflow-y-auto space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -384,7 +384,7 @@ export default function FeedbackHub(): JSX.Element {
                         className={`px-2.5 py-1 rounded-full text-xs border ${
                           areas.includes(id)
                             ? 'border-accent text-accent bg-accent/10'
-                            : 'border-raised text-muted hover:text-ink'
+                            : 'border-line text-muted hover:text-ink'
                         }`}
                         onClick={() =>
                           setAreas((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id].slice(0, 4)))
@@ -422,11 +422,11 @@ export default function FeedbackHub(): JSX.Element {
                   ))}
                 </div>
 
-                <div className="border-t border-raised/60 pt-3 space-y-2">
+                <div className="border-t border-line pt-3 space-y-2">
                   <label className="flex items-center gap-2 cursor-pointer text-sm">
                     <input
                       type="checkbox"
-                      className="size-4 accent-[#38BDF8]"
+                      className="size-4 accent-accent"
                       checked={includeDiag}
                       onChange={(e) => setIncludeDiag(e.target.checked)}
                     />

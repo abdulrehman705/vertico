@@ -347,7 +347,7 @@ export default function Assistant(): JSX.Element | null {
               <button
                 key={example}
                 onClick={() => setInput(example)}
-                className="text-xs px-2 py-1 rounded-full border border-raised text-muted hover:border-accent hover:text-ink transition-colors"
+                className="text-xs px-2 py-1 rounded-full border border-line text-muted hover:border-accent hover:text-ink transition-colors"
               >
                 {example.trim()}
               </button>

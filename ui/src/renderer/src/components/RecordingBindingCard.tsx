@@ -66,7 +66,7 @@ export default function RecordingBindingCard({ accountId, stream, disabled, onSa
   }
 
   return (
-    <div className="space-y-2 rounded border border-raised p-2">
+    <div className="space-y-2 rounded border border-line p-2">
       <p className="text-xs text-muted">
         {t('Stream')} {stream.stream_id}
         {stream.stream_start ? ` · ${new Date(stream.stream_start).toLocaleString()}` : ''}

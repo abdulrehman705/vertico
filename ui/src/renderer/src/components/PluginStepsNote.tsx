@@ -14,7 +14,7 @@ export default function PluginStepsNote({
   const runs = outcome.steps ?? []
   if (runs.length === 0) return null
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-1.5 text-sm">
+    <div className="border border-line rounded-lg p-3 space-y-1.5 text-sm">
       <p className="font-medium text-ink">{t('Marketplace plugins on this video')}</p>
       {runs.map((run, i) => (
         <p key={`${run.plugin}-${i}`} className={`text-xs ${run.ok ? 'text-muted' : 'text-amber-300'}`}>

@@ -684,7 +684,7 @@ function ListingPage({
           />
         </div>
 
-        <div className="border-t border-raised/50 pt-3 space-y-2">
+        <div className="border-t border-line pt-3 space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <label className="text-sm flex items-center gap-2">
               <span className="label">{t('Version')}</span>
@@ -893,7 +893,7 @@ function CatalogBrowse({
           </div>
         </section>
       ))}
-      <p className="text-xs text-muted border-t border-raised/50 pt-3">
+      <p className="text-xs text-muted border-t border-line pt-3">
         {t('From Awesome Clips Kitty, a curated list; an entry from another list you added says where it came from. Built with Clips Kitty: a separate app or tool that uses Clips Kitty. Each project keeps its own licence.')}
         {data.metrics_at ? ` ${t('Numbers read on')} ${data.metrics_at}.` : ''}
       </p>
@@ -921,7 +921,7 @@ function CountingNote({ manage }: { manage: boolean }): JSX.Element | null {
       <label className="flex items-start gap-2 cursor-pointer">
         <input
           type="checkbox"
-          className="size-4 mt-0.5 accent-[#38BDF8]"
+          className="size-4 mt-0.5 accent-accent"
           checked={state.enabled}
           disabled={!manage || state.locked_off}
           onChange={(e) => toggle(e.target.checked)}
@@ -959,7 +959,7 @@ function OnlineListNote({ manage, online }: { manage: boolean; online: OnlineLis
       <label className="flex items-start gap-2 cursor-pointer">
         <input
           type="checkbox"
-          className="size-4 mt-0.5 accent-[#38BDF8]"
+          className="size-4 mt-0.5 accent-accent"
           checked={state.automatic}
           disabled={!manage}
           onChange={(e) => toggle(e.target.checked)}
@@ -1232,7 +1232,7 @@ function Browse({
       )}
 
       {data && (
-        <div className="text-xs text-muted space-y-1 border-t border-raised/50 pt-3">
+        <div className="text-xs text-muted space-y-1 border-t border-line pt-3">
           <p>{t(onlineText(data.online, Date.now(), manage))}</p>
           {others.map((i) => (
             <p key={i.url}>
@@ -1364,7 +1364,7 @@ function ModelRow({
         </button>
       )}
       {plan && (
-        <div className="border border-raised/60 rounded p-2 space-y-1.5 text-xs">
+        <div className="border border-line rounded p-2 space-y-1.5 text-xs">
           <ul className="space-y-0.5">
             {plan.files.map((f) => (
               <li key={f.file}>
@@ -1393,7 +1393,7 @@ function ModelRow({
             <label className="flex items-start gap-2 cursor-pointer">
               <input
                 type="checkbox"
-                className="size-4 mt-0.5 accent-[#38BDF8]"
+                className="size-4 mt-0.5 accent-accent"
                 checked={pickleOk}
                 onChange={(e) => setPickleOk(e.target.checked)}
               />
@@ -1553,7 +1553,7 @@ function InstalledCard({
         <label className="flex items-center gap-2 text-sm cursor-pointer shrink-0">
           <input
             type="checkbox"
-            className="size-4 accent-[#38BDF8]"
+            className="size-4 accent-accent"
             checked={plugin.enabled}
             disabled={busy || !manage || (blocked && !plugin.enabled)}
             onChange={(e) => run(() => plugins.setEnabled(plugin.id, e.target.checked))}
@@ -1659,7 +1659,7 @@ function InstalledCard({
       </div>
       {note && <p className="text-xs text-muted">{note}</p>}
       {expanded && (
-        <div className="border-t border-raised/50 pt-3 space-y-3">
+        <div className="border-t border-line pt-3 space-y-3">
           {plugin.description && <p className="text-sm">{plugin.description}</p>}
           <DetailsBlock
             details={plugin.details}
@@ -1706,7 +1706,7 @@ function useCloudAI(): string {
 
 function BuiltinCard({ plugin, cloudAI }: { plugin: BuiltinPlugin; cloudAI: string }): JSX.Element {
   return (
-    <div className="flex items-start gap-3 border-t border-raised/50 pt-3">
+    <div className="flex items-start gap-3 border-t border-line pt-3">
       <div className="flex-1 min-w-0">
         <p className="font-medium">{plugin.name}</p>
         <p className="text-xs text-muted">{plugin.description}</p>
@@ -1936,12 +1936,12 @@ function InstallDialog({
               </p>
             )}
             {plan.ok && needs.length > 0 && (
-              <div className="space-y-2 border-t border-raised/50 pt-3">
+              <div className="space-y-2 border-t border-line pt-3">
                 {needs.map((c) => (
                   <label key={c} className="flex items-start gap-2 text-sm cursor-pointer">
                     <input
                       type="checkbox"
-                      className="size-4 mt-0.5 accent-[#38BDF8]"
+                      className="size-4 mt-0.5 accent-accent"
                       checked={Boolean(ticked[c])}
                       onChange={(e) => setTicked((v) => ({ ...v, [c]: e.target.checked }))}
                     />
@@ -2054,7 +2054,7 @@ export default function Marketplace(): JSX.Element {
           )}
         </p>
       </div>
-      <div className="flex gap-1 border-b border-raised/60" role="tablist">
+      <div className="flex gap-1 border-b border-line" role="tablist">
         {TABS.map((tb) => (
           <button
             key={tb.id}

@@ -149,9 +149,9 @@ export default function Creators({
   const unusedCount = (detail?.knowledge ?? []).filter((k) => k.state !== 'active').length
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-5">
+    <div className="p-6 max-w-6xl space-y-5">
       <div>
-        <h2 className="text-xl font-bold">Creators</h2>
+        <h2 className="text-2xl font-bold">Creators</h2>
         <p className="text-sm text-muted mt-1">
           The app learns each creator over time — their channels, topics, running jokes and
           storylines — to pick and title clips better. Everything stays on this computer.
@@ -208,7 +208,7 @@ export default function Creators({
                 className={`w-full text-left bg-surface border rounded-xl p-4 pr-10 transition-colors ${
                   selected === c.creator_id
                     ? 'border-accent'
-                    : 'border-raised/60 hover:border-raised'
+                    : 'border-line hover:border-line'
                 }`}
               >
                 <div className="flex items-center gap-2 flex-wrap">
@@ -268,7 +268,7 @@ export default function Creators({
               Select a creator to see their channels and what the app has learned.
             </p>
           ) : (
-            <div className="bg-surface border border-raised/60 rounded-xl p-5 space-y-5">
+            <div className="bg-surface border border-line rounded-xl p-5 space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="font-bold text-lg">{detail.display_name}</h3>
@@ -339,7 +339,7 @@ export default function Creators({
                 </div>
 
                 {wmCreating && (
-                  <div className="mt-3 border border-raised/60 rounded-lg p-3 space-y-2">
+                  <div className="mt-3 border border-line rounded-lg p-3 space-y-2">
                     <input
                       className="input !py-1.5 text-sm !w-64"
                       value={wmName}
@@ -406,7 +406,7 @@ export default function Creators({
                   <select
                     value={addPlatform}
                     onChange={(e) => setAddPlatform(e.target.value)}
-                    className="bg-base border border-raised rounded-lg px-2 py-1.5 text-xs"
+                    className="bg-base border border-line rounded-lg px-2 py-1.5 text-xs"
                     aria-label={t("Platform of the channel to add")}
                   >
                     <option value="youtube">YouTube</option>
@@ -417,7 +417,7 @@ export default function Creators({
                     value={addChannel}
                     onChange={(e) => setAddChannel(e.target.value)}
                     placeholder={t("Add another channel (exact name)")}
-                    className="flex-1 bg-base border border-raised rounded-lg px-3 py-1.5 text-xs"
+                    className="flex-1 bg-base border border-line rounded-lg px-3 py-1.5 text-xs"
                     aria-label={t("Channel name to add")}
                   />
                   <button
@@ -537,7 +537,7 @@ export default function Creators({
                 )}
               </div>
 
-              <div className="pt-1 border-t border-raised/60">
+              <div className="pt-1 border-t border-line">
                 <button
                   disabled={busy}
                   onClick={() => {

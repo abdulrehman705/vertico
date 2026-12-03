@@ -331,7 +331,7 @@ export default function MultilingualExport({
   }
 
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-3">
+    <div className="border border-line rounded-lg p-3 space-y-3">
       <div>
         <p className="font-medium text-sm">{t('Publish in other languages')}</p>
         <p className="text-xs text-muted mt-0.5">
@@ -349,7 +349,7 @@ export default function MultilingualExport({
             className={`px-2.5 py-1 rounded-full text-xs border ${
               picked.includes(l.code)
                 ? 'border-accent text-accent bg-accent/10'
-                : 'border-raised text-muted hover:text-ink'
+                : 'border-line text-muted hover:text-ink'
             }`}
             title={l.native}
           >
@@ -401,7 +401,7 @@ export default function MultilingualExport({
               className={`px-2.5 py-1 rounded-md border ${
                 dubIn === value
                   ? 'border-accent text-accent bg-accent/10'
-                  : 'border-raised text-muted hover:text-ink'
+                  : 'border-line text-muted hover:text-ink'
               }`}
             >
               {label as string}
@@ -480,7 +480,7 @@ export default function MultilingualExport({
           the video, restyle it. The style is always editable — it is a
           setting, not something that should require translating first. */}
       {onPreview && (
-        <div className="border-t border-raised/60 pt-2 space-y-2">
+        <div className="border-t border-line pt-2 space-y-2">
           {readyCount > 0 && (
             <div className="flex items-center gap-2 text-xs">
               <span className="label !mb-0">{t('Show on video')}</span>
@@ -502,7 +502,7 @@ export default function MultilingualExport({
           )}
           {/* Collapsed by default: the look is set once and then left alone,
               so it shouldn't cost half the panel's height every time. */}
-          <details className="border border-raised/60 rounded-lg">
+          <details className="border border-line rounded-lg">
             <summary className="px-3 py-2 text-xs cursor-pointer hover:bg-raised/40 rounded-lg">
               {t('Subtitle font & style')}
               <span className="text-muted ml-2">
@@ -545,7 +545,7 @@ export default function MultilingualExport({
       />
       {/* Translation quality depends on the model — offer the better one. */}
       {!transModel && (
-        <p className="text-xs text-muted border-t border-raised/60 pt-2">
+        <p className="text-xs text-muted border-t border-line pt-2">
           {hasQwen ? (
             <>
               {t('Qwen is installed and translates noticeably better than the clipping model.')}{' '}
@@ -582,7 +582,7 @@ export default function MultilingualExport({
         </p>
       )}
       {transModel && (
-        <p className="text-xs text-muted border-t border-raised/60 pt-2">
+        <p className="text-xs text-muted border-t border-line pt-2">
           {t('Translating with')} <code>{transModel}</code>{' '}
           <button
             className="text-accent hover:underline"
@@ -596,7 +596,7 @@ export default function MultilingualExport({
         </p>
       )}
       {canDub && picked.some((c) => langs.find((l) => l.code === c)?.can_dub) && (
-        <div className="border-t border-raised/60 pt-2 space-y-1.5">
+        <div className="border-t border-line pt-2 space-y-1.5">
           <p className="label">{t('Dubbing voice')}</p>
           {picked
             .filter((c) => langs.find((l) => l.code === c)?.can_dub)

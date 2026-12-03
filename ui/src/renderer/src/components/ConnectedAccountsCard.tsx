@@ -446,7 +446,7 @@ export default function ConnectedAccountsCard({
           </details>
 
           {accounts.map((account) => (
-            <div key={account.id} className="rounded border border-raised p-3 space-y-2">
+            <div key={account.id} className="rounded border border-line p-3 space-y-2">
               <div className="text-sm font-medium">{account.display_name || account.login}</div>
               <p className={`text-xs ${account.status === 'connected' ? 'text-muted' : 'text-warn'}`}>{statusLabel(account)}</p>
               <p className="text-xs text-muted">
@@ -473,7 +473,7 @@ export default function ConnectedAccountsCard({
                   onClick={() => void disconnect(account)}>{t('Disconnect')}</button>
               </div>
               {account.scopes.includes('user:read:chat') && account.status === 'connected' && (
-                <div className="space-y-2 border-t border-raised pt-2">
+                <div className="space-y-2 border-t border-line pt-2">
                   <h5 className="text-xs font-semibold">{t('Viewer highlight nominations')}</h5>
                   <p className="text-xs text-muted">
                     {t('Collect !clip, !chaos and !funny nominations from a channel you watch. Viewer access is enough to read public chat. Collection begins once Twitch confirms a live stream; earlier chat is not recovered.')}
@@ -526,7 +526,7 @@ export default function ConnectedAccountsCard({
           ))}
 
           {!flow && (
-            <div className="space-y-2 border-t border-raised pt-3">
+            <div className="space-y-2 border-t border-line pt-3">
               <p className="text-xs text-muted">{t('Choose the permissions for this connection. Changing them requires signing in again. Watching your own channel needs none.')}</p>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={clips} disabled={busy} onChange={tick(setClips)} />{t('Create native Twitch Clips during a live stream')}</label>
               <p className="text-xs text-muted">{t("Only apps that use Clips Kitty's local API can ask for a live clip. Pipelines and watched channels never clip a live stream.")}</p>

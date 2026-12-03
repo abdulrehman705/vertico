@@ -10,7 +10,7 @@ import type { ClipDirection } from '../lib/types'
 export default function ClipDirectionNote({ direction }: { direction: ClipDirection }): JSX.Element {
   const { understood, not_found, not_applied, notes, boosted, added_windows } = direction
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-1.5 text-sm">
+    <div className="border border-line rounded-lg p-3 space-y-1.5 text-sm">
       <p>
         <span className="font-medium text-ink">{t('Clip direction')}</span>{' '}
         <span className="text-muted">“{direction.direction}”</span>

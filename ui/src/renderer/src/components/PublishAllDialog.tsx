@@ -228,7 +228,7 @@ export default function PublishAllDialog({
                       onClick={() => toggle(p.id)}
                       aria-pressed={on}
                       className={`px-3 py-1.5 rounded-lg text-xs border transition-colors ${
-                        on ? 'border-accent bg-accent/15 text-ink' : 'border-raised text-muted'
+                        on ? 'border-accent bg-accent/15 text-ink' : 'border-line text-muted'
                       } ${!linked ? 'opacity-50' : ''}`}
                       title={
                         !linked
@@ -305,7 +305,7 @@ export default function PublishAllDialog({
                     {dropped.size ? t('Select all') : t('Select none')}
                   </button>
                 </div>
-                <div className="max-h-48 overflow-y-auto border border-raised rounded-lg divide-y divide-raised">
+                <div className="max-h-48 overflow-y-auto border border-line rounded-lg divide-y divide-raised">
                   {clips.map((c) => {
                     const on = !dropped.has(c.id)
                     return (
@@ -335,7 +335,7 @@ export default function PublishAllDialog({
                                 className={`px-1.5 py-0.5 rounded text-[10px] border ${
                                   lit
                                     ? 'border-accent bg-accent/15 text-ink'
-                                    : 'border-raised text-muted line-through'
+                                    : 'border-line text-muted line-through'
                                 } ${on ? '' : 'opacity-40'}`}
                               >
                                 {platformLabel(p)}
@@ -352,7 +352,7 @@ export default function PublishAllDialog({
 
             {/* The whole point of the confirm: say what is about to happen,
                 in the units that matter, before it happens. */}
-            <div className="border border-raised rounded-lg p-3 text-xs space-y-1">
+            <div className="border border-line rounded-lg p-3 text-xs space-y-1">
               <p className="font-medium text-sm">{t('About to')}</p>
               <p>
                 {t('Create')} <span className="text-accent font-medium">{posts}</span>{' '}

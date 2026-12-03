@@ -213,7 +213,7 @@ export default function QueueItemSettings({
     <label className="flex items-center gap-2 cursor-pointer text-sm" title={title}>
       <input
         type="checkbox"
-        className="size-4 accent-[#38BDF8]"
+        className="size-4 accent-accent"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />
@@ -222,7 +222,7 @@ export default function QueueItemSettings({
   )
 
   return (
-    <div className="mt-3 pt-3 border-t border-raised/60 space-y-3">
+    <div className="mt-3 pt-3 border-t border-line space-y-3">
       <p className="label">{t(heading)}</p>
       <div className="flex gap-x-5 gap-y-2 flex-wrap">
         {toggle('Captions', '', captions, setCaptions, 'Burn captions into this video’s clips')}
@@ -467,7 +467,7 @@ export default function QueueItemSettings({
           >
             <input
               type="checkbox"
-              className="size-4 accent-[#38BDF8]"
+              className="size-4 accent-accent"
               checked={longformShorts}
               onChange={(e) => setLongformShorts(e.target.checked)}
             />

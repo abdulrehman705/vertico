@@ -326,7 +326,7 @@ export default function ClipStudio({
                   <ul
                     role="listbox"
                     aria-label={label}
-                    className="absolute z-40 mt-1 left-0 min-w-64 max-w-96 max-h-80 overflow-y-auto rounded-lg bg-surface border border-raised shadow-xl p-1"
+                    className="absolute z-40 mt-1 left-0 min-w-64 max-w-96 max-h-80 overflow-y-auto rounded-lg bg-surface border border-line shadow-xl p-1"
                   >
                     {list.map((v) => (
                       <li key={v.video_id}>

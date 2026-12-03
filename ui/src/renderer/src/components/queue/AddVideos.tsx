@@ -985,7 +985,7 @@ export default function AddVideos({ onAdded }: { onAdded?: () => void }): JSX.El
               >
                 <input
                   type="checkbox"
-                  className="size-4 accent-[#38BDF8]"
+                  className="size-4 accent-accent"
                   checked={slot.options.captions !== false}
                   onChange={(e) =>
                     replaceOptions(slot.key, toggle(slot.options, 'captions', e.target.checked))
@@ -1045,7 +1045,7 @@ export default function AddVideos({ onAdded }: { onAdded?: () => void }): JSX.El
                   >
                     <input
                       type="checkbox"
-                      className="size-4 accent-[#38BDF8]"
+                      className="size-4 accent-accent"
                       checked={isOn(slot.options, tg.key)}
                       disabled={disabled}
                       onChange={(e) => {
@@ -1215,7 +1215,7 @@ export default function AddVideos({ onAdded }: { onAdded?: () => void }): JSX.El
                 >
                   <input
                     type="checkbox"
-                    className="size-4 accent-[#38BDF8]"
+                    className="size-4 accent-accent"
                     checked={Boolean(slot.options.longform.shorts)}
                     onChange={(e) => setLongformShorts(slot, e.target.checked)}
                   />
@@ -1225,7 +1225,7 @@ export default function AddVideos({ onAdded }: { onAdded?: () => void }): JSX.El
             )}
 
             {openStyle === slot.key && slot.options.captions !== false && (
-              <div className="w-full space-y-3 border-t border-raised/60 pt-3 mt-2">
+              <div className="w-full space-y-3 border-t border-line pt-3 mt-2">
                 <p className="label">
                   {t('Caption style for')} {slot.path ? slot.title || t('this file') : t('this video')}
                 </p>

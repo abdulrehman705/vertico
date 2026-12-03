@@ -733,6 +733,12 @@ def process_video(url: str, config: dict, db: StateDB, force: bool = False) -> l
         stop = _stop_by(candidate)
         if stop is not None:
             opts = {**(opts or {}), "stop_by": stop}
+        # Wide framing (video/wide.py) burns the clip's title in as a headline.
+        from video import wide
+
+        headline = wide.headline_of(getattr(meta, "title", "") or "")
+        if headline and wide.wanted(config, opts or {}):
+            opts = {**(opts or {}), "wide_title": headline}
         return opts
 
     def _finish(candidate, meta, get_result) -> None:
@@ -1099,6 +1105,29 @@ def _try_gaming_render(intermediate: Path, render_path: Path, opts: dict, config
             return {**settings, "layout": plan.kind, "used_preset": plan.preset, "used_cam": None}
         print(f"      (Gaming layout failed, using the standard layout: {e})")
         return None
+
+
+def _try_wide_render(intermediate: Path, render_path: Path, opts: dict, config: dict,
+                     ass_path: Path | None, vf_extra: str, normalize: bool,
+                     gaming: bool, podcast: bool, sport_name) -> bool:
+    """One clip in the wide layout (video/wide.py). False means another
+    renderer takes it. Never raises."""
+    try:
+        from core.modes import probe_size
+        from video import wide
+
+        if podcast or sport_name or config.get("clips", {}).get("whole") or not wide.wanted(config, opts):
+            return False
+        g = opts.get("gaming") if gaming and isinstance(opts.get("gaming"), dict) else {}
+        if g.get("preset") or g.get("by") == "user":
+            return False        # a gaming layout somebody chose
+        made = wide.render(intermediate, render_path, probe_size(intermediate), g.get("cam"),
+                           str(opts.get("wide_title") or ""), 3600.0,
+                           ass_path=ass_path, vf_extra=vf_extra, normalize=normalize)
+        return made is not None
+    except Exception as e:
+        print(f"      (Wide framing failed, using the standard layout: {e})")
+        return False
 
 
 def _gaming_scoring_inputs(config: dict, video, db: StateDB, games: list, hype_out: dict,
@@ -1651,11 +1680,19 @@ def _render_files(
                 discard(intermediate)
                 intermediate = edited
 
-            if gaming:
+            # Wide framing (video/wide.py): the default for a wide source.
+            # Tried first; a source that isn't wide, a Layout picked for the
+            # clip, a gaming layout chosen by hand, or any error at all goes
+            # on to the renderers below exactly as before.
+            wide_done = _try_wide_render(intermediate, render_path, opts, config, ass_path,
+                                         vf_extra, normalize, gaming, podcast, sport_name)
+            if wide_done and gaming and isinstance(opts.get("gaming"), dict):
+                gaming_kept = opts["gaming"]   # a re-render finds the webcam again
+            if gaming and not wide_done:
                 gaming_kept = _try_gaming_render(intermediate, render_path, opts, config,
                                                  ass_path, vf_extra, normalize)
-            if gaming_kept is not None:
-                pass  # rendered in the gaming layout (split or game only)
+            if wide_done or gaming_kept is not None:
+                pass  # rendered wide, or in the gaming layout (split or game only)
             elif podcast:
                 # Separate podcast path (video/podcast.py): per shot, one static
                 # crop on the person TalkNet hears talking, moving to a new

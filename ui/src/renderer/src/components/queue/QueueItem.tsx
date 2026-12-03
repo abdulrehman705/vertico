@@ -93,7 +93,7 @@ export default function QueueItem({
   const localFailure = notDownloaded || (!!job.error && LOCAL_AI_FAILURE.test(job.error))
 
   return (
-    <div className={`rounded-lg border px-3 py-2.5 ${running ? 'border-accent/40 bg-accent/5' : 'border-raised/60'}`}>
+    <div className={`rounded-xl border px-3.5 py-3 transition-colors ${running ? 'border-accent/40 bg-accent/[0.07]' : 'border-line hover:border-muted/40'}`}>
       <div className="flex items-start gap-3">
         <span className={`shrink-0 mt-0.5 ${TONE[job.status] ?? 'text-muted'}`} aria-hidden>
           {ICON[job.status] ?? '○'}
@@ -113,7 +113,10 @@ export default function QueueItem({
           {running && live && (
             <div className="mt-1.5">
               <div className="flex items-baseline gap-2 text-sm">
-                <span className="text-accent">{live.label || t('Starting…')}</span>
+                <span className="text-accent font-medium">{live.label || t('Starting…')}</span>
+                {live.detail && live.stage !== 'render' && (
+                  <span className="text-muted">· {live.detail}</span>
+                )}
                 <span className="text-muted tabular-nums">
                   {Math.round(live.fraction * 100)}%
                 </span>
@@ -121,10 +124,10 @@ export default function QueueItem({
                   <span className="text-muted tabular-nums">· {formatEta(eta)} {t('left')}</span>
                 )}
               </div>
-              <div className="mt-1 h-1.5 rounded-full bg-raised overflow-hidden">
+              <div className="progress-track mt-1.5 h-1.5">
                 <div
-                  className="h-full bg-accent transition-[width] duration-500"
-                  style={{ width: `${Math.round(live.fraction * 100)}%` }}
+                  className="progress-fill"
+                  style={{ width: `${Math.max(2, Math.round(live.fraction * 100))}%` }}
                 />
               </div>
             </div>

@@ -65,7 +65,7 @@ export default function FilterPicker({
           aria-checked={value === name}
           onClick={() => onChange(name)}
           className={`rounded-lg overflow-hidden border text-left transition-colors ${
-            value === name ? 'border-accent' : 'border-raised/60 hover:border-raised'
+            value === name ? 'border-accent' : 'border-line hover:border-line'
           }`}
         >
           <div

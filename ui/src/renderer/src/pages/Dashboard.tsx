@@ -412,10 +412,16 @@ export default function Dashboard({
       {/* Pinned top: title + post bar always visible */}
       <div className="shrink-0 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold">{t('Dashboard')}</h2>
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight">{t('Dashboard')}</h2>
+            <p className="text-sm text-muted mt-0.5">
+              {t('Turn a long video into ready-to-post Shorts.')}
+            </p>
+          </div>
           {settings && (
-            <span className="bg-raised px-3 py-1.5 rounded-lg text-sm">
-              model: <span className="text-accent font-medium">{settings.model}</span>
+            <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted">
+              <span className="size-1.5 rounded-full bg-success" aria-hidden />
+              {t('AI model')} <span className="text-ink font-medium">{settings.model}</span>
             </span>
           )}
         </div>
@@ -492,7 +498,7 @@ export default function Dashboard({
                   <>
                     {/* Marked so the drag cap can measure a row's height
                         without picking up an expanded row's clip list. */}
-                    <tr key={v.video_id} data-video-row className="border-t border-raised/50">
+                    <tr key={v.video_id} data-video-row className="border-t border-line">
                       <td className="py-2 pr-2 max-w-36">
                         <button
                           className="text-accent hover:underline truncate block max-w-full text-left"
@@ -603,13 +609,28 @@ export default function Dashboard({
             role="log"
           >
             {log.length === 0 ? (
-              <p>{t('Waiting for events…')}</p>
+              <div className="h-full grid place-items-center text-center font-sans">
+                <div>
+                  <p className="text-sm text-ink/80">{t('Nothing running yet')}</p>
+                  <p className="mt-1 text-xs text-muted">
+                    {t('Paste a link above to start. Each step shows up here as it happens.')}
+                  </p>
+                </div>
+              </div>
             ) : (
-              log.map((line, i) => <p key={i}>{line}</p>)
+              log.map((line, i) => {
+                const cut = line.indexOf('  ')
+                return (
+                  <p key={i} className="flex gap-3">
+                    <span className="shrink-0 text-muted/60 tabular-nums">{line.slice(0, cut)}</span>
+                    <span className={i === log.length - 1 ? 'text-ink' : ''}>{line.slice(cut + 2)}</span>
+                  </p>
+                )
+              })
             )}
           </div>
           {/* System stats tucked at the bottom of Activity, out of the way */}
-          <div className="shrink-0 mt-3 pt-3 border-t border-raised/60">
+          <div className="shrink-0 mt-3 pt-3 border-t border-line">
             <SystemStats compact />
           </div>
         </section>
@@ -633,7 +654,12 @@ export default function Dashboard({
             two cards, a left-to-right gradient ended one half bright and
             started the next half dark, so the seam down the middle read as
             two different colours. */}
-        <div ref={promoRef} className="shrink-0 grid gap-4 md:grid-cols-2 items-stretch">
+        {/* On a short window the work comes first: the promos give their
+            room to the video list and the activity feed. */}
+        <div
+          ref={promoRef}
+          className="shrink-0 grid gap-4 md:grid-cols-2 items-stretch [@media(max-height:940px)]:hidden"
+        >
           {publishUrl && (
             <div className="card bg-accent/20 border border-accent/40 !py-3 flex flex-col">
               {/* The footnote sits inside the text column rather than under

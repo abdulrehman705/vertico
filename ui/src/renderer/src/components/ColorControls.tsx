@@ -119,7 +119,7 @@ export default function ColorControls({
   ]
 
   return (
-    <div className="border border-raised/60 rounded-lg p-3 space-y-3">
+    <div className="border border-line rounded-lg p-3 space-y-3">
       <p className="font-medium text-sm inline-flex items-center gap-1.5">
         <Palette size={15} /> Color &amp; look
       </p>
@@ -141,7 +141,7 @@ export default function ColorControls({
               min={min}
               max={max}
               value={Math.round(adjust[key] * 100)}
-              className="w-full accent-[#38BDF8]"
+              className="w-full accent-accent"
               onChange={(e) => setAdjust((a) => ({ ...a, [key]: Number(e.target.value) / 100 }))}
             />
           </div>

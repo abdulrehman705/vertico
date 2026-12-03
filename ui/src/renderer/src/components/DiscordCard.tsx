@@ -387,7 +387,7 @@ export default function DiscordCard(): JSX.Element {
         </div>
       )}
 
-      <div className="space-y-2 border-t border-raised/60 pt-3">
+      <div className="space-y-2 border-t border-line pt-3">
         <p className="label">{t('Destinations')}</p>
         <p className="text-[11px] text-muted">
           {t(
@@ -397,7 +397,7 @@ export default function DiscordCard(): JSX.Element {
         {destinations.length === 0 && <p className="text-xs text-muted">{t('No webhooks yet.')}</p>}
         <ul className="space-y-1.5">
           {destinations.map((d) => (
-            <li key={d.id} className="border border-raised rounded-lg p-2 space-y-1">
+            <li key={d.id} className="border border-line rounded-lg p-2 space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm text-ink">{d.label}</span>
                 <span className="text-[11px] text-muted">
@@ -406,7 +406,7 @@ export default function DiscordCard(): JSX.Element {
                 </span>
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] border ${
-                    BADGE[d.state] ?? 'border-raised text-muted'
+                    BADGE[d.state] ?? 'border-line text-muted'
                   }`}
                 >
                   {t(STATE_LABEL[d.state] ?? d.state)}

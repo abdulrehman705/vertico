@@ -101,7 +101,7 @@ export default function UpdateBanner(): JSX.Element | null {
         ? `${size(s.transferred)} downloaded`
         : `${pct}%${s.total ? ` · ${size(s.transferred)} of ${size(s.total)}` : ''}`
     return (
-      <div className={`${bar} bg-surface border-raised/60`}>
+      <div className={`${bar} bg-surface border-line`}>
         <span className="shrink-0 font-medium">{label}</span>
         <div className="flex-1 h-2 rounded-full bg-raised overflow-hidden max-w-md">
           <div

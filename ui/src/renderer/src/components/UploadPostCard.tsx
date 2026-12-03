@@ -278,7 +278,7 @@ export default function UploadPostCard(): JSX.Element {
           {/* Honest about what leaves the machine. Everything else in Clips
               Kitty runs locally; this one step does not, and saying so here
               is better than someone discovering it afterwards. */}
-          <p className="text-[11px] text-muted border-l-2 border-raised pl-2">
+          <p className="text-[11px] text-muted border-l-2 border-line pl-2">
             {t(
               'Publishing this way sends the clip and its details to Upload-Post, which delivers them to the platforms you pick. Everything else in Clips Kitty still runs on your PC.'
             )}
@@ -459,7 +459,7 @@ export default function UploadPostCard(): JSX.Element {
           )}
 
           {!status.has_key && (
-            <div className="border border-raised rounded-lg p-3 space-y-2">
+            <div className="border border-line rounded-lg p-3 space-y-2">
               <p className="text-sm font-medium">{t('Don’t have an Upload-Post account?')}</p>
               <p className="text-xs text-muted">
                 {t(

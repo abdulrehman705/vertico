@@ -51,7 +51,7 @@ export default class AppBoundary extends Component<
               reopening it should fix it.
             </p>
           )}
-          <pre className="text-xs text-muted/70 bg-surface border border-raised/60 rounded-lg p-3 whitespace-pre-wrap break-words">
+          <pre className="text-xs text-muted/70 bg-surface border border-line rounded-lg p-3 whitespace-pre-wrap break-words">
             {message}
           </pre>
           <div className="flex gap-2">

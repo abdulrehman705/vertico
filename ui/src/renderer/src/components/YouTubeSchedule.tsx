@@ -28,7 +28,7 @@ export default function YouTubeSchedule({
   const zone = localTimeZone()
 
   return (
-    <fieldset className="border border-raised/60 rounded-lg p-3 space-y-3">
+    <fieldset className="border border-line rounded-lg p-3 space-y-3">
       <legend className="label px-1">{t('Visibility')}</legend>
 
       <div className="flex flex-wrap gap-3 text-sm">
@@ -80,7 +80,7 @@ export default function YouTubeSchedule({
 
           {/* The whole justification for using YouTube's publishAt instead of
               a timer in this app. It has to be on screen, not in the docs. */}
-          <p className="text-xs bg-raised/40 border border-raised/60 rounded-md p-2">
+          <p className="text-xs bg-raised/40 border border-line rounded-md p-2">
             {t(
               'Clips Kitty uploads the video to YouTube now and asks YouTube to publish it at that time. You can close Clips Kitty and turn off your computer - YouTube handles the rest.'
             )}

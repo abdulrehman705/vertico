@@ -100,7 +100,7 @@ export default function AICard({ onOpenModels }: { onOpenModels?: () => void }):
         run={run}
         onOpenModels={onOpenModels}
       />
-      <div className="border-t border-raised/60" />
+      <div className="border-t border-line" />
       <JobChoice job="stt" title={t('Transcription')} status={status} hint={hint} busy={busy} run={run} />
 
       {notice && <p className="text-xs text-success">{notice}</p>}
@@ -243,7 +243,7 @@ function JobChoice({
                   role="radio"
                   aria-checked={usePlan === plan}
                   className={`rounded px-2.5 py-1 text-xs border ${
-                    usePlan === plan ? 'border-accent/60 bg-accent/10 text-ink' : 'border-raised/60 text-muted'
+                    usePlan === plan ? 'border-accent/60 bg-accent/10 text-ink' : 'border-line text-muted'
                   }`}
                   onClick={() => setUsePlan(plan)}
                 >
@@ -305,7 +305,7 @@ function TierRow({
   return (
     <div
       className={`rounded-lg border p-3 transition-colors ${
-        checked ? 'border-accent/60 bg-accent/5' : 'border-raised/60 hover:border-raised'
+        checked ? 'border-accent/60 bg-accent/5' : 'border-line hover:border-line'
       }`}
     >
       <label className="flex gap-3 cursor-pointer">
@@ -315,7 +315,7 @@ function TierRow({
           checked={checked}
           disabled={busy}
           onChange={onSelect}
-          className="mt-1 size-4 accent-[#38BDF8] shrink-0"
+          className="mt-1 size-4 accent-accent shrink-0"
         />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2 flex-wrap">

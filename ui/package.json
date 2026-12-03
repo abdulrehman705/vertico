@@ -33,5 +33,9 @@
   },
   "overrides": {
     "tar": "^7.5.22"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true,
+    "esbuild@0.21.5": true
   }
 }

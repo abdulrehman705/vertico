@@ -82,7 +82,7 @@ export default function CaptionEditor({
   }
 
   return (
-    <div className="border border-raised/60 rounded-lg">
+    <div className="border border-line rounded-lg">
       <button
         className="w-full text-left px-3 py-2 font-medium flex justify-between items-center hover:bg-raised/40 rounded-lg"
         onClick={toggleOpen}
@@ -97,7 +97,7 @@ export default function CaptionEditor({
           <label className="flex items-center gap-2 cursor-pointer text-sm">
             <input
               type="checkbox"
-              className="size-4 accent-[#38BDF8]"
+              className="size-4 accent-accent"
               checked={burn}
               onChange={(e) => {
                 setBurn(e.target.checked)
