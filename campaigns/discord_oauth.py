@@ -3,7 +3,7 @@
 The app is a Public Client, so there is no client secret anywhere: the
 client id is public, and each sign-in proves itself with a fresh PKCE
 verifier (S256) that never leaves this PC until the exchange. Signing in
-asks for `identify` and `guilds` only, which lets Clips Kitty show who is
+asks for `identify` and `guilds` only, which lets Vertico show who is
 connected and list their servers. It can't post as the user, read their
 messages or run another bot's commands; nothing in Discord's OAuth can.
 
@@ -27,7 +27,7 @@ from campaigns.discord_http import DiscordError
 from core.scrub import redact_secrets
 from llm.providers.oauth import pkce_pair
 
-#: Clips Kitty's Discord application. Public by design (it is in every
+#: Vertico's Discord application. Public by design (it is in every
 #: authorize link); Settings → Discord → Advanced can override it for testing.
 DISCORD_CLIENT_ID = "1563637373474971708"
 
@@ -52,7 +52,7 @@ def redirect_uri(port: int) -> str:
 
 
 def authorize_url(client_id: str, redirect: str, state: str, challenge: str, scopes) -> str:
-    """The page the user's own browser opens to approve Clips Kitty."""
+    """The page the user's own browser opens to approve Vertico."""
     return discord_http.authorize_base() + "?" + urlencode({
         "response_type": "code",
         "client_id": client_id,
@@ -93,7 +93,7 @@ def _tokens(http, form: dict) -> dict:
             raise DiscordError("expired", "This Discord sign-in has expired or was already used. "
                                           "Connect Discord again.")
         if error in ("invalid_client", "unauthorized_client"):
-            raise DiscordError("denied", "Discord didn't accept Clips Kitty's application ID. "
+            raise DiscordError("denied", "Discord didn't accept Vertico's application ID. "
                                          "Check it under Settings → Discord → Advanced.")
         detail = redact_secrets(str(got.get("error_description") or error or ""))[:200]
         raise DiscordError("bad_response", f"Discord refused the sign-in ({status}{': ' + detail if detail else ''}).")

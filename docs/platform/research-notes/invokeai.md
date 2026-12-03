@@ -113,11 +113,11 @@ Architecture doc: https://invoke.ai/development/architecture/model-manager/ (loa
 - **Directory hash rule**: hash each weight file, then hash the sorted list; prefix the algorithm so it can change later; offer `random` only for tests.
 - **Picklescan gate before any `torch.load`**, abort on scan error, and a loudly named escape hatch (`unsafe_disable_picklescan`). Pair with "prefer safetensors".
 - **Own download queue into a per-model directory**, not the HF hub cache: avoids Windows symlink trouble and keeps one models root the user can see.
-- **External-model capability declaration** that drives the UI (modes, limits) — the same idea Clips Kitty needs for remote/hybrid pipelines.
+- **External-model capability declaration** that drives the UI (modes, limits) — the same idea Vertico needs for remote/hybrid pipelines.
 - **Pack install bookkeeping**: a manifest written at install that records exactly what the install created (InvokeAI: workflow ids) so uninstall removes only that; never rely on user-editable tags.
 - **Runtime load/unload** with registry invalidation, so install needs no restart; a mutex around install/uninstall/reload.
 - **Node contract**: `type` + semver `version` + `classification` (Stable/Beta/Prototype) in the declaration; workflows record the node version and warn on mismatch.
-- **Dependency honesty**: report `requires_dependencies` and the file name instead of pretending to resolve it; if Clips Kitty chooses per-plugin environments, say so because of exactly this limitation.
+- **Dependency honesty**: report `requires_dependencies` and the file name instead of pretending to resolve it; if Vertico chooses per-plugin environments, say so because of exactly this limitation.
 - **The `invokeai-node` topic** shows a zero-cost discovery channel that kept working after the list froze; a CI-built index can read topic + stars + last-updated (H10).
 
 ## 12. Avoid
@@ -127,7 +127,7 @@ Architecture doc: https://invoke.ai/development/architecture/model-manager/ (loa
 - Pack identity = repository directory name: no publisher namespace, collisions resolved by "uninstall it first", and type-string collisions that silently override core nodes.
 - In-process extensions with the server's full access and no permission concept; "only install from authors you trust" is the whole security model.
 - Docs that describe a feature the code does not have ("installs, updates, and removes") and architecture docs that drift (imohash vs blake3).
-- An unauthenticated model-install endpoint that deserialises what it is given (CVE-2024-12029). Clips Kitty's engine is unauthenticated on localhost; any install endpoint needs the Host check plus a scan step plus a user confirmation.
+- An unauthenticated model-install endpoint that deserialises what it is given (CVE-2024-12029). Vertico's engine is unauthenticated on localhost; any install endpoint needs the Host check plus a scan step plus a user confirmation.
 - Recording provenance only as an opaque API blob; keep revision, hashes and licence as typed fields.
 
 ## 13. Sources (all read 2026-10-06)
@@ -164,7 +164,7 @@ Architecture doc: https://invoke.ai/development/architecture/model-manager/ (loa
 - **H4 (hand review does not scale)** — supported: review is "A maintainer will review the pull request and node"; 49 entries in three years; no automated checks; no review capacity after the transition.
 - **H5 (declared ≠ enforced)** — supported: no declared permissions at all; the only enforced controls are admin-only routes and `allow_nodes`/`deny_nodes`.
 - **H6 (dependency handling)** — supported: shared venv; auto `pip install` deliberately refused "since arbitrary pip installs can break the InvokeAI environment"; users install by hand; conflicts handled by advice only.
-- **H7 (HF revision pins to a commit; cache shares blobs; Windows symlinks; prefer safetensors, warn on pickle)** — partly rejected for this platform: InvokeAI does **not** pin a commit (revision = variant branch or `main`), does **not** use the HF hub cache for installed models (own downloader into `models/<key>/`, so no symlink sharing and no Windows symlink issue), **does** record `source`, `source_type`, `source_api_response` (which contains the API `sha` and per-file LFS sha256 as JSON) and its own content hash, and **does** gate pickle formats with picklescan while reading safetensors header-only. It records no licence. Verdict: records source + hash, not revision or licence; Clips Kitty should add both.
+- **H7 (HF revision pins to a commit; cache shares blobs; Windows symlinks; prefer safetensors, warn on pickle)** — partly rejected for this platform: InvokeAI does **not** pin a commit (revision = variant branch or `main`), does **not** use the HF hub cache for installed models (own downloader into `models/<key>/`, so no symlink sharing and no Windows symlink issue), **does** record `source`, `source_type`, `source_api_response` (which contains the API `sha` and per-file LFS sha256 as JSON) and its own content hash, and **does** gate pickle formats with picklescan while reading safetensors header-only. It records no licence. Verdict: records source + hash, not revision or licence; Vertico should add both.
 - **H8 (namespaced ids + declared capabilities with typed I/O)** — supported by absence: pack identity is the directory name, type strings are global, collisions override with a warning, and the docs ask authors to hand-prefix (`my_pack_resize`).
 - **H9** — not addressed.
 - **H10 (counts need telemetry; stars/last-updated from GitHub)** — supported: InvokeAI has no install counts; the topic page already gives stars and last-updated per repo at zero cost.

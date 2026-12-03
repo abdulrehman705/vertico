@@ -1,6 +1,6 @@
 """YouTube upload via the YouTube Data API v3.
 
-One-time setup per user (Clips Kitty walks you through this in Settings):
+One-time setup per user (Vertico walks you through this in Settings):
 
 1. Google Cloud Console -> create project -> enable "YouTube Data API v3"
 2. OAuth consent screen -> fill it in -> **Publish app**. Leaving it in
@@ -215,8 +215,8 @@ class YouTubeShortsPublisher(Publisher):
     def authenticate(self, interactive: bool = False):
         """Return valid credentials.
 
-        The explicit `auth` command requests every YouTube permission Clips
-        Kitty knows how to use: upload plus read-only Analytics. Background
+        The explicit `auth` command requests every YouTube permission 
+        Vertico knows how to use: upload plus read-only Analytics. Background
         uploads still require only the original upload scope, so an existing
         upload-only token does not regress.
         """

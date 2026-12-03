@@ -21,7 +21,7 @@ from campaigns.model import (
     platform_label,
 )
 
-#: The values Clips Kitty fills in itself. An extra field can't take these names.
+#: The values Vertico fills in itself. An extra field can't take these names.
 BUILTINS = ("url", "platform", "platform_id", "title", "campaign", "account", "creator",
             "source_url", "duration", "posted_at", "hashtags", "discord_user")
 

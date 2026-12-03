@@ -56,7 +56,7 @@ def _fetch(name: str, label: str, url: str, sha256: str) -> bool:
 
     print(f"Fetching the {label} from Hugging Face ...")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "clips-studio"})
+        req = urllib.request.Request(url, headers={"User-Agent": "vertico"})
         with urllib.request.urlopen(req, timeout=600) as r:
             data = r.read()
     except Exception as e:

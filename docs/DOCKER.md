@@ -17,7 +17,7 @@ time.
 amd64 and runs under emulation, which is fine for editing code and running
 tests. A local build produces an arm64 image, and one dependency has no arm64
 wheel and has to compile, which fails because the base image ships no C
-compiler. [#62](https://github.com/ColinGPT9/clips-studio/issues/62) tracks
+compiler. [#62](https://github.com/abdulrehman705/vertico/issues/62) tracks
 that. Do not reach for `--platform=linux/amd64` on a local build either. That
 emulates the whole ten-minute build, not just the run.
 
@@ -61,11 +61,11 @@ docker compose run --rm engine python tests/assets/make_sample_video.py
 
 ## What this is for
 
-Working on Clips Kitty without installing Python, FFmpeg, PyTorch, OpenCV,
+Working on Vertico without installing Python, FFmpeg, PyTorch, OpenCV,
 Node and the rest on your own machine, and letting someone on Linux or
 macOS contribute to a project whose app only ships for Windows.
 
-**It is not how anyone installs Clips Kitty.** Creators use the Windows
+**It is not how anyone installs Vertico.** Creators use the Windows
 installer. Nothing here replaces that.
 
 ## The one piece that is not in the container: Electron

@@ -1,4 +1,4 @@
-# Clips Kitty repo map — video processing, FFmpeg, rendering, captions, remote render, long-form, editor
+# Vertico repo map — video processing, FFmpeg, rendering, captions, remote render, long-form, editor
 
 Branch `claude/open-platform-w4eh9g`. All paths repo-relative. "(inferred)" marks conclusions not stated in code.
 
@@ -70,7 +70,7 @@ Clip time range comes from `ClipCandidate(start, end, score, hook, reason, sourc
 
 Package map in `remote_render/__init__.py:1-23`. User doc `docs/REMOTE-RENDERING.md`. Tests `tests/test_remote_render.py`.
 
-- **Transport**: separate FastAPI app (`gateway.py:47-51`, title "Clips Kitty render gateway", no docs) on `0.0.0.0:8766` (default `settings.py:DEFAULTS["port"]`), HTTPS with a self-signed cert generated once (`tls.py:18`), worker pins the SHA-256 fingerprint at pairing (TOFU, `tls.py:1-9,73`). Worker connects OUT; nothing on the worker listens (`worker.py:5-7`).
+- **Transport**: separate FastAPI app (`gateway.py:47-51`, title "Vertico render gateway", no docs) on `0.0.0.0:8766` (default `settings.py:DEFAULTS["port"]`), HTTPS with a self-signed cert generated once (`tls.py:18`), worker pins the SHA-256 fingerprint at pairing (TOFU, `tls.py:1-9,73`). Worker connects OUT; nothing on the worker listens (`worker.py:5-7`).
 - **Auth**: pairing code `ABCD-EFGH` (8 chars, 10-minute TTL, single use, 5 wrong tries void it — `queue.py:112-140`, doc `REMOTE-RENDERING.md` Security). `POST /v1/pair {code, name, caps}` → `{worker_id, secret, protocol}` (`gateway.py:72-82`). Every later route needs headers `X-Worker-Id` + `Authorization: Bearer <secret>`; main PC stores only `sha256(secret)` compared with `hmac.compare_digest` (`gateway.py:56-62`, `queue.py:142-145`).
 - **Routes** (`gateway.py:72-205`): `POST /v1/heartbeat {caps, draining, max_jobs, running[]}`; `POST /v1/claim` → job JSON or 204; `GET /v1/jobs/{id}/piece` (Range-resumable MP4); `GET /v1/jobs/{id}/assets/{name}` (allowlisted branding PNG/JPG/WebP); `POST /v1/jobs/{id}/progress {stage, progress}`; `GET /v1/jobs/{id}/result` → `{received}`; `PUT /v1/jobs/{id}/result?offset=N` (chunked append, 409 with `{received}` on mismatch); `POST /v1/jobs/{id}/complete {size, sha256, render_opts}` (size + sha + ffprobe-duration check); `POST /v1/jobs/{id}/fail {error, log}`.
 - **Job spec** (`dispatch.py:141-150`): `{"protocol": 1, "video_id", "label", "start", "end", "offset", "candidate": asdict(ClipCandidate) minus subscores, "segments": [{start,end,text,words}], "render_opts", "language", "config": render_config(config)}`. `render_config` allowlists only config sections `clips`, `tracking`, `video` (`protocol.py:15-24`); job id = sha256 of (video_id, start, end, render_opts, render_config, PROTOCOL)[:32] (`protocol.py:27-33`). Piece = stream-copied stretch from the keyframe before start−3 s; `offset` shifts times into the piece (`piece.py:1-18,99`).

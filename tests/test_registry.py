@@ -157,7 +157,7 @@ def test_a_commit_must_be_on_a_branch_of_the_listed_repository(reg):
 
 
 def test_only_the_bundled_index_installs_as_official():
-    official = {"repository": "https://github.com/ColinGPT9/clips-studio"}
+    official = {"repository": "https://github.com/abdulrehman705/vertico"}
     assert registry.listing_tier({**official, "index": "bundled"}) == "listed-official"
     assert registry.listing_tier({**official, "index": "https://example.org/index.json"}) == "listed"
     assert registry.listing_tier({"repository": "https://github.com/example-dev/x", "index": "bundled"}) == "listed"
@@ -261,7 +261,7 @@ def test_a_listing_that_rates_needs_no_extra_rule(reg):
     assert (rates["inputs"], rates["outputs"]) == (["moments", "transcript"], ["ratings"])
     details = permissions.describe(rates, tier=registry.listing_tier(rates))
     assert details["steps"] == ["Rates moments"]
-    assert details["time_limit"] == ("Clips Kitty stops it after 5 minutes when it rates or understands a "
+    assert details["time_limit"] == ("Vertico stops it after 5 minutes when it rates or understands a "
                                      "video’s moments.")
     assert permissions.describe(found, tier=registry.listing_tier(found))["steps"] == ["Finds moments"]
 
@@ -424,7 +424,7 @@ def test_the_list_that_ships_with_the_app_is_one_the_app_reads_whole():
     assert [p["id"] for p in kept["plugins"]] == [p["id"] for p in raw["plugins"]] != []
     assert [e["id"] for e in kept["catalog"]] == [e["id"] for e in raw["catalog"]] != []
     assert catalog.check_sections(raw["sections"]) == []
-    # Only what is built with Clips Kitty (D35).
+    # Only what is built with Vertico (D35).
     assert {e["relationship"] for e in raw["catalog"]} == {"built-with"}
 
 
@@ -515,7 +515,7 @@ def test_a_plugin_in_two_indexes_comes_from_the_first(catalogue, tmp_path):
     assert found[other["plugins"][0]["id"]]["name"] != "Imposter" and found[other["plugins"][0]["id"]]["index"] == "bundled"
 
 
-# ---- Clips Kitty's online list ---------------------------------------------------------------------
+# ---- Vertico's online list ---------------------------------------------------------------------
 
 
 def _listing(name, *versions, owner=OWNER, **extra):
@@ -531,7 +531,7 @@ def _index(plugins=(), *, catalog=(), blocklist=(), metrics_at="2026-10-05", **e
 
 
 def _online(data, index):
-    """Put `index` in the cache as Clips Kitty's online list, the way the app fetches it."""
+    """Put `index` in the cache as Vertico's online list, the way the app fetches it."""
     status = registry.refresh_online(data, fetcher=lambda u, p: Path(p).write_text(json.dumps(index)))
     assert status == {"url": registry.ONLINE_URL, "ok": True, "error": None}
 
@@ -547,7 +547,7 @@ def test_the_online_list_brings_new_pipelines_as_community_and_never_counts_them
     _online(data, _index([
         _listing("kept", ("1.0.0", 1)),  # the same version: the bundled listing stays, labels and all
         _listing("brand-new", ("0.1.0", 2), **LABELLED, checks={"manifest_valid": True, "official_repository": True}),
-        _listing("clips-studio", ("9.0.0", 3), owner="ColinGPT9"),  # the project's own: only with the app
+        _listing("vertico", ("9.0.0", 3), owner="ColinGPT9"),  # the project's own: only with the app
     ], counter={"install": "https://github.com/ColinGPT9/awesome-clips-kitty/releases/download/x/{asset}"}))
 
     found = {p["id"]: p for p in registry.listings(data, [], bundled=bundled)}
@@ -606,7 +606,7 @@ def test_a_version_the_bundled_list_has_stays_the_bundled_one(tmp_path):
 def test_the_online_list_never_changes_the_projects_own_listing_or_one_whose_code_moved(tmp_path):
     data, bundled = tmp_path / "data", tmp_path / "index.json"
     own = _listing("scene-cut-highlights", ("1.0.0", 1), owner="clips-kitty-examples",
-                   repository="https://github.com/ColinGPT9/clips-studio", path="examples/scene-cut")
+                   repository="https://github.com/abdulrehman705/vertico", path="examples/scene-cut")
     other = _listing("tool", ("1.0.0", 2))
     bundled.write_text(json.dumps(_index([own, other])))
     _online(data, _index([
@@ -737,7 +737,7 @@ def test_a_fetched_list_cant_vouch_for_a_download_on_someone_elses_site():
     """A download on the homepage's site must be on exactly its name or its
     www twin: a homepage on www.com, www.co.uk or github.io would otherwise
     vouch for other people's sites, and the app would say the link is in
-    Clips Kitty's list."""
+    Vertico's list."""
     code = "https://github.com/someone/clipper"
     cases = [
         ("https://www.com/", "https://evil-site.com/get", False),
@@ -804,7 +804,7 @@ def test_the_online_list_adds_directory_entries_and_sections_but_not_the_project
     _online(data, _index(catalog=[_entry("cutter", name="Changed"), _entry("newcomer", section="games",
                                                                          badges=["official", "featured"],
                                                                          metrics={"installs": 9}),
-                                  _entry("clips-studio", owner="ColinGPT9")],
+                                  _entry("vertico", owner="ColinGPT9")],
                          sections={"app": {"sections": [{"id": "editors", "title": "Renamed"},
                                                         {"id": "games", "title": "Games"}]},
                                    "tool": {"sections": [{"id": "cli", "title": "Command line"}]}}))

@@ -113,7 +113,7 @@ def test_one_post_spelled_several_ways_is_one_link(key):
     assert len(found) == 1
     (normalised, problem), = found
     assert problem == "" and normalised == SPELLINGS[key][0]
-    # The one spelling is one Clips Kitty can open: the www. host and no
+    # The one spelling is one Vertico can open: the www. host and no
     # trailing slash (ui/src/main/index.ts EXTERNAL_ALLOWED).
     assert not normalised.endswith("/") and normalised.startswith("https://www.")
 

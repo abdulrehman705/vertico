@@ -149,13 +149,13 @@ class DiscordBot(threading.Thread):
                 return
             found = re.fullmatch(r'(approve|deny|dmca):(\d{1,12})', str((event.get('data') or {}).get('custom_id') or ''))
             if not found:
-                self.http.callback(event, {'type': 4, 'data': {'content': 'Open Clips Kitty to decide.', 'flags': 64}})
+                self.http.callback(event, {'type': 4, 'data': {'content': 'Open Vertico to decide.', 'flags': 64}})
                 return
             intent, item_id = found[1], int(found[2])
             request = texts.event_row(d, item_id)
             if not value['enabled'] or str(event.get('channel_id')) != value['channel_id'] or not request \
                     or str((event.get('message') or {}).get('id')) != request['message_id']:
-                self.http.callback(event, {'type': 4, 'data': {'content': 'This request is not active. Open Clips Kitty.', 'flags': 64}})
+                self.http.callback(event, {'type': 4, 'data': {'content': 'This request is not active. Open Vertico.', 'flags': 64}})
                 return
             if not texts.waiting(d, item_id, self.runtime.clock()):
                 self.http.callback(event, {'type': 7, 'data': texts.approval_message(item_id, request['line'],
@@ -179,7 +179,7 @@ class DiscordBot(threading.Thread):
             self.runtime.wake()
         except Exception:
             # Neither exception text nor request content belongs in a bug report.
-            self.http.callback(event, {'type': 4, 'data': {'content': 'Open Clips Kitty to check this request.', 'flags': 64}})
+            self.http.callback(event, {'type': 4, 'data': {'content': 'Open Vertico to check this request.', 'flags': 64}})
         finally:
             d.close()
 
@@ -324,7 +324,7 @@ class DiscordBot(threading.Thread):
                 identify = {'op': 6, 'd': {'token': self.token(), 'session_id': self.session_id, 'seq': self.sequence}} \
                     if self.session_id else {'op': 2, 'd': {'token': self.token(),
                         'intents': BASE_INTENTS | (MESSAGE_CONTENT if self.typed_enabled else 0),
-                        'properties': {'os': 'windows', 'browser': 'Clips Kitty', 'device': 'Clips Kitty'}}}
+                        'properties': {'os': 'windows', 'browser': 'Vertico', 'device': 'Vertico'}}}
                 await socket.send(json.dumps(identify))
             elif op == 11:
                 unacked = False
@@ -345,7 +345,7 @@ class DiscordBot(threading.Thread):
                     try:
                         if str((data.get('application') or {}).get('id')) != discord_client_id(d):
                             self._fatal_token = self.token()
-                            self.error('The bot belongs to another application. Use the Clips Kitty bot token.')
+                            self.error('The bot belongs to another application. Use the Vertico bot token.')
                             return
                     finally:
                         d.close()

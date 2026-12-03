@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 ColinGPT9. The Clips Kitty SDK; see sdk/python/LICENSE.
+# Copyright (c) 2026 ColinGPT9. The Vertico SDK; see sdk/python/LICENSE.
 """Test media for developing a plugin, and a frame grab to measure a screen.
 
 `python -m clipskitty_sdk sample OUT.mp4`, `run --sample` and `frame` use
@@ -42,8 +42,8 @@ SCENE_CUTS = (10.0, 20.0, 30.0)
 # What `run --sample` says it hands over.
 SAMPLE_NOTE = ('a 40-second test video with a red banner at the top and a loud sound from 22 to 27 s, '
                'and a transcript that says "quark burst" there')
-# Where an installed Clips Kitty keeps its FFmpeg (ui/electron-builder.yml
-# puts the frozen engine in resources/backend; clips-studio.spec puts FFmpeg
+# Where an installed Vertico keeps its FFmpeg (ui/electron-builder.yml
+# puts the frozen engine in resources/backend; vertico.spec puts FFmpeg
 # in its _internal/ffmpeg folder).
 INSTALLED_FFMPEG = r"resources\backend\_internal\ffmpeg inside the folder it was installed to"
 MANIFEST_FILE = "clipskitty.yaml"
@@ -76,8 +76,8 @@ class SampleError(Exception):
 
 def sample_transcript() -> dict:
     """What is said in the sample video, in transcript.json's shape: three
-    segments, each with its words spread evenly over it, in the shape Clips
-    Kitty's transcripts give word timings ({"start", "end", "word"}).
+    segments, each with its words spread evenly over it, in the shape 
+    Vertico's transcripts give word timings ({"start", "end", "word"}).
 
         8.0-12.0 s   round one, here we go
         21.0-26.0 s  what a quark burst
@@ -175,7 +175,7 @@ def make_sample(out: Path, ffmpeg: str) -> tuple[Path, Path]:
 
 def plugin_folder_holding(path: Path) -> Path | None:
     """The plugin folder (one holding clipskitty.yaml) that `path` would be
-    written into, at or above its folder, or None. Clips Kitty copies
+    written into, at or above its folder, or None. Vertico copies
     everything in a plugin's folder when it installs it, so test media
     doesn't belong there."""
     folder = Path(path).resolve().parent

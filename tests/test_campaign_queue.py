@@ -93,7 +93,7 @@ def _setup_other(db, **sub):
 def test_an_unknown_stops_only_the_webhook(db):
     _, hook = _setup(db, method="discord_webhook")
     row = queue.evaluate(db, hook, _live(visibility=""), now=NOW)
-    assert (row["status"], row["status_reason"]) == ("review", "Clips Kitty didn't record who can see this post")
+    assert (row["status"], row["status_reason"]) == ("review", "Vertico didn't record who can see this post")
 
     _, by_hand = _setup_other(db, method="discord_assisted")
     after = queue.evaluate(db, by_hand, _live(visibility=""), now=NOW)
@@ -793,7 +793,7 @@ def test_a_send_cut_off_by_a_restart_is_never_sent_again_by_itself(db, tmp_path)
     assert settled == 1
     row = db.get_submission(sub_id)
     assert (row["status"], row["sent_by"], row["status_reason"]) == (
-        "awaiting_confirmation", "", "Clips Kitty closed while sending. Check the channel.")
+        "awaiting_confirmation", "", "Vertico closed while sending. Check the channel.")
     http = FakeDiscordHTTP()
     for minutes in (1, 60, 24 * 60):
         _advance(db, tmp_path, T0 + timedelta(minutes=minutes), http)

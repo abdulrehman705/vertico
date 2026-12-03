@@ -37,7 +37,7 @@ Full instructions for each step are in [MSSTORE.md](MSSTORE.md).
 - [x] Developer account created at **<https://storedeveloper.microsoft.com>**
       (free; that URL specifically, or you get the old paid flow, if you are
       asked for a registration fee, you are in the legacy flow, so back out)
-- [x] Publisher display name settled: **Clips Kitty**. It is public and cannot
+- [x] Publisher display name settled: **Vertico**. It is public and cannot
       be changed later, and it is not a personal name, so the listing does not
       identify the account holder.
 - [x] Identity verified (government ID + selfie)
@@ -65,7 +65,7 @@ Full instructions for each step are in [MSSTORE.md](MSSTORE.md).
       config fix, so this is the one that mattered.
 - [ ] Restart, uninstall, reinstall
 - [x] Nothing written into the package directory: settings land in
-      `%LOCALAPPDATA%\Clips Studio\settings.yaml`, confirmed after a switch
+      `%LOCALAPPDATA%\Vertico\settings.yaml`, confirmed after a switch
 - [ ] Windows App Certification Kit passes: **cannot run here**, `appcert.exe`
       ships with the Windows SDK which is not installed. Optional, but it
       catches manifest problems before Microsoft's testers do.
@@ -99,7 +99,7 @@ The full list below is for a first submission.
       that subcategory does not exist, and Multimedia design is for graphics
       and art rather than video. See MSSTORE.md.
 - [ ] Privacy policy URL:
-      `https://colingpt9.github.io/clips-studio/privacy.html`
+      `https://abdulrehman705.github.io/vertico/privacy.html`
 - [ ] System requirements entered: **16 GB RAM minimum**, x64, Windows 10 1809+
 - [ ] Product declaration: **live generative AI** ticked (policy 11.16)
 - [ ] Product declaration: **third-party purchase API** ticked, for the PayPal

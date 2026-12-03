@@ -15,7 +15,6 @@ import { execFileSync, spawn, type ChildProcess, type StdioOptions } from 'node:
 import { randomBytes } from 'node:crypto'
 import {
   closeSync,
-  existsSync,
   mkdirSync,
   openSync,
   readFileSync,
@@ -33,7 +32,9 @@ const API_PORT = 8765
 
 // One definition for both routes below: the in-app popup and, for Store
 // copies, the system browser. They must not be able to drift apart.
-const DONATE_URL = 'https://paypal.me/clipsstudio'
+// Vertico has no donation page. Set this to one (paypal.me/...) to bring
+// the in-app donate window back; empty keeps it switched off.
+const DONATE_URL: string = ''
 
 // The bundled Ollama listens here instead of on 11434, its default. A creator
 // who already runs Ollama owns that port, and two servers fighting over it
@@ -56,7 +57,7 @@ const SESSION_SECRET = process.env.CLIPS_KITTY_SESSION_SECRET || randomBytes(32)
 //
 // Off by default, and while it is off nothing below changes anything: closing
 // the window quits, exactly as it always has. It exists for people who leave
-// Clips Kitty on a spare PC to watch channels (server/automation.py), where
+// Vertico on a spare PC to watch channels (server/automation.py), where
 // closing the window must not stop the watching.
 
 let mainWindow: BrowserWindow | null = null
@@ -99,7 +100,7 @@ async function ensureTray(): Promise<void> {
     .catch(() => nativeImage.createEmpty())
   if (tray) return // a second close raced this one
   tray = new Tray(icon)
-  tray.setToolTip('Clips Kitty: watching for new videos')
+  tray.setToolTip('Vertico: watching for new videos')
   await refreshTrayMenu()
   if (!tray) return
   trayUpdateTimer = setInterval(() => void refreshTrayMenu(), 30000)
@@ -116,7 +117,7 @@ async function refreshTrayMenu(): Promise<void> {
   } catch { /* The optional feature can be unavailable in an older engine. */ }
   tray?.setContextMenu(
     Menu.buildFromTemplate([
-      { label: 'Open Clips Kitty', click: showWindow },
+      { label: 'Open Vertico', click: showWindow },
       { label: 'Away from desk', type: 'checkbox', checked: status.away_from_desk === true,
         enabled: status.enabled === true && (status.away_from_desk === true || (status.connected === true && status.test_ok === true)),
         click: async (item) => {
@@ -131,7 +132,7 @@ async function refreshTrayMenu(): Promise<void> {
         } },
       { type: 'separator' },
       // before-quit asks first if a model is downloading.
-      { label: 'Quit Clips Kitty', click: () => app.quit() }
+      { label: 'Quit Vertico', click: () => app.quit() }
     ])
   )
 }
@@ -186,7 +187,7 @@ async function confirmQuit(parent: BrowserWindow | null): Promise<boolean> {
     buttons: ['Quit anyway', 'Keep downloading'],
     defaultId: 1,
     cancelId: 1,
-    title: 'Clips Kitty',
+    title: 'Vertico',
     message: 'A model is still downloading. Quit anyway?',
     // Nothing starts it again by itself: the engine forgets its downloads
     // when it stops. Started again, it carries on rather than starting over
@@ -232,7 +233,7 @@ function openOllamaLog(dir: string): number | null {
     const fd = openSync(join(dir, 'ollama.log'), 'a')
     ollamaLogDir = dir
     try {
-      writeSync(fd, `\n--- ${new Date().toISOString()} Clips Kitty started Ollama ---\n`)
+      writeSync(fd, `\n--- ${new Date().toISOString()} Vertico started Ollama ---\n`)
     } catch {
       // Only a marker between runs; the log works without it.
     }
@@ -245,7 +246,7 @@ function openOllamaLog(dir: string): number | null {
 /** Start the Ollama runtime that ships inside the app.
  *
  *  Packaged builds carry their own copy (see scripts/fetch_ollama.py) so that
- *  installing Clips Kitty installs everything Clips Kitty needs. In a
+ *  installing Vertico installs everything Vertico needs. In a
  *  checkout there is nothing to start: a developer already has Ollama on its
  *  default port, and the engine falls back to that because startBackend only
  *  overrides the host when packaged.
@@ -262,20 +263,14 @@ function startOllama(): void {
   // in core/paths.py, or the engine and the runtime disagree about what is
   // downloaded.
   const localAppData = process.env.LOCALAPPDATA ?? join(app.getPath('home'), 'AppData', 'Local')
-  const dataDir = join(localAppData, 'Clips Studio', 'data')
-  // The 1.1.3 rename (d708b34) moved this folder to "Clips Kitty" while
-  // core/paths.py rightly kept the data folder at "Clips Studio", so the two
-  // stopped matching: models from earlier versions were stranded and fetched
-  // again. Keep whichever folder already holds models, so 1.1.3 and 1.1.4
-  // installs keep theirs; otherwise use the data folder's own name.
-  const kittyModels = join(localAppData, 'Clips Kitty', 'data', 'models')
-  const models = existsSync(join(kittyModels, 'manifests')) ? kittyModels : join(dataDir, 'models')
+  const dataDir = join(localAppData, 'Vertico', 'data')
+  const models = join(dataDir, 'models')
 
   // Unfinished downloads kept for resuming (OLLAMA_NOPRUNE below) that have
   // sat untouched for a week are deleted first, while Ollama isn't running.
   const dropped = dropStalePartials(models)
 
-  // Ollama's own output goes to %LOCALAPPDATA%\Clips Studio\data\logs\ollama.log,
+  // Ollama's own output goes to %LOCALAPPDATA%\Vertico\data\logs\ollama.log,
   // the default data folder's logs. A data_dir set in settings.yaml moves the
   // job logs but not this file. It used to go nowhere, so a download that
   // failed inside Ollama left nothing to read.
@@ -447,7 +442,7 @@ function createWindow(): void {
           if (!toldAboutTray && Notification.isSupported()) {
             toldAboutTray = true
             new Notification({
-              title: 'Clips Kitty is still watching',
+              title: 'Vertico is still watching',
               body: 'It keeps running in the system tray. Quit it from the tray icon.'
             }).show()
           }
@@ -614,6 +609,7 @@ ipcMain.handle('pick-image-file', async () => {
 // paypal.me page — no Node access, no preload, and any attempt by the page
 // to open further windows goes to the system browser instead.
 ipcMain.handle('open-donate-window', (event) => {
+  if (!DONATE_URL) return
   // Store policy 10.8.2 permits a third-party payment API and says plainly
   // that "users may be directed to a browser to complete registration or
   // transactions". Taking that route means a Store copy hands PayPal to the
@@ -631,7 +627,7 @@ ipcMain.handle('open-donate-window', (event) => {
     parent,
     modal: false,
     autoHideMenuBar: true,
-    title: 'Donate — paypal.me/clipsstudio',
+    title: `Donate — ${DONATE_URL.replace(/^https:\/\//, '')}`,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -683,7 +679,7 @@ const EXTERNAL_ALLOWED = [
   /^https:\/\/chatgpt\.com\/codex\/settings\/usage$/,
   /^https:\/\/learn\.chatgpt\.com\/docs\//,
   /^https:\/\/code\.claude\.com\/docs\//,
-  /^https:\/\/github\.com\/ColinGPT9\/clips-studio(\/|$)/,
+  /^https:\/\/github\.com\/abdulrehman705\/vertico(\/|$)/,
   // YouTube publishing: the setup wizard sends people to Cloud Console and
   // the audit form, and a published clip links to its own watch/Studio page.
   /^https:\/\/console\.cloud\.google\.com\//,
@@ -817,19 +813,19 @@ async function openAfterAsking(event: IpcMainInvokeEvent, url: unknown, from: st
 }
 
 ipcMain.handle('open-plugin-link', (event, url: unknown) =>
-  openAfterAsking(event, url, "This link comes from the pipeline's developer, not from Clips Kitty.")
+  openAfterAsking(event, url, "This link comes from the pipeline's developer, not from Vertico.")
 )
 
 // An Awesome Clips Kitty entry's download page or home. The renderer says
-// whether the entry came from one of Clips Kitty's own lists (the one that
+// whether the entry came from one of Vertico's own lists (the one that
 // came with the app or its online copy) or from another list.
 ipcMain.handle('open-catalog-link', (event, url: unknown, ours: unknown) =>
   openAfterAsking(
     event,
     url,
     ours === true
-      ? "This link is in Clips Kitty's list. It opens a website outside Clips Kitty."
-      : "This link is in a list that isn't Clips Kitty's. It opens a website outside Clips Kitty."
+      ? "This link is in Vertico's list. It opens a website outside Vertico."
+      : "This link is in a list that isn't Vertico's. It opens a website outside Vertico."
   )
 )
 
@@ -852,12 +848,12 @@ ipcMain.handle('pick-folder', async () => {
   return result.canceled ? null : result.filePaths[0]
 })
 
-// One Clips Kitty at a time. A second launch used to start a second engine
+// One Vertico at a time. A second launch used to start a second engine
 // that could not bind port 8765 and a window talking to the first one's; with
 // the window hidden in the tray it would look like the app had not started at
 // all. Now it brings the running one forward instead.
 if (!app.requestSingleInstanceLock()) {
-  // Nothing to ask: a download the engine reports belongs to the Clips Kitty
+  // Nothing to ask: a download the engine reports belongs to the Vertico
   // already running, which carries on.
   quitting = true
   app.quit()
@@ -868,7 +864,7 @@ if (!app.requestSingleInstanceLock()) {
     // Windows shows the AppUserModelID as the notification's app name; without
     // it a toast is attributed to "electron.app.Electron". Must match
     // electron-builder.yml's appId so dev and packaged builds agree.
-    app.setAppUserModelId('com.clipsstudio.app')
+    app.setAppUserModelId('io.github.abdulrehman705.vertico')
     keepInTray = loadKeepInTray()
     // Ollama first: it takes a moment to bind its port, and starting it before
     // the engine means the first preflight is more likely to find it up.

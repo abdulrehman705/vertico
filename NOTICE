@@ -1,16 +1,23 @@
-Clips Studio
+Vertico
+A modified version of Clips Studio (also released as Clips Kitty)
 Copyright (C) 2026 ColinGPT9
 Modifications Copyright (C) 2026 Abdul Rehman
 
 This is a modified version of Clips Studio by ColinGPT9
 (https://github.com/ColinGPT9/clips-studio), forked from commit 868c073
 (2026-11-20). Changes made in December 2026:
+  - Renamed to Vertico (https://github.com/abdulrehman705/vertico). Internal
+    names that plugins depend on (the clipskitty_sdk package, clipskitty.yaml
+    manifests, CLIPS_STUDIO_* / CLIPSKITTY_* environment variables) are
+    unchanged, so plugins for the original keep working
   - Reworked UI and UX: theme, sidebar navigation, dashboard, processing bar
     and job progress, plus wording and layout across the app's pages
   - Wide framing (video/wide.py): a Shorts layout for gameplay and other wide
     sources, with the clip's title burned in as a headline
   - FFmpeg: -fps_mode replaces the deprecated -vsync option
   - Default AI model: gemma3:4b
+  - The original author's donation, social media, Microsoft Store and
+    update-server links removed or pointed at this project
 The modified version is distributed under the same licence, AGPL-3.0.
 
 This program is free software: you can redistribute it and/or modify it

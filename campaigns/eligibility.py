@@ -6,7 +6,7 @@ once the post has a link and adds what only then can be known: that it is
 public, which account posted it, where the clip came from, and whether the way
 of submitting is usable. verdict turns the checks into the next step.
 
-Each check passes, fails, or is unknown (Clips Kitty can't see). An unknown
+Each check passes, fails, or is unknown (Vertico can't see). An unknown
 holds up only an automatic send: doing a step by hand is the review.
 """
 
@@ -120,7 +120,7 @@ def _caption_checks(campaign: dict, caption: str) -> list[Check]:
         return []
     text = str(caption or "")
     if not text.strip():
-        return [Check(name, UNKNOWN, "Clips Kitty doesn't know what the caption said")
+        return [Check(name, UNKNOWN, "Vertico doesn't know what the caption said")
                 for name, rule in asked if rule]
 
     out = []
@@ -166,7 +166,7 @@ def precheck(campaign, *, platform: str, duration_s: float, caption: str = "",
     if not deadline_text:
         out.append(Check("deadline", PASS))
     elif deadline is None:
-        out.append(Check("deadline", UNKNOWN, "Clips Kitty can't read the campaign's deadline"))
+        out.append(Check("deadline", UNKNOWN, "Vertico can't read the campaign's deadline"))
     elif current >= deadline:
         out.append(Check("deadline", FAIL, "The campaign's deadline has passed"))
     elif scheduled is not None and scheduled > deadline:
@@ -202,7 +202,7 @@ def _public(sub: dict, res) -> Check:
     if seen in ("public", "default"):
         return Check("public", PASS)
     if not seen:
-        return Check("public", UNKNOWN, "Clips Kitty didn't record who can see this post")
+        return Check("public", UNKNOWN, "Vertico didn't record who can see this post")
     shown = {"friends": "only for friends"}.get(seen, seen)
     return Check("public", FAIL, f"This post is {shown}, not public")
 
@@ -213,7 +213,7 @@ def _account(campaign: dict, sub: dict, res) -> list[Check]:
         return []
     seen = res.account or str(sub.get("account") or "")
     if not seen:
-        return [Check("account", UNKNOWN, "Clips Kitty can't see which account posted this")]
+        return [Check("account", UNKNOWN, "Vertico can't see which account posted this")]
     if _bare_account(seen) == _bare_account(wanted):
         return [Check("account", PASS)]
     return [Check("account", FAIL, f"Posted from {seen}, and this campaign wants {wanted}")]
@@ -227,7 +227,7 @@ def _routing(campaign: dict, source: dict | None) -> list[Check]:
     if not (plugins or modes or creators):
         return []
     if source is None:
-        return [Check("routing", UNKNOWN, "Clips Kitty can't tell where this clip came from")]
+        return [Check("routing", UNKNOWN, "Vertico can't tell where this clip came from")]
     mode = source.get("mode") or "unknown"
     results = []
     if plugins:
@@ -246,7 +246,7 @@ def _routing(campaign: dict, source: dict | None) -> list[Check]:
     if False in results:
         return [Check("routing", FAIL, "This clip isn't one the campaign's routing takes")]
     if None in results:
-        return [Check("routing", UNKNOWN, "Clips Kitty can't tell where this clip came from")]
+        return [Check("routing", UNKNOWN, "Vertico can't tell where this clip came from")]
     return [Check("routing", PASS)]
 
 
@@ -297,7 +297,7 @@ def verdict(checks: list[Check], *, method: str, trust_account: bool) -> str:
 
     A failed deadline expires it; a failed destination sends it to be done by
     hand; any other failure stops for review. An unknown stops for review only
-    when the next step would be automatic (a webhook); an account Clips Kitty
+    when the next step would be automatic (a webhook); an account Vertico
     can't see counts as right with `trust_account`.
     """
     failed = {c.name for c in checks if c.result == FAIL}

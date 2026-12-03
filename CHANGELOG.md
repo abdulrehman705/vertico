@@ -1,10 +1,25 @@
 # Changelog
 
-What changed, written for people who use Clips Studio rather than people who
-read the commits. Dates are release dates.
+What changed, written for people who use Vertico rather than people who read
+the commits. Dates are release dates.
 
-Clips Kitty is a stable release, and new versions come often. Things listed as
-fixed were often broken in a way that only showed up on somebody else's machine.
+Vertico is a fork of Clips Studio / Clips Kitty by ColinGPT9. Everything below
+the Vertico section is the original project's history, kept as it was written.
+
+---
+
+## Vertico (fork of Clips Kitty 2.1.0), December 2026
+
+- **New name: Vertico.** Same engine, settings and plugins: plugins written for
+  Clips Kitty install and run unchanged.
+- **Reworked interface:** a new theme, sidebar navigation, a cleaner dashboard, and a
+  processing bar that shows what each job is doing and how far along it is.
+- **Wide framing for gameplay:** wide sources get a Shorts layout that keeps about half
+  the frame's width, with the clip's title as a headline. `clips.frame: tracked` in
+  settings.yaml brings back the classic tracked crop.
+- **FFmpeg 7:** uses `-fps_mode` instead of the removed `-vsync` option.
+- **Default model `gemma3:4b`**, which runs on most PCs without a graphics card.
+- **Data folder** on Windows is now `%LOCALAPPDATA%\Vertico`.
 
 ---
 

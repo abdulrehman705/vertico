@@ -7,8 +7,8 @@ differently.
 The tutorial's install lines are never run (they would fetch the SDK from
 GitHub's main branch, not this checkout): every other command runs with
 PYTHONPATH set to this checkout's sdk/python. The runs on the sample video
-skip without FFmpeg. This file reads the names of real games from Clips
-Kitty's own registry, so it is an engine test, not one of the SDK's own
+skip without FFmpeg. This file reads the names of real games from 
+Vertico's own registry, so it is an engine test, not one of the SDK's own
 (tests/test_plugin_sdk_*.py) that CI also runs on Windows.
 """
 
@@ -52,18 +52,18 @@ needs_ffmpeg = pytest.mark.skipif(not FFMPEG, reason="needs FFmpeg and FFprobe")
 
 # Every page a plugin developer reads, and the files a template writes.
 PAGES = sorted([*DEV_DOCS.glob("*.md"), *SDK.rglob("*.md"), *(ROOT / "examples").rglob("*.md"),
-                ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "docs" / "API.md",
+                ROOT / "README.md", ROOT / "docs" / "GUIDE.md", ROOT / "CONTRIBUTING.md", ROOT / "docs" / "API.md",
                 ROOT / "docs" / "EXTENDING.md"])
 OUR_EXAMPLES = sorted(p for p in [*DEV_DOCS.glob("*.md"), *SDK.rglob("*"), *(ROOT / "examples").rglob("*")]
                       if p.is_file() and p.suffix in {".md", ".py", ".yaml", ".yml", ".txt", ".json"}
                       and "__pycache__" not in p.parts)
 
 PICTURE = """\
-Clips Kitty SDK
+Vertico SDK
 
 Input                      a link or a video file
   ↓
-Video                      Clips Kitty downloads it and writes down what is said
+Video                      Vertico downloads it and writes down what is said
   ↓
 Your plugin                every step is optional
   ├── find                 picks the moments                  built
@@ -71,7 +71,7 @@ Your plugin                every step is optional
   ├── rate                 scores each moment                 built
   └── edit                 suggests edits for the creator     built
   ↓
-Clips Kitty                does every step no plugin does, then cuts, frames and captions the clips
+Vertico                does every step no plugin does, then cuts, frames and captions the clips
   ↓
 Creator / Social Platform  posts when the creator clicks Publish, or on a schedule or automatic posting the creator switched on
 """
@@ -459,20 +459,20 @@ def test_no_page_says_a_plugin_cannot_post_or_is_sandboxed():
     local = flat((DEV_DOCS / "local-apis.md").read_text(encoding="utf-8"))
     assert ("It keeps out web pages and scripts that don't know it, not programs running as you: any program "
             "running as the user can read the file that holds it, plugins included. A plugin must not install "
-            "or remove plugins; Clips Kitty can't stop one that tries.") in local
+            "or remove plugins; Vertico can't stop one that tries.") in local
 
 
 # A sentence that names export or publisher plugins, and one that says they are still to come.
 POSTING_PLUGINS = re.compile(r"\bexport\b|kind: publisher|`publisher`|\bpublishers\b|\bpublisher plugins?\b", re.I)
 STILL_TO_COME = re.compile(r"(?<!not )\b(?:coming later|later|planned|still to come|coming soon)\b", re.I)
 # What the pages say instead (D34).
-POSTING = ("Posting isn't a plugin step: Clips Kitty posts clips itself, and through WoopSocial it can post to "
+POSTING = ("Posting isn't a plugin step: Vertico posts clips itself, and through WoopSocial it can post to "
            "many sites at once on the creator's own account")
 # Every page that names WoopSocial links it with the referral address and has the note beside it. The
 # README has both once, in its publishing section; on the other pages the name itself is the link.
-REFERRAL = "https://woopsocial.com/?via=clipskitty"
+REFERRAL = "https://woopsocial.com/"
 POSTING_LINKED = POSTING.replace("WoopSocial", f"[WoopSocial]({REFERRAL})")
-AFFILIATE = "Affiliate link - Clips Kitty may earn a commission if you sign up through it, at no extra cost to you."
+AFFILIATE = "Affiliate link - Vertico may earn a commission if you sign up through it, at no extra cost to you."
 NO_PUBLISHER = "`kind: publisher` is refused: plugins don't post."
 
 
@@ -494,19 +494,19 @@ def test_no_page_says_export_or_publisher_plugins_are_coming():
         found += [f"{path.relative_to(ROOT)}: {sentence}" for sentence in _sentences(path.read_text(encoding="utf-8"))
                   if POSTING_PLUGINS.search(sentence) and STILL_TO_COME.search(sentence)]
     assert not found, "\n".join(found)
-    assert POSTING in flat((ROOT / "README.md").read_text(encoding="utf-8"))
+    assert POSTING in flat((ROOT / "docs" / "GUIDE.md").read_text(encoding="utf-8"))
     for page in (DEV_DOCS / "README.md", SDK / "README.md", STEPS, TUTORIAL):
         said = flat(page.read_text(encoding="utf-8"))
         assert POSTING_LINKED in said, page.relative_to(ROOT)
         assert f"<sub>{AFFILIATE}</sub>" in said, page.relative_to(ROOT)
-    for page in (ROOT / "README.md", DEV_DOCS / "README.md", SDK / "README.md", STEPS, DEV_DOCS / "plugin-manifest.md"):
+    for page in (ROOT / "docs" / "GUIDE.md", DEV_DOCS / "README.md", SDK / "README.md", STEPS, DEV_DOCS / "plugin-manifest.md"):
         assert NO_PUBLISHER in flat(page.read_text(encoding="utf-8")), page.relative_to(ROOT)
     # The only WoopSocial address any page has is the referral one, and the README has its note too.
     addresses = {address for path in PAGES
                  for address in re.findall(r"https?://[^\s)\"'<>]*woopsocial[^\s)\"'<>]*",
                                            path.read_text(encoding="utf-8"))}
     assert addresses == {REFERRAL}
-    assert AFFILIATE in flat((ROOT / "README.md").read_text(encoding="utf-8"))
+    assert AFFILIATE in flat((ROOT / "docs" / "GUIDE.md").read_text(encoding="utf-8"))
 
 
 # ---- the editor in Steps --------------------------------------------------------------------
@@ -585,8 +585,8 @@ def test_the_promise_sentence_is_the_apps():
         text = flat((DEV_DOCS / name).read_text(encoding="utf-8"))
         assert promise in text, name
         assert not re.search(r"\bplugins? (?:can't|cannot|can not) (?:change|edit) (?:a |the )?clips?\b", text, re.I), name
-    # What it is, and what it isn't: a description of what Clips Kitty does, not a wall.
-    assert "That describes what Clips Kitty does with your answer; it is not a sandbox." in flat(
+    # What it is, and what it isn't: a description of what Vertico does, not a wall.
+    assert "That describes what Vertico does with your answer; it is not a sandbox." in flat(
         STEPS.read_text(encoding="utf-8"))
 
 
@@ -626,7 +626,7 @@ def test_powershell_blocks_use_py():
 
 def test_the_tutorial_and_cookbook_say_which_release_runs_plugins():
     sentence = release_sentence()
-    assert sentence.startswith("Clips Kitty 2.1.0 is the first release that runs plugins")
+    assert sentence.startswith("Vertico 2.1.0 is the first release that runs plugins")
     said = sentence.removesuffix(".")  # a page may end it with a link in brackets
     for page in (TUTORIAL, COOKBOOK, DEV_DOCS / "getting-started.md", DEV_DOCS / "sdk.md", DEV_DOCS / "README.md",
                  SDK / "README.md", ROOT / "CONTRIBUTING.md"):
@@ -678,7 +678,7 @@ def test_the_picture_caption_is_exact():
     pictures = []
     for page in PAGES:
         for block in blocks(page):
-            if block.lines and block.lines[0] == "Clips Kitty SDK":
+            if block.lines and block.lines[0] == "Vertico SDK":
                 assert block.text == PICTURE, f"{page.relative_to(ROOT)} line {block.line}"
                 pictures.append(page)
     assert {SDK / "README.md", DEV_DOCS / "README.md"} <= set(pictures)

@@ -1,4 +1,4 @@
-"""The one way Clips Kitty talks to Discord: a thin `requests` wrapper tests
+"""The one way Vertico talks to Discord: a thin `requests` wrapper tests
 replace, the API's address, and what a failed request means.
 
 Tests never reach the real Discord. They hand the OAuth client and the
@@ -24,7 +24,7 @@ AUTHORIZE_ENV = "CLIPS_KITTY_DISCORD_AUTHORIZE"
 
 #: (connect, read) seconds for every Discord request.
 TIMEOUT = (5, 15)
-USER_AGENT = "ClipsKitty (https://github.com/ColinGPT9/clips-studio)"
+USER_AGENT = "ClipsKitty (https://github.com/abdulrehman705/vertico)"
 
 _LOOPBACK = re.compile(r"^http://127\.0\.0\.1:\d{1,5}(?:/[^\s?#]*)?$")
 
@@ -67,7 +67,7 @@ class Http:
 
 
 def body(response):
-    """A response's JSON, or {} when it has none Clips Kitty can read."""
+    """A response's JSON, or {} when it has none Vertico can read."""
     try:
         return response.json()
     except Exception:

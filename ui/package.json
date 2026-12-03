@@ -1,9 +1,9 @@
 {
-  "name": "clips-studio",
+  "name": "vertico",
   "version": "2.1.0",
   "description": "Local-first AI clipping studio (desktop app)",
-  "author": "ColinGPT9",
-  "homepage": "https://github.com/ColinGPT9/clips-studio",
+  "author": "abdulrehman705",
+  "homepage": "https://github.com/abdulrehman705/vertico",
   "license": "AGPL-3.0-or-later",
   "main": "./out/main/index.js",
   "private": true,

@@ -212,7 +212,7 @@ class FakeDiscordServer:
                             hook_id = "400000000000000009"
                             fake.webhooks[hook_id] = "example-made-by-oauth-token"
                             answer["webhook"] = webhook(id=hook_id, token="example-made-by-oauth-token",
-                                                        name="Clips Kitty")
+                                                        name="Vertico")
                     elif form.get("grant_type") == "refresh_token":
                         if form.get("refresh_token") not in fake.refresh_tokens:
                             return self._send(400, {"error": "invalid_grant"})

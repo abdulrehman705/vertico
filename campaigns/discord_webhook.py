@@ -1,6 +1,6 @@
 """Posting a message through a Discord webhook, and checking a webhook.
 
-A webhook is the one way Clips Kitty posts to Discord by itself: a server
+A webhook is the one way Vertico posts to Discord by itself: a server
 admin made it (or approved it through `webhook.incoming`) for one channel,
 and its URL carries the token that lets anyone holding it post there. So
 the token goes to Discord in the request path only, and never into a result,
@@ -20,9 +20,9 @@ from campaigns.discord_http import DiscordError
 from core.scrub import redact_secrets
 
 #: What Test posts (Settings → Discord → Destinations), after a confirm.
-TEST_MESSAGE = "Clips Kitty test message. You can delete it."
+TEST_MESSAGE = "Vertico test message. You can delete it."
 #: A forum channel takes a message only as the first post of a new thread.
-TEST_THREAD_NAME = "Clips Kitty test"
+TEST_THREAD_NAME = "Vertico test"
 
 #: Discord's error codes: Unknown Webhook, Invalid Webhook Token, Missing
 #: Permissions, a forum channel's message needing a thread.
@@ -104,7 +104,7 @@ def classify(response, token: str = "") -> SendResult:
     if status == 429:
         return SendResult("rate_limited", retry_after=_retry_after(response, got),
                           is_global=_is_global(response, got), status=status, code=code,
-                          message="Discord asked Clips Kitty to slow down")
+                          message="Discord asked Vertico to slow down")
     detail = f": {said}" if said else ""
     if status == 404 or code in (UNKNOWN_WEBHOOK, INVALID_TOKEN):
         return SendResult("gone", status=status, code=code,
@@ -119,7 +119,7 @@ def classify(response, token: str = "") -> SendResult:
         return SendResult("bad_request", status=status, code=code,
                           message=f"Discord refused the message ({status}){detail}")
     return SendResult("server_error", status=status, code=code,
-                      message=f"Discord had a problem ({status}). Clips Kitty will try again.")
+                      message=f"Discord had a problem ({status}). Vertico will try again.")
 
 
 def failed(exc: BaseException) -> SendResult:

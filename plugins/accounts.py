@@ -58,7 +58,7 @@ _GATEWAYS_LOCK = threading.Lock()
 # What the binding may carry into a grant. whole_vod and vod_duration are set
 # by the host only after it measured the file against Twitch's VOD length.
 _BINDING = ("account_id", "broadcaster_id", "video_id", "duration", "source_id", "whole_vod", "vod_duration")
-TIMELINE_UNVERIFIED = ("Clips Kitty hasn't verified this video's Twitch timeline, "
+TIMELINE_UNVERIFIED = ("Vertico hasn't verified this video's Twitch timeline, "
                        "so it can't make a Twitch link or VOD clip for it.")
 
 
@@ -208,7 +208,7 @@ class Gateway:
                 if previous[0] != fingerprint:
                     raise AccessDenied("That request ID was already used for another operation.", 409)
                 if previous[1] is None:
-                    raise AccessDenied("That operation was already attempted. Check its outcome in Clips Kitty.", 409)
+                    raise AccessDenied("That operation was already attempted. Check its outcome in Vertico.", 409)
                 return copy.deepcopy(previous[1])
             if len(grant.replies) >= 100:
                 raise AccessDenied("This run has reached its connected-account request limit.", 429)
@@ -260,7 +260,7 @@ class Gateway:
             except Exception:
                 # No provider body, URL, token, filesystem path or exception
                 # detail is reflected into a plugin's output/log.
-                raise AccessDenied("Clips Kitty could not complete the connected-account operation.", 502) from None
+                raise AccessDenied("Vertico could not complete the connected-account operation.", 502) from None
 
     def _arguments(self, grant, operation, params, permissions):
         broadcaster = str(grant.binding["broadcaster_id"])

@@ -233,7 +233,7 @@ def test_with_no_client_id_connect_says_it_isnt_set_up(client, monkeypatch):
     for path in ("/discord/connect", "/discord/destinations/authorize"):
         r = client.post(path, json={}, headers=HEADERS)
         assert r.status_code == 400
-        assert r.json()["detail"] == "Discord sign-in isn't set up in this version of Clips Kitty."
+        assert r.json()["detail"] == "Discord sign-in isn't set up in this version of Vertico."
 
 
 # ---- signing in -----------------------------------------------------------------------------------------
@@ -274,7 +274,7 @@ def test_a_callback_state_is_good_once_and_unknown_ones_change_nothing(client, f
 def test_a_cancelled_sign_in_says_so_and_tells_the_app(client, events):
     query = _state(client.post("/discord/connect", headers=HEADERS).json()["url"])
     page = client.get("/discord/callback", params={"state": query["state"], "error": "access_denied"})
-    assert page.status_code == 400 and "didn&#x27;t approve Clips Kitty" in page.text
+    assert page.status_code == 400 and "didn&#x27;t approve Vertico" in page.text
     assert events == [{"type": "campaign", "discord": "failed"}]
 
 
@@ -338,7 +338,7 @@ def test_a_destination_can_be_changed_tested_and_removed(client, fake_http):
     fake_http.add((200, {"id": "600000000000000001", "channel_id": "700000000000000001"}))
     tested = client.post(f"{path}/test", headers=HEADERS).json()
     assert tested["ok"] and tested["message_url"].endswith("/700000000000000001/600000000000000001")
-    assert fake_http.calls[-1]["json"]["thread_name"] == "Clips Kitty test"
+    assert fake_http.calls[-1]["json"]["thread_name"] == "Vertico test"
 
     removed = client.delete(path, headers=HEADERS)
     assert removed.json() == {"removed": True, "campaigns_affected": 0}
@@ -352,7 +352,7 @@ def test_create_with_discord_starts_a_webhook_sign_in(client, fake_http, events)
     query = _state(client.post("/discord/destinations/authorize", json={"label": "From Discord"},
                                headers=HEADERS).json()["url"])
     assert query["scope"] == "webhook.incoming"
-    hook = webhook(id="400000000000000009", token="example-made-by-oauth-token", name="Clips Kitty")
+    hook = webhook(id="400000000000000009", token="example-made-by-oauth-token", name="Vertico")
     fake_http.add((200, tokens(scope="webhook.incoming", webhook=hook)), (200, {}))
     page = client.get("/discord/callback", params={"state": query["state"], "code": "c"})
     assert page.status_code == 200 and "example-made-by-oauth-token" not in page.text

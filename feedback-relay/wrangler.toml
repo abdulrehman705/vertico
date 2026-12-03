@@ -1,4 +1,4 @@
-name = "clips-studio-feedback"
+name = "vertico-feedback"
 main = "worker.js"
 compatibility_date = "2026-01-01"
 
@@ -8,7 +8,7 @@ compatibility_date = "2026-01-01"
 enabled = true
 
 [vars]
-REPO = "ColinGPT9/clips-studio"
+REPO = "abdulrehman705/vertico"
 
 # Created with: npx wrangler kv namespace create FEEDBACK_KV
 [[kv_namespaces]]

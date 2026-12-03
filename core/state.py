@@ -372,7 +372,7 @@ CREATE TABLE IF NOT EXISTS campaigns (
     requirements         TEXT NOT NULL DEFAULT '',                 -- free text, shown at review
     platforms            TEXT NOT NULL DEFAULT '[]',               -- JSON ["tiktok", ...]; [] = any
     required_accounts    TEXT NOT NULL DEFAULT '{}',               -- JSON {"tiktok": "handle"} (no @)
-    trust_account        INTEGER NOT NULL DEFAULT 0,               -- 1: an account Clips Kitty can't see passes
+    trust_account        INTEGER NOT NULL DEFAULT 0,               -- 1: an account Vertico can't see passes
     required_hashtags    TEXT NOT NULL DEFAULT '[]',               -- JSON, no '#'
     required_mentions    TEXT NOT NULL DEFAULT '[]',               -- JSON, no '@'
     required_text        TEXT NOT NULL DEFAULT '',                 -- phrase the caption must contain
@@ -676,7 +676,7 @@ class StateDB:
         if "media_id" not in publish_cols:
             # The provider's id for the uploaded clip, written the moment the
             # upload finishes and before the post is created. WoopSocial takes
-            # no reference of ours, so if Clips Kitty stops between their
+            # no reference of ours, so if Vertico stops between their
             # accepting a post and this row learning its id, the media is the
             # only way to find that post again instead of sending it twice.
             self.conn.execute(
@@ -1544,7 +1544,7 @@ class StateDB:
         """
         cur = self.conn.execute(
             "UPDATE publish_jobs SET status = 'interrupted', updated_at = ?, "
-            "error = 'Clips Kitty closed while this was uploading. Check your "
+            "error = 'Vertico closed while this was uploading. Check your "
             "channel before trying again — it may have finished.' "
             "WHERE status = 'running'",
             (_now(),),

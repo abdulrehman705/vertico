@@ -5,7 +5,7 @@ The engine uses the SDK's own checks and runner so that what passes under
 never two. The SDK is a plain folder of Python files rather than an installed
 package, because plugin processes are pointed at the same folder through
 PYTHONPATH. In a source checkout it is next to this package; in the frozen
-build it ships as data (clips-studio.spec) under the bundle's sdk/python.
+build it ships as data (vertico.spec) under the bundle's sdk/python.
 """
 
 import importlib

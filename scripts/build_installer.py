@@ -11,7 +11,7 @@ explanation rather than a stack trace:
     4. build the Electron front end
     5. wrap both in an NSIS installer -> release/
 
-The result is release/ClipsStudio-Setup-<version>.exe, which installs the app,
+The result is release/Vertico-Setup-<version>.exe, which installs the app,
 the Python engine, FFmpeg, the Ollama runtime, and the YOLO, TalkNet and
 Whisper weights together. A creator installs nothing else: the one remaining
 download is the language model, which the app pulls itself on first launch
@@ -63,7 +63,7 @@ def run(cmd: list[str], cwd: Path, what: str) -> None:
 
 
 def app_python() -> tuple[int, int]:
-    """The Python Clips Kitty's plugins are promised: APP_PYTHON in
+    """The Python Vertico's plugins are promised: APP_PYTHON in
     sdk/python/clipskitty_sdk/host.py, the one place it is written."""
     if str(SDK) not in sys.path:
         sys.path.insert(0, str(SDK))
@@ -73,14 +73,14 @@ def app_python() -> tuple[int, int]:
 
 
 def python_problem(version_info) -> str | None:
-    """Why this Python can't build Clips Kitty, or None. Plugins run on the
+    """Why this Python can't build Vertico, or None. Plugins run on the
     Python frozen into the app, and the docs and the SDK's checks promise
     them APP_PYTHON, so a build on another minor version would break that
     promise without anyone noticing."""
     have, promised = tuple(version_info[:2]), app_python()
     if have == promised:
         return None
-    return (f"This build uses Python {have[0]}.{have[1]}, but Clips Kitty's plugins are promised Python "
+    return (f"This build uses Python {have[0]}.{have[1]}, but Vertico's plugins are promised Python "
             f"{promised[0]}.{promised[1]} (APP_PYTHON in sdk/python/clipskitty_sdk/host.py). Build with "
             f"{promised[0]}.{promised[1]}, or change APP_PYTHON and the docs that name it.")
 
@@ -166,7 +166,7 @@ def ensure_vendored() -> None:
 def freeze_backend() -> None:
     say("3/5", "freezing the Python engine (several minutes, PyTorch is large)")
     run(
-        [sys.executable, "-m", "PyInstaller", str(ROOT / "clips-studio.spec"),
+        [sys.executable, "-m", "PyInstaller", str(ROOT / "vertico.spec"),
          "--noconfirm", "--distpath", str(ROOT / "build" / "dist"),
          "--workpath", str(ROOT / "build" / "work"), "--log-level", "WARN"],
         ROOT,
@@ -263,12 +263,12 @@ def _refresh_sandbox_test(release: Path) -> None:
       OLD build. That happened, cost a full install cycle, and looked like a
       broken release rather than a stale file.
     * The payload must stay out. An installer that finds
-      clips-studio-<v>-x64.nsis.7z sitting next to it has no reason to download
+      vertico-<v>-x64.nsis.7z sitting next to it has no reason to download
       one, and the download is the thing the sandbox run exists to prove.
 
     So: exactly one file in here, always the current one.
     """
-    setups = list(release.glob("nsis-web/ClipsStudio-Web-Setup-*.exe"))
+    setups = list(release.glob("nsis-web/Vertico-Web-Setup-*.exe"))
     if not setups:
         return  # nsis-web target disabled; nothing to stage
 
@@ -319,7 +319,7 @@ def package_installer() -> None:
         "                     install that reads it starts downloading at once.\n"
         "      GitHub release the Web Setup .exe and the notes. Nothing else\n"
         "                     fits; the payload upload is rejected outright.\n"
-        "    The .zip is the offline alternative: unzip and run Clips Kitty.exe."
+        "    The .zip is the offline alternative: unzip and run Vertico.exe."
     )
 
 

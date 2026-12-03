@@ -1,7 +1,7 @@
 """Clipping campaigns: submitting a published clip's public link to a campaign
 that pays for views, in Discord or on the campaign's own website.
 
-Clips Kitty never posts as the user. A campaign is submitted one of three ways:
+Vertico never posts as the user. A campaign is submitted one of three ways:
 by hand in Discord with the command and values prepared (discord_assisted, the
 default), by a webhook a server admin authorised (discord_webhook), or by hand
 on the campaign's page (website).

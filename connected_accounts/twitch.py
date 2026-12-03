@@ -306,7 +306,7 @@ class TwitchProvider:
     def begin(self, scopes) -> dict:
         requested = _scopes(scopes)
         if requested - _SCOPES:
-            raise AccountError("invalid_scope", "This Twitch permission is not supported by Clips Kitty.")
+            raise AccountError("invalid_scope", "This Twitch permission is not supported by Vertico.")
         data = self._request(
             "POST",
             _AUTH + "/device",

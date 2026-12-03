@@ -29,7 +29,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
 }
 
 // v2: the app became light; a text colour saved for the dark theme would be unreadable.
-const KEY = 'clips-studio-appearance-v2'
+const KEY = 'vertico-appearance-v2'
 
 export function loadAppearance(): Appearance {
   try {

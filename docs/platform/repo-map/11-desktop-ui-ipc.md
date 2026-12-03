@@ -1,4 +1,4 @@
-# Desktop UI, IPC and UI conventions (Clips Kitty, `ui/`)
+# Desktop UI, IPC and UI conventions (Vertico, `ui/`)
 
 Repo: `/home/user/clips-studio`, branch `claude/open-platform-w4eh9g` (HEAD `1d13723`). All paths below are repo-relative. "(inferred)" marks conclusions not stated verbatim in the code.
 
@@ -16,7 +16,7 @@ Repo: `/home/user/clips-studio`, branch `claude/open-platform-w4eh9g` (HEAD `1d1
 | Browser-only dev | `ui/vite.config.mts` serves `src/renderer` on 0.0.0.0:5173 and relaxes CSP for Fast Refresh; used by docker-compose `ui` service (node:20-slim) | `ui/vite.config.mts`, `docker-compose.yml:48-60` |
 | Formatting | Prettier: no semicolons, single quotes, printWidth 100, no trailing commas | `ui/.prettierrc.json` |
 | CI | job `ui` on ubuntu-latest: node 20, `npm ci`, `npm run typecheck`, `npm run build` | `.github/workflows/ci.yml:100-123` |
-| Packaging | NSIS web installer + zip (x64), appId `com.clipsstudio.app`, productName "Clips Kitty"; frozen Python engine shipped as `extraResources` from `../build/dist/backend` → `resources/backend/`; update feed = generic HTTPS on Hugging Face; MSIX block for the Store | `ui/electron-builder.yml:24-57,70-77,109-125,165-168` |
+| Packaging | NSIS web installer + zip (x64), appId `io.github.abdulrehman705.vertico`, productName "Vertico"; frozen Python engine shipped as `extraResources` from `../build/dist/backend` → `resources/backend/`; update feed = generic HTTPS on Hugging Face; MSIX block for the Store | `ui/electron-builder.yml:24-57,70-77,109-125,165-168` |
 
 ### Can typecheck/build run in this Linux sandbox?
 
@@ -44,15 +44,15 @@ Main process also calls the engine over HTTP itself (`GET /automation`, to decid
 | Concern | Behaviour | Source |
 |---|---|---|
 | Engine spawn | Packaged: `resources/backend/api.exe serve --port 8765` (stdio ignored, windowsHide). Dev: `python main.py serve --port 8765` with cwd = repo root (`app.getAppPath()/..`), unless `BACKEND_EXTERNAL=1`. Env adds `PYTHONIOENCODING=utf-8`, `PYTHONUTF8=1`, and (packaged) `CLIPS_STUDIO_OLLAMA_HOST=http://127.0.0.1:11435` | `ui/src/main/index.ts:203-244` |
-| Bundled Ollama | Packaged only: spawns `resources/backend/_internal/ollama/ollama.exe serve` on port 11435 with `OLLAMA_MODELS` under `%LOCALAPPDATA%\Clips Kitty|Clips Studio\data\models` | `ui/src/main/index.ts:25-29,139-170` |
+| Bundled Ollama | Packaged only: spawns `resources/backend/_internal/ollama/ollama.exe serve` on port 11435 with `OLLAMA_MODELS` under `%LOCALAPPDATA%\Vertico|Vertico\data\models` | `ui/src/main/index.ts:25-29,139-170` |
 | Shutdown | `killTree()` uses `taskkill /T /F` on Windows; `stopChildren()` on `window-all-closed` and `before-quit` | `ui/src/main/index.ts:181-201,626-640` |
 | Window | 1440×900 (min 1080×700), `backgroundColor #0A1628`, `contextIsolation: true`, `nodeIntegration: false`, preload `../preload/index.js`; loads `ELECTRON_RENDERER_URL` in dev else `../renderer/index.html` | `ui/src/main/index.ts:246-259,319-323` |
 | Window-open / navigation | all `window.open` targets go to `shell.openExternal` and are denied in-app | `ui/src/main/index.ts:299-302` |
 | Single instance | `requestSingleInstanceLock`, second launch focuses the window | `ui/src/main/index.ts:604-608` |
 | Tray | opt-in "keep watching in tray" persisted in `userData/tray.json`; only engaged when `/automation` says channels are being watched | `ui/src/main/index.ts:34-129,264-289` |
 | Auto-update | `ui/src/main/updater.ts` uses `electron-updater` against a generic HTTPS feed (channels `latest`/`beta`/`alpha` files), prefs in `userData/update-prefs.json`, disabled for Microsoft Store copies (`distribution.ts`) | `ui/src/main/updater.ts:1-60`, `ui/src/main/distribution.ts:24-33` |
-| External URL allow-list | `EXTERNAL_ALLOWED` regex list (ollama.com, provider key pages, github.com/ColinGPT9/clips-studio, Google OAuth, YouTube/Twitch/Kick, upload-post, woopsocial, social sites). **A Marketplace page that opens plugin repo links on github.com for other owners would need new entries here** | `ui/src/main/index.ts:487-570` |
-| AppUserModelId | `com.clipsstudio.app` (must match electron-builder appId) | `ui/src/main/index.ts:613` |
+| External URL allow-list | `EXTERNAL_ALLOWED` regex list (ollama.com, provider key pages, github.com/abdulrehman705/vertico, Google OAuth, YouTube/Twitch/Kick, upload-post, woopsocial, social sites). **A Marketplace page that opens plugin repo links on github.com for other owners would need new entries here** | `ui/src/main/index.ts:487-570` |
+| AppUserModelId | `io.github.abdulrehman705.vertico` (must match electron-builder appId) | `ui/src/main/index.ts:613` |
 
 ### IPC handlers (all `ipcMain.handle`)
 
@@ -148,7 +148,7 @@ Two stores, split by kind (inferred from the code below):
 | YouTube / Upload-Post / WoopSocial settings | engine, each with its own `PATCH /<provider>/settings` (stored in `app_state` JSON for Upload-Post/WoopSocial) | `api.ts:596-600,686-690`, `server/uploadpost_service.py:6-7` |
 | Remote render | engine `PUT /remote-render` | `api.ts` (remoteRender block), `components/RemoteRenderCard.tsx` |
 | App language | renderer `localStorage['app-language']` | `lib/i18n.ts:75-96` |
-| Appearance (font/scale/colour) | renderer `localStorage['clips-studio-appearance']` | `lib/appearance.ts:30-45` |
+| Appearance (font/scale/colour) | renderer `localStorage['vertico-appearance']` | `lib/appearance.ts:30-45` |
 | Export folder | renderer `localStorage['export-folder']` (+ `window.studio.getDownloadsPath`) | `lib/exportFolder.ts` |
 | Notifications on/off | renderer localStorage | `lib/queueNotifications.ts:17-29` |
 | Generate-bar defaults (captions, 60s+, podcast, vertical live, gaming, sport, longform(+mode/+shorts), caption style, upload-channel) | renderer `localStorage['generate-*']`, `'generate-caption-style'`, `'upload-channel'` | `components/queue/AddVideos.tsx:123-215` |
@@ -233,7 +233,7 @@ Only `components/queue/AddVideos.tsx` calls `api.createJobsBatch` (`:543`) and `
 ## 12. Open questions / risks for the Marketplace work
 
 1. **Registry fetch path**: the renderer CSP (`ui/src/renderer/index.html:8`) only allows `127.0.0.1:8765`, so GitHub registry reads must be proxied by the engine (new endpoints) or by the main process over IPC. The code base's stance ("everything through the local API", `ARCHITECTURE.md:928-930`) points to the engine (inferred).
-2. **Opening plugin repo pages**: `EXTERNAL_ALLOWED` only allows `github.com/ColinGPT9/clips-studio` (`ui/src/main/index.ts:509`); other GitHub URLs are refused silently with a console warning (`:562-570`). Needs a widened regex or an engine-side redirect.
+2. **Opening plugin repo pages**: `EXTERNAL_ALLOWED` only allows `github.com/abdulrehman705/vertico` (`ui/src/main/index.ts:509`); other GitHub URLs are refused silently with a console warning (`:562-570`). Needs a widened regex or an engine-side redirect.
 3. **i18n coverage**: `Models.tsx` is untranslated while `Settings`/`Queue` are; decide whether the Marketplace page uses `t()` from the start (the locale files are hand-maintained, `docs/TRANSLATING.md`).
 4. **No UI tests**: nothing to extend; CI only typechecks and builds (`.github/workflows/ci.yml:100-123`). The Python side has a test that keeps `multilingual/languages.py` and the locale folder in step (`docs/EXTENDING.md:36-37`), which a new locale would hit.
 5. **Where plugin-provided modes surface**: `TOGGLES` in `AddVideos.tsx:71-121` is a static array; the Sports toggle (`GET /sports` gating, `AddVideos.tsx:663-665`) is the only engine-discovered toggle. Making modes plugin-driven means generalising that gate (inferred).

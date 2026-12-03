@@ -63,7 +63,7 @@ TERMINAL = ("confirmed", "rejected", "expired", "cancelled")
 #: How the lists group rows (DESIGN §4.1 "Group shown").
 GROUPS = ("to_submit", "outcome_to_record", "waiting", "sent", "done")
 
-#: "Message sent" for a row the user submitted by hand: Clips Kitty sent nothing.
+#: "Message sent" for a row the user submitted by hand: Vertico sent nothing.
 USER_SENT_LABEL = "You submitted it"
 
 
@@ -123,7 +123,7 @@ def status_label(row) -> str:
 
 #: Not places a clipping campaign takes a post link from: Upload-Post's
 #: Discord and Telegram upload the video file itself, and a Google Business
-#: update is a listing post with no public link form Clips Kitty can check or
+#: update is a listing post with no public link form Vertico can check or
 #: open (DESIGN §5.2 has no rule for it).
 NOT_CAMPAIGN_PLATFORMS = ("discord", "telegram", "google_business")
 
@@ -358,7 +358,7 @@ def _platform_list(value) -> list[str]:
     for item in _decoded(value, list, "Platforms"):
         platform = str(item or "").strip().lower()
         if platform not in PLATFORMS:
-            raise ValueError(f"Clips Kitty can't submit {platform or 'that'} posts to a campaign")
+            raise ValueError(f"Vertico can't submit {platform or 'that'} posts to a campaign")
         if platform not in out:
             out.append(platform)
     return out
@@ -394,7 +394,7 @@ def _deadline(value) -> str:
         return ""
     moment = parse_utc(text)
     if moment is None:
-        raise ValueError("The deadline isn't a date and time Clips Kitty can read")
+        raise ValueError("The deadline isn't a date and time Vertico can read")
     return utc_text(moment)
 
 
@@ -447,7 +447,7 @@ def _extras(value) -> list[dict]:
                 f"Extra field “{name}”: a name is lower-case letters, digits and _, at most 32"
             )
         if name in BUILTINS:
-            raise ValueError(f"Extra field “{name}” has the name of a value Clips Kitty fills in itself")
+            raise ValueError(f"Extra field “{name}” has the name of a value Vertico fills in itself")
         if name in seen:
             raise ValueError(f"Extra field “{name}” is there twice")
         seen.add(name)
@@ -474,7 +474,7 @@ def _filters(value) -> dict:
     modes = [str(m) for m in _decoded(given.get("modes"), list, "Modes")]
     for mode in modes:
         if mode not in MODES:
-            raise ValueError(f"“{mode}” isn't a kind of clips Clips Kitty makes")
+            raise ValueError(f"“{mode}” isn't a kind of clips Vertico makes")
     creators = [_whole(c, "A creator") for c in _decoded(given.get("creator_ids"), list, "Creators")]
     return {"plugins": list(dict.fromkeys(plugins)), "modes": list(dict.fromkeys(modes)),
             "creator_ids": list(dict.fromkeys(creators))}

@@ -6,7 +6,7 @@ Branch `claude/open-platform-w4eh9g` (== main). Read-only survey. Every claim ci
 
 - The live route dump (`from server.api import create_app`) could **not** run here: `fastapi` is not installed in this environment (`ModuleNotFoundError: No module named 'fastapi'` at `server/api.py:20`). The route list below therefore comes from grepping every `@app.(get|post|put|patch|delete|websocket)(` decorator; there are no `APIRouter`s anywhere (grep for `@router.` returned nothing) — every sub-module registers directly on the one `FastAPI` instance through an `install(app, ...)` function.
 - Route decorator counts: `server/api.py` 86 (85 HTTP + 1 WebSocket), `server/youtube_api.py` 20, `server/ai_api.py` 17, `server/uploadpost_api.py` 13, `server/woopsocial_api.py` 13, `server/automation.py` 13, `remote_render/service.py` 9, `server/integrations.py` 5 → **176 routes on one app** (175 HTTP + `/ws`). `docs/API.md:11` says "86 HTTP endpoints and a WebSocket", which only counts `server/api.py` and is stale.
-- `remote_render/gateway.py:50` builds a **second, separate** FastAPI app (`Clips Kitty render gateway`, `docs_url=None`, HTTPS, bearer-authenticated, 10 `/v1/...` routes at `remote_render/gateway.py:72-192`). It is not part of the local API and is listed only in section 8.9.
+- `remote_render/gateway.py:50` builds a **second, separate** FastAPI app (`Vertico render gateway`, `docs_url=None`, HTTPS, bearer-authenticated, 10 `/v1/...` routes at `remote_render/gateway.py:72-192`). It is not part of the local API and is listed only in section 8.9.
 - FastAPI's auto docs are on: `create_app` passes only `title`/`version` (`server/api.py:576`), so `/docs`, `/redoc`, `/openapi.json` are served (documented at `docs/API.md:60-67`). The UI links to `/docs` from `ui/src/renderer/src/components/AICard.tsx:683`, `RemoteRenderCard.tsx:6`, `ui/src/main/index.ts:507-508`.
 
 ## 1. How the app is created (`create_app`)
@@ -16,7 +16,7 @@ Branch `claude/open-platform-w4eh9g` (== main). Read-only survey. Every claim ci
 | Step | What | Where |
 |---|---|---|
 | Log capture | `feedback_mod.install_log_capture()` redirects pipeline `print`s into the bug-report ring + per-job log | `server/api.py:575`, `server/feedback.py:75` |
-| App | `FastAPI(title="Clips Kitty API", version="0.1")` | `server/api.py:576` |
+| App | `FastAPI(title="Vertico API", version="0.1")` | `server/api.py:576` |
 | CORS | `CORSMiddleware(allow_origins=["http://localhost:5173","http://127.0.0.1:5173"], allow_methods=["*"], allow_headers=["*"])` — Vite dev server only | `server/api.py:577-582` |
 | Host check | `TrustedHostMiddleware(allowed_hosts=["127.0.0.1","localhost"])` — any other `Host:` header → 400; the comment says this is the DNS-rebinding guard and "there is no auth" | `server/api.py:583-589` |
 | Auth | **None.** No token, no origin check beyond Host. Stated in `server/api.py:583-586`, `main.py:164-167`, `docs/API.md:70-95` |
@@ -147,7 +147,7 @@ The UI's `StudioEvent` type mirrors this union (`ui/src/renderer/src/lib/types.t
 
 - Opt-in per job via `webhook_url` (+ `webhook_secret`) in the payload; validated at submission (`server/api.py:519-528`, `is_deliverable` at `server/webhooks.py:82-93`).
 - Fired exactly once from `Worker._announce` on every terminal state (`server/jobs.py:385-397`): `deliver(url, body_for(event), secret)`.
-- Body (`server/webhooks.py:104-122`): `{"event":"job.done|job.failed|job.cancelled","job_id","job_type","status","video_id","title","clips","error"}`; header `X-Clips-Kitty-Signature: sha256=<hmac over the exact bytes>` (`server/webhooks.py:79,96-101`); `TIMEOUT=10.0`, `User-Agent: clips-kitty`, one attempt, never raises (`server/webhooks.py:125-145`). Tests: `tests/test_webhooks.py`.
+- Body (`server/webhooks.py:104-122`): `{"event":"job.done|job.failed|job.cancelled","job_id","job_type","status","video_id","title","clips","error"}`; header `X-Clips-Kitty-Signature: sha256=<hmac over the exact bytes>` (`server/webhooks.py:79,96-101`); `TIMEOUT=10.0`, `User-Agent: vertico`, one attempt, never raises (`server/webhooks.py:125-145`). Tests: `tests/test_webhooks.py`.
 - A webhook listener is today the **only push channel to an outside process** other than `/ws`; it carries no clip data, only counts.
 
 ## 8. Route tables

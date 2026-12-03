@@ -1,6 +1,6 @@
-# Contributor environment for the Clips Studio engine.
+# Contributor environment for the Vertico engine.
 #
-# This is NOT how anyone installs Clips Studio — that is the Windows
+# This is NOT how anyone installs Vertico — that is the Windows
 # installer. This image exists so someone can work on the Python engine, run
 # the tests and hit the API without installing Python, FFmpeg, PyTorch and
 # the rest on their own machine, and so a contributor on Linux or macOS can

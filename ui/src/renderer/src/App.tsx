@@ -24,7 +24,7 @@ import mascot from './assets/mascot.png'
 
 type Page = 'dashboard' | 'queue' | 'watch' | 'studio' | 'creators' | 'marketplace' | 'models' | 'settings'
 
-const GITHUB_URL = 'https://github.com/ColinGPT9/clips-studio'
+const GITHUB_URL = 'https://github.com/abdulrehman705/vertico'
 
 const NAV: { id: Page; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },

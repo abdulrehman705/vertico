@@ -6,35 +6,28 @@
 
 <a id="clips-kitty-the-free-open-source-opus-clip-alternative-for-chatting-gaming-and-sports-on-your-own-pc"></a>
 
-# Clips Kitty: चैटिंग, गेमिंग और स्पोर्ट्स के लिए Opus Clip का मुफ़्त, ओपन-सोर्स विकल्प, आपके अपने PC पर
+# Vertico: चैटिंग, गेमिंग और स्पोर्ट्स के लिए Opus Clip का मुफ़्त, ओपन-सोर्स विकल्प, आपके अपने PC पर
 
 > यह README AI ने [अंग्रेज़ी README](../../README.md) से अनुवाद किया है, जो मूल संदर्भ है और
 > सबसे पहले अपडेट होता है। हिन्दी बोलने वालों के सुधारों का दिल से स्वागत है।
 >
-> 🌐 [वेबसाइट हिन्दी में](https://colingpt9.github.io/clips-studio/hi.html)
+> 🌐 [वेबसाइट हिन्दी में](https://abdulrehman705.github.io/vertico/hi.html)
 
-<a href="https://apps.microsoft.com/detail/9NB6XT7DSQZZ">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20dark.svg">
-    <img alt="Clips Kitty को Microsoft Store से पाएँ" src="https://get.microsoft.com/images/en-us%20light.svg" height="52">
-  </picture>
-</a>
-
-[![Latest release](https://badgen.net/github/tag/ColinGPT9/clips-studio?label=release)](https://github.com/ColinGPT9/clips-studio/releases)
-[![Downloads](https://img.shields.io/github/downloads/ColinGPT9/clips-studio/total?label=downloads)](https://github.com/ColinGPT9/clips-studio/releases)
-[![Licence](https://img.shields.io/github/license/ColinGPT9/clips-studio)](../../LICENSE)
-[![Stars](https://badgen.net/github/stars/ColinGPT9/clips-studio?label=stars)](https://github.com/ColinGPT9/clips-studio/stargazers)
-[![Open source](https://img.shields.io/badge/open%20source-yes-brightgreen)](https://github.com/ColinGPT9/clips-studio)
+[![Latest release](https://badgen.net/github/tag/abdulrehman705/vertico?label=release)](https://github.com/abdulrehman705/vertico/releases)
+[![Downloads](https://img.shields.io/github/downloads/abdulrehman705/vertico/total?label=downloads)](https://github.com/abdulrehman705/vertico/releases)
+[![Licence](https://img.shields.io/github/license/abdulrehman705/vertico)](../../LICENSE)
+[![Stars](https://badgen.net/github/stars/abdulrehman705/vertico?label=stars)](https://github.com/abdulrehman705/vertico/stargazers)
+[![Open source](https://img.shields.io/badge/open%20source-yes-brightgreen)](https://github.com/abdulrehman705/vertico)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](../../CONTRIBUTING.md)
 [![Docker](https://img.shields.io/badge/docker-compose%20up-2496ED?logo=docker&logoColor=white)](../../docs/DOCKER.md)
 
-<a href="https://youtu.be/g1dMqrq-YaI"><img src="https://github.com/user-attachments/assets/2a1bdd85-723e-46d6-b74b-00579c71b6a7" alt="Clips Kitty turning an NBA broadcast into a 9:16 clip that follows the ball" width="100%"></a>
+<a href="https://youtu.be/g1dMqrq-YaI"><img src="https://github.com/user-attachments/assets/2a1bdd85-723e-46d6-b74b-00579c71b6a7" alt="Vertico turning an NBA broadcast into a 9:16 clip that follows the ball" width="100%"></a>
 
 <a id="star-and-share-clips-kitty--goal-550"></a>
 
-### Clips Kitty को स्टार करें और शेयर करें ⭐ लक्ष्य: 550
+### Vertico को स्टार करें और शेयर करें ⭐ लक्ष्य: 550
 
-[![Stars so far](https://badgen.net/github/stars/ColinGPT9/clips-studio?label=stars%20so%20far&color=0969da&scale=1.6)](https://github.com/ColinGPT9/clips-studio/stargazers) **550 में से**
+[![Stars so far](https://badgen.net/github/stars/abdulrehman705/vertico?label=stars%20so%20far&color=0969da&scale=1.6)](https://github.com/abdulrehman705/vertico/stargazers) **550 में से**
 
 **कृपया repo को स्टार करें और शेयर करें।** इसमें आपका कुछ भी खर्च नहीं होता, और इसके पीछे
 कोई मार्केटिंग बजट नहीं है, इसलिए अगले छोटे YouTuber या स्ट्रीमर तक यह ख़बर पहुँचने का
@@ -45,13 +38,13 @@
 **Google Gemma** चलाता है: न सर्वर का खर्च, न हर क्लिप की फ़ीस, न AI इस्तेमाल की
 फ़ीस।
 
-> **वर्ज़न 1.1.3 तक Clips Kitty का नाम Clips Studio था**, और Microsoft Store के नामकरण
+> **वर्ज़न 1.1.3 तक Vertico का नाम Vertico था**, और Microsoft Store के नामकरण
 > नियमों को पूरा करने के लिए इसका नाम बदला गया। वही ऐप, वही रिपॉज़िटरी, वही डेटा।
 
 <img src="../../docs/brand/mascot.png" alt="" width="150" align="right">
 
 **लंबी स्ट्रीम और वीडियो को पोस्ट करने के लिए तैयार Shorts, Reels और TikToks में बदलें,
-पूरी तरह अपनी ही मशीन पर।** Clips Kitty क्रिएटर्स के लिए एक मुफ़्त, ओपन-सोर्स AI क्लिप
+पूरी तरह अपनी ही मशीन पर।** Vertico क्रिएटर्स के लिए एक मुफ़्त, ओपन-सोर्स AI क्लिप
 जनरेटर और वीडियो एडिटर है: YouTube, Twitch या Kick का लिंक पेस्ट करें, और यह सबसे अच्छे पल
 ढूँढता है, बोलने वाले को बीच में रखते हुए उन्हें 9:16 में क्रॉप करता है, शब्दों के साथ सिंक
 होने वाले कैप्शन वीडियो में पक्के तौर पर जोड़ता है, और टाइटल, डिस्क्रिप्शन और हैशटैग लिखता है।
@@ -80,7 +73,7 @@ OpenAI, Claude, Gemini, xAI, Meta, DeepSeek और Qwen भी सीधे आ�
 है, इसलिए इसे इस्तेमाल करने में कोई खर्च नहीं, और आप कितनी भी क्लिप बना सकते हैं।
 
 <img src="../../docs/store-screenshots/fs-dashboard-202754.png" width="100%"
-     alt="Clips Kitty का डैशबोर्ड: YouTube, Twitch या Kick का URL पेस्ट करें, कैप्शन और
+     alt="Vertico का डैशबोर्ड: YouTube, Twitch या Kick का URL पेस्ट करें, कैप्शन और
           फ़ॉर्मेट के विकल्प चुनें; एक पूरे हुए वीडियो की पंक्ति दिखाती है कि 19m 38s में
           38 क्लिप बनीं, और बगल में CPU, RAM, GPU और स्टोरेज की लाइव रीडिंग है।">
 
@@ -120,7 +113,7 @@ OpenAI, Claude, Gemini, xAI, Meta, DeepSeek और Qwen भी सीधे आ�
 
 ## यह क्या करता है
 
-आप Clips Kitty को एक लंबा वीडियो देते हैं। बदले में यह आपको पोस्ट करने लायक तैयार वर्टिकल
+आप Vertico को एक लंबा वीडियो देते हैं। बदले में यह आपको पोस्ट करने लायक तैयार वर्टिकल
 क्लिप्स का एक फ़ोल्डर देता है, साथ में एक स्टूडियो भी, जिसमें आप पोस्ट करने से पहले उन्हें देख
 और ठीक कर सकते हैं।
 
@@ -132,13 +125,13 @@ OpenAI, Claude, Gemini, xAI, Meta, DeepSeek और Qwen भी सीधे आ�
 
 ## Opus Clip, Klap, Vizard और CapCut से तुलना
 
-Clips Kitty क्लाउड क्लिपिंग टूल्स का एक ओपन-सोर्स विकल्प है। असली फ़र्क इस बात का है कि
+Vertico क्लाउड क्लिपिंग टूल्स का एक ओपन-सोर्स विकल्प है। असली फ़र्क इस बात का है कि
 काम कहाँ होता है: आपका वीडियो कभी अपलोड नहीं होता, इसलिए न कुछ मापने को है और न किसी चीज़
 के पैसे लेने को।
 
 | टूल | कीमत, मासिक बिलिंग | मुफ़्त टियर | आपके लिए क्लिप ढूँढता है | वॉटरमार्क | आपका वीडियो अपलोड करता है | ओपन सोर्स |
 | ---- | --------------------- | --------- | ----------------------- | --------- | ------------------ | ----------- |
-| **Clips Kitty** | मुफ़्त, कोई पेड टियर नहीं | पूरा ऐप | हाँ | कभी नहीं | नहीं, आपके PC पर चलता है | हाँ, AGPL-3.0 |
+| **Vertico** | मुफ़्त, कोई पेड टियर नहीं | पूरा ऐप | हाँ | कभी नहीं | नहीं, आपके PC पर चलता है | हाँ, AGPL-3.0 |
 | Opus Clip | $15 Starter, $29 Pro | 1080p, वॉटरमार्क के साथ, 3 दिन में एक्सपायर | हाँ | मुफ़्त टियर पर | हाँ | नहीं |
 | Klap | $29 Pro, सालाना बिलिंग पर $14 Basic | एक वीडियो | हाँ | बताया नहीं गया | हाँ | नहीं |
 | Vizard | $29 Creator, सालाना बिलिंग पर $14.50 | महीने में 60 क्रेडिट, 720p | हाँ | मुफ़्त टियर पर | हाँ | नहीं |
@@ -149,14 +142,14 @@ Clips Kitty क्लाउड क्लिपिंग टूल्स का �
 
 **CapCut को समझना सबसे ज़रूरी है**, क्योंकि मुफ़्त विकल्प पूछने पर हर कोई यही बताता है।
 यह एक अच्छा एडिटर है और इसका कोई खर्च नहीं, लेकिन हर पल आपको ख़ुद ढूँढना होता है और हर
-क्लिप ख़ुद क्रॉप करनी होती है। Clips Kitty भी मुफ़्त है, और वह पहला दौर ही वह हिस्सा है जो
+क्लिप ख़ुद क्रॉप करनी होती है। Vertico भी मुफ़्त है, और वह पहला दौर ही वह हिस्सा है जो
 यह आपके लिए करता है।
 
 **Opus Clip, Klap या Vizard बेहतर विकल्प हैं** अगर आपके पास ग्राफ़िक्स कार्ड वाला Windows
-PC नहीं है, आप कभी-कभार ही क्लिप बनाते हैं, या आपको फ़ोन से काम करना होता है। Clips Kitty
+PC नहीं है, आप कभी-कभार ही क्लिप बनाते हैं, या आपको फ़ोन से काम करना होता है। Vertico
 उसी हार्डवेयर पर बड़ी मात्रा में क्लिपिंग के लिए बना है जो आपके पास पहले से है।
 
-**[सातों टूल्स की पूरी तुलना, और हर एक किस काम में सबसे अच्छा है](https://colingpt9.github.io/clips-studio/alternatives.html)**
+**[सातों टूल्स की पूरी तुलना, और हर एक किस काम में सबसे अच्छा है](https://abdulrehman705.github.io/vertico/alternatives.html)**
 
 <sub>कीमतें 17 सितंबर 2026 को हर कंपनी के अपने प्राइसिंग पेज पर जाँची गईं। CapCut का ऐसा
 कोई प्राइसिंग पेज नहीं है जिसे हम पढ़ पाए, इसलिए उसकी कोई कीमत नहीं दी गई। प्लान बदलते
@@ -273,7 +266,7 @@ flowchart TD
   की ग़लती लाइन-दर-लाइन ठीक करें। दो लोग बात कर रहे हों तो दूसरे स्पीकर के कैप्शन दूसरे रंग
   में हो सकते हैं, और जिस लाइन का स्पीकर यह ग़लत पहचाने, उसे हाथ से बदला जा सकता है।
 - **AI एडिट चैट**: आम बोलचाल की भाषा में बताएँ कि क्या ग़लत है, और यह फिर से एडिट कर देता है।
-- **Ask Clips Kitty**: डैशबोर्ड के नीचे वाला टेक्स्ट बॉक्स। एक वाक्य में बताएँ कि आपको क्या
+- **Ask Vertico**: डैशबोर्ड के नीचे वाला टेक्स्ट बॉक्स। एक वाक्य में बताएँ कि आपको क्या
   चाहिए, जैसे *"इस स्ट्रीम की क्लिप बनाओ, ध्यान रखना कि बॉस से मेरे मरने वाला हिस्सा ज़रूर हो,
   बड़े पीले कैप्शन के साथ"*, और यह वीडियो को कतार में लगाता है, क्लिप चुनने वाले हिस्से को
   बताता है कि क्या ढूँढना है, और आपके बताए विकल्प सेट कर देता है। **इसके लिए Gemma 4 मॉडल
@@ -342,7 +335,7 @@ flowchart TD
 
 ऐप **सिर्फ़ Windows** के लिए है। Python इंजन Linux/macOS पर चल जाना चाहिए, लेकिन कोई Mac
 बिल्ड मौजूद नहीं है और मेंटेनर के पास उसे टेस्ट करने के लिए Mac नहीं है। अगर आपके पास Mac है
-और आप मदद करना चाहते हैं, तो [#62](https://github.com/ColinGPT9/clips-studio/issues/62) देखें।
+और आप मदद करना चाहते हैं, तो [#62](https://github.com/abdulrehman705/vertico/issues/62) देखें।
 
 सोर्स से चलाने के लिए वे चीज़ें चाहिए जो वरना इंस्टॉलर आपके लिए साथ लाता:
 
@@ -358,14 +351,14 @@ flowchart TD
 एक क्लिक, यह ख़ुद अपडेट होता है, और Windows कोई सुरक्षा चेतावनी नहीं दिखाता। Microsoft ने
 पैकेज को सर्टिफ़ाई और साइन किया है, इसलिए नीचे बताई गई SmartScreen चेतावनी बिल्कुल नहीं
 आती। Store नए वर्ज़न तब इंस्टॉल करता है जब उसकी बारी आती है; तुरंत नया वर्ज़न पाने के लिए
-Microsoft Store में Clips Kitty का पेज खोलें और **Update** दबाएँ।
+Microsoft Store में Vertico का पेज खोलें और **Update** दबाएँ।
 
-**या इंस्टॉलर डाउनलोड करें।** [Releases](https://github.com/ColinGPT9/clips-studio/releases)
+**या इंस्टॉलर डाउनलोड करें।** [Releases](https://github.com/abdulrehman705/vertico/releases)
 से सबसे नया **Web Setup** लें और उसे चलाएँ। इसमें ऐप, Python इंजन, हर लाइब्रेरी, FFmpeg, AI
 रनटाइम और पहचान व ट्रांसक्रिप्शन के सारे मॉडल वेट्स शामिल हैं: न Python, न PATH, न टर्मिनल,
 और न कोई दूसरा प्रोग्राम इंस्टॉल करना।
 
-**या winget इस्तेमाल करें।** `winget install ColinGPT9.ClipsKitty` टर्मिनल से वही Web Setup
+**या winget इस्तेमाल करें।** `winget install abdulrehman705.Vertico` टर्मिनल से वही Web Setup
 इंस्टॉल करता है।
 
 इसमें सिर्फ़ एक चीज़ शामिल नहीं है, और वह है ख़ुद लैंग्वेज मॉडल, क्योंकि वे ऐसे लाइसेंस के
@@ -382,13 +375,13 @@ Microsoft Store में Clips Kitty का पेज खोलें और **
 ### सोर्स से
 
 ```bash
-git clone https://github.com/ColinGPT9/clips-studio
-cd clips-studio
+git clone https://github.com/abdulrehman705/vertico
+cd vertico
 pip install -r requirements.txt
 
 cd ui
 npm install
-npm run dev        # opens the Clips Kitty desktop app
+npm run dev        # opens the Vertico desktop app
 ```
 
 ऐप अपना Python इंजन अपने-आप शुरू कर देता है। **Clip Editor** में लिंक पेस्ट करें,
@@ -405,8 +398,8 @@ npm run dev        # opens the Clips Kitty desktop app
 चाहिए और कुछ नहीं: न Python, न Node, न FFmpeg, न PyTorch।
 
 ```bash
-git clone https://github.com/ColinGPT9/clips-studio
-cd clips-studio
+git clone https://github.com/abdulrehman705/vertico
+cd vertico
 docker compose up
 ```
 
@@ -466,7 +459,7 @@ docker compose run --rm ui npm run typecheck
 हैं क्योंकि उनका साइज़ ठीक-ठाक है और वे कमर्शियल इस्तेमाल के लिए मुफ़्त हैं, इसलिए नहीं कि
 उनके साथ क्लिप की क्वालिटी मापी गई है। वे सब काम करते हैं, क्योंकि ऐप Ollama के ज़रिए हर
 मॉडल से एक ही तरह बात करता है, लेकिन किसी ने यह नहीं जाँचा कि वे बेहतर पल चुनते हैं या नहीं।
-इस कमी को दूर करने का काम [#38](https://github.com/ColinGPT9/clips-studio/issues/38) में है।
+इस कमी को दूर करने का काम [#38](https://github.com/abdulrehman705/vertico/issues/38) में है।
 
 Ollama जो भी मॉडल चलाए, वह काम करता है, और मॉडल बदलना एक क्लिक का काम है। अनुवाद के लिए
 क्लिपिंग से *अलग* मॉडल इस्तेमाल हो सकता है। `llm.translation_model` सेट करें।
@@ -475,7 +468,7 @@ Ollama जो भी मॉडल चलाए, वह काम करता �
 
 ### नीचे वाले टेक्स्ट बॉक्स को Gemma 4 चाहिए
 
-**Ask Clips Kitty**, यानी डैशबोर्ड के नीचे वाला टेक्स्ट बॉक्स, सिर्फ़ ऐसे मॉडल के साथ काम
+**Ask Vertico**, यानी डैशबोर्ड के नीचे वाला टेक्स्ट बॉक्स, सिर्फ़ ऐसे मॉडल के साथ काम
 करता है जो ऐप के टूल्स इस्तेमाल कर सके। Gemma 4 ऐसा कर सकता है। `gemma:7b` और Gemma 3 मॉडल
 नहीं कर सकते, और बिना ग्राफ़िक्स कार्ड वाले PC पर, या 8 GB या उससे ज़्यादा VRAM वाले PC पर,
 सेटअप इन्हीं में से एक इंस्टॉल करता है। ऐसे PC पर यह बॉक्स तब तक काम नहीं करेगा जब तक आप
@@ -492,7 +485,7 @@ Ollama जो भी मॉडल चलाए, वह काम करता �
 
 ## टेस्ट किया गया हार्डवेयर और परफ़ॉर्मेंस
 
-Clips Kitty रोज़ इसी मशीन पर डेवलप और टेस्ट होता है, इसलिए अगर आप अपने नतीजों की तुलना
+Vertico रोज़ इसी मशीन पर डेवलप और टेस्ट होता है, इसलिए अगर आप अपने नतीजों की तुलना
 कर रहे हैं तो यह एक काम का पैमाना है:
 
 | | |
@@ -509,8 +502,8 @@ Clips Kitty रोज़ इसी मशीन पर डेवलप और �
 `analysis.chunk_seconds` दोनों को साथ बढ़ाएँ और एक साइज़ बड़ा मॉडल लें; छोटे GPU पर
 `gemma3:4b` पर आ जाएँ।
 
-अगर आप Clips Kitty को किसी दूसरे हार्डवेयर पर बेंचमार्क करें, तो कृपया नतीजे
-[Discussions](https://github.com/ColinGPT9/clips-studio/discussions) में पोस्ट करें। असली
+अगर आप Vertico को किसी दूसरे हार्डवेयर पर बेंचमार्क करें, तो कृपया नतीजे
+[Discussions](https://github.com/abdulrehman705/vertico/discussions) में पोस्ट करें। असली
 मशीनों के असली आँकड़े सबको अपना सेटअप तय करने में मदद करते हैं।
 
 <a id="supported-platforms"></a>
@@ -551,28 +544,28 @@ Clips Kitty रोज़ इसी मशीन पर डेवलप और �
 ज़रूरी नहीं। [यह कैसे काम करता है](../../docs/TRANSLATING.md)।
 
 **पूरा करना बाकी है** (लगभग 68 स्ट्रिंग अब भी अंग्रेज़ी में हैं):
-[বাংলা (बंगाली)](https://github.com/ColinGPT9/clips-studio/issues/43) ·
-[Italiano (इतालवी)](https://github.com/ColinGPT9/clips-studio/issues/44) ·
-[한국어 (कोरियाई)](https://github.com/ColinGPT9/clips-studio/issues/45) ·
-[ไทย (थाई)](https://github.com/ColinGPT9/clips-studio/issues/46) ·
-[Tagalog (फ़िलिपिनो)](https://github.com/ColinGPT9/clips-studio/issues/47) ·
-[Türkçe (तुर्की)](https://github.com/ColinGPT9/clips-studio/issues/48) ·
-[اردو (उर्दू)](https://github.com/ColinGPT9/clips-studio/issues/49) ·
-[Tiếng Việt (वियतनामी)](https://github.com/ColinGPT9/clips-studio/issues/50) ·
-[中文 (चीनी)](https://github.com/ColinGPT9/clips-studio/issues/51)
+[বাংলা (बंगाली)](https://github.com/abdulrehman705/vertico/issues/43) ·
+[Italiano (इतालवी)](https://github.com/abdulrehman705/vertico/issues/44) ·
+[한국어 (कोरियाई)](https://github.com/abdulrehman705/vertico/issues/45) ·
+[ไทย (थाई)](https://github.com/abdulrehman705/vertico/issues/46) ·
+[Tagalog (फ़िलिपिनो)](https://github.com/abdulrehman705/vertico/issues/47) ·
+[Türkçe (तुर्की)](https://github.com/abdulrehman705/vertico/issues/48) ·
+[اردو (उर्दू)](https://github.com/abdulrehman705/vertico/issues/49) ·
+[Tiếng Việt (वियतनामी)](https://github.com/abdulrehman705/vertico/issues/50) ·
+[中文 (चीनी)](https://github.com/abdulrehman705/vertico/issues/51)
 
 **जाँच बाकी है** (पूरा है, लेकिन किसी ने यह पुष्टि नहीं की कि यह स्वाभाविक लगता है):
-[العربية (अरबी)](https://github.com/ColinGPT9/clips-studio/issues/52) ·
-[Deutsch (जर्मन)](https://github.com/ColinGPT9/clips-studio/issues/53) ·
-[Español (स्पेनिश)](https://github.com/ColinGPT9/clips-studio/issues/54) ·
-[Français (फ़्रेंच)](https://github.com/ColinGPT9/clips-studio/issues/55) ·
-[हिन्दी](https://github.com/ColinGPT9/clips-studio/issues/56) ·
-[Bahasa Indonesia (इंडोनेशियाई)](https://github.com/ColinGPT9/clips-studio/issues/57) ·
-[日本語 (जापानी)](https://github.com/ColinGPT9/clips-studio/issues/58) ·
-[Português (पुर्तगाली)](https://github.com/ColinGPT9/clips-studio/issues/59) ·
-[Русский (रूसी)](https://github.com/ColinGPT9/clips-studio/issues/60)
+[العربية (अरबी)](https://github.com/abdulrehman705/vertico/issues/52) ·
+[Deutsch (जर्मन)](https://github.com/abdulrehman705/vertico/issues/53) ·
+[Español (स्पेनिश)](https://github.com/abdulrehman705/vertico/issues/54) ·
+[Français (फ़्रेंच)](https://github.com/abdulrehman705/vertico/issues/55) ·
+[हिन्दी](https://github.com/abdulrehman705/vertico/issues/56) ·
+[Bahasa Indonesia (इंडोनेशियाई)](https://github.com/abdulrehman705/vertico/issues/57) ·
+[日本語 (जापानी)](https://github.com/abdulrehman705/vertico/issues/58) ·
+[Português (पुर्तगाली)](https://github.com/abdulrehman705/vertico/issues/59) ·
+[Русский (रूसी)](https://github.com/abdulrehman705/vertico/issues/60)
 
-कोई ऐसी भाषा चाहिए जो यहाँ नहीं है? [#61](https://github.com/ColinGPT9/clips-studio/issues/61)।
+कोई ऐसी भाषा चाहिए जो यहाँ नहीं है? [#61](https://github.com/abdulrehman705/vertico/issues/61)।
 
 <a id="publish-to-youtube"></a>
 
@@ -580,8 +573,8 @@ Clips Kitty रोज़ इसी मशीन पर डेवलप और �
 
 डिफ़ॉल्ट रूप से बंद। इसे **Settings → Publish to YouTube** में चालू करें, और एडिटर में एक
 **YouTube** टैब दिखने लगता है: टाइटल, डिस्क्रिप्शन, टैग, थंबनेल, प्लेलिस्ट, ऑडियंस और
-विज़िबिलिटी भरें, फिर **Upload now** दबाएँ। अगर आपके कुछ एडिट सेव नहीं हुए हैं तो Clips
-Kitty क्लिप को रेंडर करता है और सीधे आपके चैनल पर अपलोड कर देता है। न कोई एक्सपोर्ट वाला
+विज़िबिलिटी भरें, फिर **Upload now** दबाएँ। अगर आपके कुछ एडिट सेव नहीं हुए हैं तो 
+Vertico क्लिप को रेंडर करता है और सीधे आपके चैनल पर अपलोड कर देता है। न कोई एक्सपोर्ट वाला
 क़दम है, न पब्लिश करने का कोई अलग पेज। आपको एडिटर से बाहर जाना ही नहीं पड़ता।
 
 अगर आप इसे बंद ही रहने दें, तो ऐप में कहीं भी कुछ नहीं बदलता।
@@ -593,18 +586,18 @@ Kitty क्लिप को रेंडर करता है और सी�
 **Schedule on YouTube** चुनने पर वीडियो *तुरंत* अपलोड हो जाता है, private मार्क होता है, और
 YouTube को पब्लिश होने का समय सौंप दिया जाता है। तय दिन पर YouTube उसे पब्लिश कर देता है।
 
-**आप Clips Kitty बंद कर सकते हैं और अपना कंप्यूटर भी बंद कर सकते हैं।** इस ऐप में न कोई
+**आप Vertico बंद कर सकते हैं और अपना कंप्यूटर भी बंद कर सकते हैं।** इस ऐप में न कोई
 टाइमर है, न कोई बैकग्राउंड सर्विस, और न कुछ चालू छोड़ना पड़ता है। जैसे ही YouTube ने वीडियो
-स्वीकार कर लिया, Clips Kitty का काम पूरा।
+स्वीकार कर लिया, Vertico का काम पूरा।
 
 <a id="you-need-your-own-google-api-key"></a>
 
 ### आपको अपनी Google API key चाहिए
 
-Clips Kitty कोई साझा key साथ नहीं देता, और यह सिर्फ़ एहतियात नहीं है। Google का अपलोड कोटा
+Vertico कोई साझा key साथ नहीं देता, और यह सिर्फ़ एहतियात नहीं है। Google का अपलोड कोटा
 **हर Cloud project के हिसाब से** होता है: एक साझा key का मतलब होता कि दुनिया का हर यूज़र
 दिन के उन्हीं 100 अपलोड में से हिस्सा ले रहा है। आपके अपने project से आपको अपना अलग कोटा
-मिलता है, और आपकी credentials आपकी मशीन से बाहर कभी नहीं जातीं। रास्ते में Clips Kitty का
+मिलता है, और आपकी credentials आपकी मशीन से बाहर कभी नहीं जातीं। रास्ते में Vertico का
 कोई सर्वर नहीं है।
 
 सेटअप मुफ़्त है और लगभग दस मिनट लगते हैं; Settings का विज़र्ड आपको हर क़दम पर साथ ले चलता है:
@@ -633,7 +626,7 @@ Clips Kitty कोई साझा key साथ नहीं देता, औ�
 > आप बाद में Studio में वीडियो को public नहीं कर सकते, और कोई अपील नहीं होती। इकलौता इलाज
 > है ऑडिट हो चुके project से उसे दोबारा अपलोड करना।
 
-Clips Kitty हर अपलोड के बाद जाँच करता है और अगर ऐसा हुआ हो तो आपको साफ़-साफ़ बताता है,
+Vertico हर अपलोड के बाद जाँच करता है और अगर ऐसा हुआ हो तो आपको साफ़-साफ़ बताता है,
 बजाय ऐसे वीडियो के लिए सफलता दिखाने के जिसे कोई देख ही नहीं सकता। अगर आप public पब्लिश
 करना चाहते हैं, तो पहले
 [YouTube API Services audit form](https://support.google.com/youtube/contact/yt_api_form)
@@ -668,21 +661,21 @@ Clip Editor में **Publish all** (सब पब्लिश करें) �
 दर्जन भर क्लिप एक ही सेकंड में न पहुँचें।
 
 यह वाला फ़ीचर **लोकल नहीं है**। क्लिप और उसकी जानकारी एक पब्लिशिंग सर्विस को भेजी जाती है,
-जो उन्हें आगे पहुँचाती है और आपके सोशल अकाउंट्स के कनेक्शन संभालती है, इसलिए Clips Kitty
+जो उन्हें आगे पहुँचाती है और आपके सोशल अकाउंट्स के कनेक्शन संभालती है, इसलिए Vertico
 कभी किसी सोशल अकाउंट का पासवर्ड नहीं माँगता। ऐप की बाकी हर चीज़ अब भी आपके PC पर ही
 चलती है।
 
-दो सर्विस समर्थित हैं: **[WoopSocial](https://woopsocial.com/?via=clipskitty)**, जिसका मुफ़्त
+दो सर्विस समर्थित हैं: **[WoopSocial](https://woopsocial.com/)**, जिसका मुफ़्त
 प्लान दो अकाउंट जोड़ने देता है और दिन में लगभग 5 YouTube पोस्ट की अनुमति देता है, और पेड
 प्लान दोनों सीमाएँ बढ़ा देते हैं; और
 **[Upload-Post](https://www.upload-post.com/)**, जो ज़्यादा जगहों तक पहुँचती है और थंबनेल,
 पहला कमेंट और पोस्टिंग कतार भी जोड़ती है। इनमें से कोई एक चालू करें, या दोनों।
 
-<sub>एफ़िलिएट लिंक - अगर आप इसके ज़रिए साइन अप करते हैं तो Clips Kitty को कमीशन मिल सकता है,
+<sub>एफ़िलिएट लिंक - अगर आप इसके ज़रिए साइन अप करते हैं तो Vertico को कमीशन मिल सकता है,
 आपके लिए बिना किसी अतिरिक्त खर्च के।</sub>
 
 **अपनी key ख़ुद लाएँ।** अकाउंट आप बनाते हैं, अपने सोशल अकाउंट आप जोड़ते हैं, और अपना कोटा आप
-इस्तेमाल करते हैं। Clips Kitty कोई पैसा नहीं लेता, कोई साझा key नहीं रखता, और किसी चीज़ का
+इस्तेमाल करते हैं। Vertico कोई पैसा नहीं लेता, कोई साझा key नहीं रखता, और किसी चीज़ का
 भुगतान नहीं करता — बिल्कुल YouTube इंटीग्रेशन जैसी व्यवस्था, और उसी वजह से।
 
 पूरी गाइड, हर प्लेटफ़ॉर्म का सपोर्ट और सीमाएँ:
@@ -759,16 +752,16 @@ python main.py serve                                                # just the A
 ## प्लगइन लिखें
 
 क्या आप किसी गेम, खेल या किसी तरह के शो को एक आम डिटेक्टर से बेहतर जानते हैं? एक छोटा
-Python प्लगइन लिखें जो वीडियो के पलों को ढूँढे, समझे या रेट करे, और बाकी काम Clips Kitty
+Python प्लगइन लिखें जो वीडियो के पलों को ढूँढे, समझे या रेट करे, और बाकी काम Vertico
 करता है। SDK MIT लाइसेंस में है, इसलिए आपका प्लगइन कोई भी लाइसेंस रख सकता है, और कुछ भी
 fork करने की ज़रूरत नहीं।
 
 ```text
-Clips Kitty SDK
+Vertico SDK
 
 Input                      a link or a video file
   ↓
-Video                      Clips Kitty downloads it and writes down what is said
+Video                      Vertico downloads it and writes down what is said
   ↓
 Your plugin                every step is optional
   ├── find                 picks the moments                  built
@@ -776,17 +769,17 @@ Your plugin                every step is optional
   ├── rate                 scores each moment                 built
   └── edit                 suggests edits for the creator     built
   ↓
-Clips Kitty                does every step no plugin does, then cuts, frames and captions the clips
+Vertico                does every step no plugin does, then cuts, frames and captions the clips
   ↓
 Creator / Social Platform  posts when the creator clicks Publish, or on a schedule or automatic posting the creator switched on
 ```
 
-- एक प्लगइन किसी वीडियो के पल ढूँढ सकता है; वह Clips Kitty की अपनी खोज की जगह ले लेता है।
+- एक प्लगइन किसी वीडियो के पल ढूँढ सकता है; वह Vertico की अपनी खोज की जगह ले लेता है।
 - किसी भी खोजने वाले प्लगइन के बाद, ज़्यादा से ज़्यादा 3 प्लगइन समझने का और 3 रेट करने का काम कर सकते हैं।
 - प्लगइन की भूमिका उसके manifest के `inputs` और `outputs` से तय होती है ([Steps](../../docs/developers/steps.md))।
 - ज़्यादा से ज़्यादा 3 प्लगइन बनने वाली क्लिप्स के लिए एडिट सुझा सकते हैं।
 - एडिट प्लगइन ऐसे एडिट सुझाते हैं जो एडिटर में क्रिएटर का इंतज़ार करते हैं ([Steps](../../docs/developers/steps.md#suggest-edits-the-edit-step))।
-- पोस्ट करना प्लगइन का क़दम नहीं है: Clips Kitty क्लिप्स ख़ुद पोस्ट करता है, और WoopSocial के ज़रिए क्रिएटर के अपने अकाउंट से एक साथ कई साइट्स पर पोस्ट कर सकता है ([एक साथ हर प्लेटफ़ॉर्म पर पब्लिश करें](#publish-to-every-platform-at-once))। `kind: publisher` स्वीकार नहीं किया जाता: प्लगइन पोस्ट नहीं करते।
+- पोस्ट करना प्लगइन का क़दम नहीं है: Vertico क्लिप्स ख़ुद पोस्ट करता है, और WoopSocial के ज़रिए क्रिएटर के अपने अकाउंट से एक साथ कई साइट्स पर पोस्ट कर सकता है ([एक साथ हर प्लेटफ़ॉर्म पर पब्लिश करें](#publish-to-every-platform-at-once))। `kind: publisher` स्वीकार नहीं किया जाता: प्लगइन पोस्ट नहीं करते।
 
 तीन कमांड SDK इंस्टॉल करते हैं, `game-events` टेम्पलेट से एक प्लगइन बनाते हैं (Quarkbloom
 Arena के लिए, जो एक काल्पनिक गेम है) और उसे SDK के बनाए एक टेस्ट वीडियो पर चलाते हैं। इनके
@@ -795,7 +788,7 @@ Arena के लिए, जो एक काल्पनिक गेम है)
 PowerShell (Windows):
 
 ```powershell
-py -m pip install "clipskitty-sdk[yaml,test] @ git+https://github.com/ColinGPT9/clips-studio#subdirectory=sdk/python"
+py -m pip install "clipskitty-sdk[yaml,test] @ git+https://github.com/abdulrehman705/vertico#subdirectory=sdk/python"
 py -m clipskitty_sdk new quarkbloom-bursts --template game-events --publisher your-github-name
 py -m clipskitty_sdk run quarkbloom-bursts --sample
 ```
@@ -803,26 +796,26 @@ py -m clipskitty_sdk run quarkbloom-bursts --sample
 bash (macOS, Linux):
 
 ```bash
-python -m pip install "clipskitty-sdk[yaml,test] @ git+https://github.com/ColinGPT9/clips-studio#subdirectory=sdk/python"
+python -m pip install "clipskitty-sdk[yaml,test] @ git+https://github.com/abdulrehman705/vertico#subdirectory=sdk/python"
 python -m clipskitty_sdk new quarkbloom-bursts --template game-events --publisher your-github-name
 python -m clipskitty_sdk run quarkbloom-bursts --sample
 ```
 
-Clips Kitty 2.1.0 पहली रिलीज़ है जो प्लगइन चलाती है, और यह SDK 1.3.0 के साथ आती है।
+Vertico 2.1.0 पहली रिलीज़ है जो प्लगइन चलाती है, और यह SDK 1.3.0 के साथ आती है।
 
 **[आपकी पहली गेम पाइपलाइन](../../docs/developers/first-game-pipeline.md)** वहीं से आगे,
-क़दम-दर-क़दम, एक ऐसे प्लगइन तक ले जाती है जो Clips Kitty में इंस्टॉल हो और उसके Marketplace
+क़दम-दर-क़दम, एक ऐसे प्लगइन तक ले जाती है जो Vertico में इंस्टॉल हो और उसके Marketplace
 में दिखे। [Signals cookbook](../../docs/developers/signals-cookbook.md) में किसी गेम का वीडियो
 पढ़ने के नुस्ख़े हैं, [SDK reference](../../docs/developers/sdk.md) में हर कमांड और कॉल है,
 और [डेवलपर डॉक्स](../../docs/developers/README.md) में बाकी सब कुछ। वेबसाइट का
-[Clips Kitty SDK](https://colingpt9.github.io/clips-studio/developers.html) पेज इसका छोटा
+[Vertico SDK](https://abdulrehman705.github.io/vertico/developers.html) पेज इसका छोटा
 रूप है।
 
 <a id="build-on-it"></a>
 
 ## इस पर कुछ बनाएँ
 
-डेस्कटॉप ऐप एक **लोकल HTTP API** पर खुलने वाली खिड़की है, जो Clips Kitty खुला रहने तक
+डेस्कटॉप ऐप एक **लोकल HTTP API** पर खुलने वाली खिड़की है, जो Vertico खुला रहने तक
 हमेशा चलता रहता है। एक Discord बॉट, बैच रनर, वेब फ़्रंट एंड या OBS इंटीग्रेशन उसी पाइपलाइन
 को चला सकता है, और इसके लिए पहले ऐप में कुछ भी जोड़ने की ज़रूरत नहीं।
 
@@ -857,16 +850,16 @@ curl -s http://127.0.0.1:8765/videos/VIDEO_ID/clips \
 वह ऐप के *इर्द-गिर्द* बनाना है। आप इसके *अंदर* भी बना सकते हैं, और शुरुआत की जगह एक प्लगइन
 है ([प्लगइन लिखें](#write-a-plugin))। अगर आपके लिए ज़रूरी फ़ुटेज वह नहीं है जिसके लिए यह ट्यून
 किया गया था, चाहे वह स्पोर्ट्स हो, गेमिंग, रिएक्शन, लेक्चर या कुछ ऐसा जो किसी ने आज़माया ही
-नहीं, तो एक प्लगइन बिना fork किए उसके पलों को ढूँढ, समझ या रेट कर सकता है। यह Clips Kitty के
+नहीं, तो एक प्लगइन बिना fork किए उसके पलों को ढूँढ, समझ या रेट कर सकता है। यह Vertico के
 अपने Python पर चलता है, स्टैंडर्ड लाइब्रेरी (उन कुछ मॉड्यूल को छोड़कर जो ऐप में शामिल नहीं)
-और SDK के साथ: Clips Kitty अभी किसी प्लगइन के लिए दूसरे Python पैकेज इंस्टॉल नहीं कर सकता।
+और SDK के साथ: Vertico अभी किसी प्लगइन के लिए दूसरे Python पैकेज इंस्टॉल नहीं कर सकता।
 
 अगर आप इसकी बजाय ख़ुद ऐप को बदलना चाहते हैं: पाइपलाइन **YOLOv8 (ultralytics), OpenCV और
 TalkNet-ASD** को लोकल रूप से चलाती है, और कौन-से पल क्लिप बनेंगे, इसका फ़ैसला हर सेकंड के
 सिग्नलों का एक सेट करता है, न कि "दिलचस्प क्या है" का कोई पहले से लिखा तय विचार। कोई भी
 डिटेक्टर जो टाइमलाइन पर एक confidence देता है, उसे एक और सिग्नल के रूप में जोड़ा जा सकता है,
 और उसके पीक संभावित क्लिप बन जाते हैं। अगर आपकी पहचान के लिए ऐसे Python पैकेज चाहिए जिन्हें
-Clips Kitty अभी प्लगइन के लिए इंस्टॉल नहीं कर सकता, तो इसे fork करें और अपनी पहचान वाला
+Vertico अभी प्लगइन के लिए इंस्टॉल नहीं कर सकता, तो इसे fork करें और अपनी पहचान वाला
 हिस्सा जोड़ दें।
 **[docs/EXTENDING.md](../../docs/EXTENDING.md#bring-your-own-model)** में नियम, कॉपी करने लायक
 फ़ाइल, और परफ़ॉर्मेंस का वह जाल है जिसके बारे में शुरू करने से पहले जानना अच्छा है।
@@ -880,18 +873,18 @@ n8n फ़्लो हर कुछ सेकंड में पूछने �
 
 ### किसी AI एजेंट से करवाएँ
 
-Clips Kitty के साथ एक **MCP सर्वर** आता है, ताकि Claude, Cursor या कोई भी MCP क्लाइंट सादी
+Vertico के साथ एक **MCP सर्वर** आता है, ताकि Claude, Cursor या कोई भी MCP क्लाइंट सादी
 भाषा में वही पाइपलाइन चला सके: स्ट्रीम कतार में लगाना, job पर नज़र रखना, चुनी गई क्लिप्स
 पढ़ना, किसी एक को एक्सपोर्ट करना।
 
 ```bash
-claude mcp add clips-kitty -- python main.py mcp
+claude mcp add vertico -- python main.py mcp
 ```
 
 इंस्टॉल किए गए बिल्ड में इंजन की बाइनरी `api.exe` है (ऐप के `resources\backend` फ़ोल्डर में),
 इसलिए वहाँ कमांड `api.exe mcp` है।
 
-यह चल रहे इंजन से `127.0.0.1:8765` पर बात करता है, इसलिए Clips Kitty खुला होना चाहिए, और
+यह चल रहे इंजन से `127.0.0.1:8765` पर बात करता है, इसलिए Vertico खुला होना चाहिए, और
 इसे किसी भी तरह की API key नहीं चाहिए: क्लिपिंग करने वाला मॉडल आपकी अपनी मशीन पर है (या, अगर
 आपने Settings → AI में कोई चुना है, तो आपकी अपनी key पर एक क्लाउड मॉडल, जिसे MCP क्लाइंट
 कभी नहीं देखता)। जो क्लाइंट एजेंट स्किल सपोर्ट करते हैं उनके लिए एक स्किल
@@ -899,14 +892,14 @@ claude mcp add clips-kitty -- python main.py mcp
 
 <a id="built-with-clips-kitty"></a>
 
-### Clips Kitty से बनी चीज़ें
+### Vertico से बनी चीज़ें
 
 इस API पर चलने वाले प्रोजेक्ट **[Awesome Clips Kitty](https://github.com/ColinGPT9/awesome-clips-kitty)**
-में सूचीबद्ध हैं, जो Clips Kitty से बनी पाइपलाइन, प्लगइन, इंटीग्रेशन, ऐप और टूल्स की सूची है।
+में सूचीबद्ध हैं, जो Vertico से बनी पाइपलाइन, प्लगइन, इंटीग्रेशन, ऐप और टूल्स की सूची है।
 पहला है [Clips Kitty OBS Plugin](https://github.com/ColinGPT9/clips-kitty-obs-plugin), एक OBS
-Studio dock जो आपकी स्ट्रीम ख़त्म होने के बाद उसे Clips Kitty को सौंप देता है। आपने भी कुछ
+Studio dock जो आपकी स्ट्रीम ख़त्म होने के बाद उसे Vertico को सौंप देता है। आपने भी कुछ
 बनाया है? उसे एक pull request से जोड़ें ([कैसे](https://github.com/ColinGPT9/awesome-clips-kitty/blob/main/CONTRIBUTING.md)),
-और अपनी रिपॉज़िटरी को `clips-kitty` टॉपिक दें।
+और अपनी रिपॉज़िटरी को `vertico` टॉपिक दें।
 
 <a id="architecture"></a>
 
@@ -922,7 +915,7 @@ Studio dock जो आपकी स्ट्रीम ख़त्म होन�
 योगदान का स्वागत है। डेवलपमेंट सेटअप और pull request से उम्मीदों के लिए
 **[CONTRIBUTING.md](../../CONTRIBUTING.md)** देखें, और किसी सुरक्षा कमज़ोरी की रिपोर्ट के लिए
 **[SECURITY.md](../../SECURITY.md)**। अगर आप कहीं से शुरुआत करना चाहते हैं, तो
-[`good-first-issue`](https://github.com/ColinGPT9/clips-studio/labels/good-first-issue) लेबल
+[`good-first-issue`](https://github.com/abdulrehman705/vertico/labels/good-first-issue) लेबल
 वाले issues छोटे और साफ़ दायरे वाले हैं।
 
 वेबसाइट [site/](../../site/) में है और GitHub Pages और एक Hugging Face Space पर पब्लिश होती
@@ -938,12 +931,12 @@ Studio dock जो आपकी स्ट्रीम ख़त्म होन�
   से लेकर सर्टिफ़िकेशन तक
 - **[packaging/winget/](../../packaging/winget/)**: winget manifests, जो ऊपर वाले इंस्टॉलर की
   ओर इशारा करते हैं
-- **[whop-app/](../../whop-app/)**: Whop ऐप, जो Clips Kitty को क्लिपिंग कम्युनिटी के सदस्यों
+- **[whop-app/](../../whop-app/)**: Whop ऐप, जो Vertico को क्लिपिंग कम्युनिटी के सदस्यों
   के सामने लाता है। सिर्फ़ मार्केटिंग पेज: यह न वीडियो प्रोसेस करता है, न कुछ स्टोर करता है,
   और न डेस्कटॉप ऐप से बात करता है
 - **[docs/DOCKER.md](../../docs/DOCKER.md)**: Python, FFmpeg और PyTorch ख़ुद इंस्टॉल किए बिना
   इंजन चलाना
-- **[PRIVACY](https://colingpt9.github.io/clips-studio/privacy.html)**: ऐप क्या स्टोर करता है
+- **[PRIVACY](https://abdulrehman705.github.io/vertico/privacy.html)**: ऐप क्या स्टोर करता है
   और क्या आपकी मशीन से बाहर जा सकता है (छोटा जवाब: कुछ नहीं, जब तक आप बग रिपोर्ट न भेजें)
 
 <a id="changelog-known-issues-roadmap"></a>
@@ -956,10 +949,6 @@ Studio dock जो आपकी स्ट्रीम ख़त्म होन�
 - **[ROADMAP.md](../../ROADMAP.md)**: क्या शिप हो चुका है, आगे क्या है, और लंबे समय की दिशा।
 
 **अपडेट के लिए फ़ॉलो करें:**
-[![X (Twitter): @ClipsKitty2](https://img.shields.io/badge/X%20(Twitter)-%40ClipsKitty2-000000?logo=x&logoColor=white)](https://x.com/ClipsKitty2)
-[![Instagram: @ClipsKitty2](https://img.shields.io/badge/Instagram-%40ClipsKitty2-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/clipskitty2/)
-[![YouTube: @ClipsKitty2](https://img.shields.io/badge/YouTube-%40ClipsKitty2-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@ClipsKitty2)
-[![TikTok: @ClipsKitty2](https://img.shields.io/badge/TikTok-%40ClipsKitty2-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@clipskitty2)
 
 <a id="roadmap-detail"></a>
 
@@ -1002,11 +991,11 @@ Basketball में गेंद, हूप और खिलाड़ियो�
 बदलाव के CC BY 4.0 के तहत इस्तेमाल होता है। इसे खुले तौर पर
 प्रकाशित करने के लिए धन्यवाद। बाकी हर शामिल घटक और उसका लाइसेंस [NOTICE](../../NOTICE) में है।
 
-तीन हिस्से अलग लाइसेंस में हैं, ताकि Clips Kitty पर कुछ बनाना आसान बना रहे:
+तीन हिस्से अलग लाइसेंस में हैं, ताकि Vertico पर कुछ बनाना आसान बना रहे:
 
 | हिस्सा | लाइसेंस |
 |---|---|
-| Clips Kitty (ऐप, उसका इंजन, यह रिपॉज़िटरी) | AGPL-3.0-or-later |
+| Vertico (ऐप, उसका इंजन, यह रिपॉज़िटरी) | AGPL-3.0-or-later |
 | प्लगइन SDK, [`sdk/python/`](../../sdk/python/) | MIT ([sdk/python/LICENSE](../../sdk/python/LICENSE)) |
 | उदाहरण प्लगइन, [`examples/pipelines/scene-cut-highlights/`](../../examples/pipelines/scene-cut-highlights/) और [`examples/pipelines/keyword-rater/`](../../examples/pipelines/keyword-rater/) | MIT |
 | Awesome Clips Kitty सूची की वह कॉपी जो ऐप के साथ आती है, `plugins/catalog_index.json` (यह सूची [अपनी अलग रिपॉज़िटरी](https://github.com/ColinGPT9/awesome-clips-kitty) है) | CC0-1.0 |
@@ -1030,12 +1019,12 @@ Marketplace हर लिस्टिंग पर उसे दिखाता 
 
 ## स्टार इतिहास
 
-Clips Kitty को स्टार देने, शेयर करने, बग बताने और अनुवाद करने वाले सभी लोगों का धन्यवाद।
+Vertico को स्टार देने, शेयर करने, बग बताने और अनुवाद करने वाले सभी लोगों का धन्यवाद।
 
-<a href="https://www.star-history.com/#ColinGPT9/clips-studio&amp;Date">
+<a href="https://www.star-history.com/#abdulrehman705/vertico&amp;Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ColinGPT9/clips-studio&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ColinGPT9/clips-studio&amp;type=date&amp;legend=top-left" />
-    <img alt="Clips Kitty का GitHub स्टार इतिहास" src="https://api.star-history.com/chart?repos=ColinGPT9/clips-studio&amp;type=date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=abdulrehman705/vertico&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=abdulrehman705/vertico&amp;type=date&amp;legend=top-left" />
+    <img alt="Vertico का GitHub स्टार इतिहास" src="https://api.star-history.com/chart?repos=abdulrehman705/vertico&amp;type=date" />
   </picture>
 </a>

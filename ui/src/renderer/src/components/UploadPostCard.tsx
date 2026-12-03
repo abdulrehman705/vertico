@@ -5,7 +5,7 @@ import { PLATFORMS, type UploadPostStatus } from '../lib/uploadpost'
 
 /** Settings for publishing to several platforms through Upload-Post.
  *
- *  Bring your own key. Clips Kitty never pays for anyone's Upload-Post usage,
+ *  Bring your own key. Vertico never pays for anyone's Upload-Post usage,
  *  holds no shared key and proxies nothing: the user's own account, their own
  *  connected socials, their own allowance. With no key entered this card is
  *  the only Upload-Post surface in the app — the editor shows nothing, the
@@ -275,12 +275,12 @@ export default function UploadPostCard(): JSX.Element {
 
       {status.enabled && (
         <>
-          {/* Honest about what leaves the machine. Everything else in Clips
-              Kitty runs locally; this one step does not, and saying so here
+          {/* Honest about what leaves the machine. Everything else in 
+              Vertico runs locally; this one step does not, and saying so here
               is better than someone discovering it afterwards. */}
           <p className="text-[11px] text-muted border-l-2 border-line pl-2">
             {t(
-              'Publishing this way sends the clip and its details to Upload-Post, which delivers them to the platforms you pick. Everything else in Clips Kitty still runs on your PC.'
+              'Publishing this way sends the clip and its details to Upload-Post, which delivers them to the platforms you pick. Everything else in Vertico still runs on your PC.'
             )}
           </p>
 
@@ -483,7 +483,7 @@ export default function UploadPostCard(): JSX.Element {
               {affiliate && (
                 <p className="text-[11px] text-muted">
                   {t(
-                    'Affiliate link - Clips Kitty may earn a commission if you sign up through it, at no extra cost to you.'
+                    'Affiliate link - Vertico may earn a commission if you sign up through it, at no extra cost to you.'
                   )}
                 </p>
               )}

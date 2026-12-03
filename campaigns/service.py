@@ -1,4 +1,4 @@
-"""Discord for Clips Kitty: the settings, the stored secrets, the sign-in and
+"""Discord for Vertico: the settings, the stored secrets, the sign-in and
 the webhook destinations, with no FastAPI in sight (server/discord_api.py is
 the routes over this), so CI's main job tests every rule here.
 
@@ -37,7 +37,7 @@ GUILDS_CACHE_SECONDS = 10 * 60
 #: The access token is refreshed once it has less than this left.
 REFRESH_WITHIN_SECONDS = 24 * 3600
 
-NOT_CONFIGURED = "Discord sign-in isn't set up in this version of Clips Kitty."
+NOT_CONFIGURED = "Discord sign-in isn't set up in this version of Vertico."
 LABEL_MAX = 100
 
 #: Held while the sign-in's tokens are refreshed, replaced or wiped. Routes
@@ -66,7 +66,7 @@ def save_settings(db, patch: dict) -> dict:
 
 def client_id(db) -> tuple[str, str]:
     """(the application id in use, where it came from): the Advanced
-    override, the one Clips Kitty ships with, or none."""
+    override, the one Vertico ships with, or none."""
     override = str(load_settings(db).get("client_id") or "").strip()
     if override:
         return override, "override"
@@ -287,8 +287,8 @@ class SignIn:
     destination_id: int = 0
 
 
-EXPIRED_STATE = "This sign-in has expired or was already used. Start it again from Clips Kitty."
-NO_WEBHOOK = ("Discord didn't hand back a webhook. Paste the channel's webhook link in Clips Kitty instead: "
+EXPIRED_STATE = "This sign-in has expired or was already used. Start it again from Vertico."
+NO_WEBHOOK = ("Discord didn't hand back a webhook. Paste the channel's webhook link in Vertico instead: "
               "Server Settings → Integrations → Webhooks → Copy Webhook URL.")
 
 
@@ -300,8 +300,8 @@ def finish_sign_in(db, data_dir, http, pending: discord_oauth.PendingSignIns, *,
         return SignIn(False, "", EXPIRED_STATE)
     if error or not code:
         if error == "access_denied":
-            return SignIn(False, "failed", "You didn't approve Clips Kitty in Discord, so nothing changed.")
-        return SignIn(False, "failed", "Discord didn't finish signing you in. Start it again from Clips Kitty.")
+            return SignIn(False, "failed", "You didn't approve Vertico in Discord, so nothing changed.")
+        return SignIn(False, "failed", "Discord didn't finish signing you in. Start it again from Vertico.")
     cid, _source = client_id(db)
     if not cid:
         return SignIn(False, "failed", NOT_CONFIGURED)
@@ -323,7 +323,7 @@ def finish_sign_in(db, data_dir, http, pending: discord_oauth.PendingSignIns, *,
                            "connected_at": utc_text(posts.as_utc(now)), "guilds": [], "guilds_at": 0})
     name = user.get("global_name") or user.get("username") or "your account"
     return SignIn(True, "connected", f"Connected to Discord as {name}. You can close this tab and go back "
-                                     "to Clips Kitty.")
+                                     "to Vertico.")
 
 
 def _webhook_from(db, data_dir, http, cid: str, tokens: dict, entry) -> SignIn:
@@ -346,8 +346,8 @@ def _webhook_from(db, data_dir, http, cid: str, tokens: dict, entry) -> SignIn:
         save_webhook(data_dir, dest_id, webhook_id, token)
     except Exception:
         db.delete_destination(dest_id)
-        return SignIn(False, "failed", "Clips Kitty couldn't store the webhook on this PC. Try again.")
-    return SignIn(True, "destination_added", "Added the webhook to Clips Kitty. You can close this tab and go back.",
+        return SignIn(False, "failed", "Vertico couldn't store the webhook on this PC. Try again.")
+    return SignIn(True, "destination_added", "Added the webhook to Vertico. You can close this tab and go back.",
                   dest_id)
 
 

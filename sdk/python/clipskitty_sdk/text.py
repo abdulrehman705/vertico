@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 ColinGPT9. The Clips Kitty SDK; see sdk/python/LICENSE.
+# Copyright (c) 2026 ColinGPT9. The Vertico SDK; see sdk/python/LICENSE.
 """Words in what is said: a words setting, matching whole words, and when in
 the video a word is said.
 
@@ -107,7 +107,7 @@ def _seconds(value) -> float | None:
 def said(job, words) -> list[tuple[float, float, str]]:
     """Each time one of `words` is said in the job's transcript: (start,
     end, word), in time order. The times are the word's own when the
-    transcript gives each word a time (Clips Kitty's usually do),
+    transcript gives each word a time (Vertico's usually do),
     else the segment's that says it."""
     wanted = [(word, _pattern(word), [_EDGES.sub("", t) for t in normalise(word).split()]) for word in _words(words)]
     out = []
