@@ -173,7 +173,7 @@ export default function App(): JSX.Element {
           />
           <div className="min-w-0">
             <h1 className="text-lg font-bold leading-tight tracking-tight">
-              Clips <span className="text-accent">Kitty</span>
+              Vertico
             </h1>
             <p className="text-xs text-muted mt-px">{t('local-first AI clipping')}</p>
           </div>
