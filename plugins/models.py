@@ -339,7 +339,7 @@ def get_json(url: str, *, timeout: float = 20.0):
     local = parts.scheme == "http" and parts.hostname in ("localhost", "127.0.0.1", "::1")
     if parts.scheme != "https" and not local:
         raise ModelError(f"refused to fetch {url}: https only")
-    req = urllib.request.Request(url, headers={"User-Agent": "ClipsKitty", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Vertico", "Accept": "application/json"})
     with _opener(local).open(req, timeout=timeout) as resp:
         return json.loads(resp.read(20 * 1024 * 1024).decode("utf-8"))
 
@@ -348,7 +348,7 @@ def fetch_https(url: str, dest: Path) -> None:
     """Download `url` to `dest` over https (the default fetcher)."""
     if urllib.parse.urlsplit(url).scheme != "https":
         raise ModelError(f"refused to download {url}: https only")
-    req = urllib.request.Request(url, headers={"User-Agent": "ClipsKitty"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Vertico"})
     with _opener().open(req, timeout=60) as resp, open(dest, "wb") as out:
         while True:
             chunk = resp.read(CHUNK)

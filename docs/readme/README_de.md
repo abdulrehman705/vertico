@@ -586,7 +586,7 @@ Video angenommen hat, ist die Arbeit von Vertico erledigt.
 Vertico liefert keinen gemeinsamen Schlüssel mit, und das ist nicht nur Vorsicht. Googles
 Upload-Kontingent gilt **pro Cloud-Projekt**: Ein gemeinsamer Schlüssel würde bedeuten, dass sich alle Nutzer
 weltweit dieselben 100 Uploads pro Tag teilen. Dein eigenes Projekt gibt dir dein eigenes
-Kontingent, und deine Zugangsdaten verlassen deinen Rechner nie. Es gibt keinen Clips-Kitty-Server
+Kontingent, und deine Zugangsdaten verlassen deinen Rechner nie. Es gibt keinen Vertico-Server
 dazwischen.
 
 Die Einrichtung ist kostenlos und dauert etwa zehn Minuten; der Assistent in den Einstellungen führt dich durch:

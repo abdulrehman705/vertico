@@ -559,7 +559,7 @@ def download(url: str, path: Path, *, limit: int = MAX_BYTES) -> None:
 
     if not url.startswith("https://"):
         raise SourceError("Vertico downloads only from secure (https://) addresses, and this one isn't.")
-    request = urllib.request.Request(url, headers={"User-Agent": "Clips-Kitty-plugin-manager"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Vertico-plugin-manager"})
     total = 0
     try:
         with urllib.request.urlopen(request, timeout=60) as response, open(path, "wb") as out:
