@@ -8,6 +8,10 @@ declare module '*.png' {
   const src: string
   export default src
 }
+declare module '*.svg' {
+  const src: string
+  export default src
+}
 
 /** What the main process reports about updates. */
 interface UpdateState {

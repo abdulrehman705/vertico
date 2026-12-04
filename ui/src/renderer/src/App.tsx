@@ -20,7 +20,7 @@ import { useEvents } from './lib/useEvents'
 import { useQueueNotifications } from './lib/queueNotifications'
 import { ApprovalCards, ClipUpdatesProvider } from './components/ApprovalCard'
 import { OPEN_MARKETPLACE, checkOnlineListAtStart } from './lib/plugins'
-import mascot from './assets/mascot.png'
+import logo from './assets/logo.svg'
 
 type Page = 'dashboard' | 'queue' | 'watch' | 'studio' | 'creators' | 'marketplace' | 'models' | 'settings'
 
@@ -159,13 +159,13 @@ export default function App(): JSX.Element {
     <ClipUpdatesProvider><div className="flex h-screen" key={locale}>
       <ApprovalCards onOpen={videoId => { setStudioTarget({videoId}); setPage('studio') }} />
       <aside className="w-56 shrink-0 bg-surface border-r border-line flex flex-col">
-        {/* Same lockup as the website header: Clippy, then the name and
-            tagline stacked beside him. `min-w-0` on the text column so a
-            longer translated tagline wraps instead of pushing Clippy out of
+        {/* Same lockup as the website header: the logo, then the name and
+            tagline stacked beside it. `min-w-0` on the text column so a
+            longer translated tagline wraps instead of pushing the logo out of
             the sidebar — several of the 19 locales are wordier than English. */}
         <div className="px-5 py-5 flex items-center gap-2.5">
           <img
-            src={mascot}
+            src={logo}
             alt=""
             width={34}
             height={34}
