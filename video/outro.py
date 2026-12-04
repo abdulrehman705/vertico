@@ -64,14 +64,13 @@ DURATION = 2.9                 # seconds
 # WORSE (1.06 against 1.31); this clears him at 1.39 and still reads orange.
 ORANGE = (252, 176, 104)
 
-# The app's own lockup, from ui/src/renderer/src/App.tsx, which renders
-# `Clips <span className="text-accent">Kitty</span>`. Both colours are
-# near-invisible on orange alone (1.8:1 and 1.2:1), so rather than substitute
-# darker ones -- which stops it being the logo -- it keeps its real colours
-# and takes a navy outline. Every shape in the mascot is already a flat fill
-# inside navy, so an outlined wordmark is the same construction.
-CLIPS = art.CREAM              # --color-ink
-KITTY = art.SKY                # --color-accent
+# The app's own lockup, from ui/src/renderer/src/App.tsx, which sets
+# `Vertico` in the ink colour. That colour is near-invisible on orange alone
+# (1.8:1), so rather than substitute a darker one -- which stops it being the
+# logo -- it keeps its real colour and takes a navy outline. Every shape in the
+# mascot is already a flat fill inside navy, so an outlined wordmark is the
+# same construction.
+WORD_FILL = art.CREAM          # --color-ink
 STROKE = art.NAVY_DEEP         # --color-base
 INK_SOFT = art.NAVY            # supporting lines
 
@@ -765,8 +764,7 @@ def _text(img, L, t):
            font=L.f_kick, fill=(*INK_SOFT, a))
     y += L.kh + L.gap_kick
 
-    # Two-tone, the way the app's sidebar sets it, drawn as two runs positioned
-    # by the advance width of "Clips " so the pair keeps its kerning. The
+    # One run, in the ink colour the app's sidebar sets the name in. The
     # settle scales about the wordmark's ink centre, so the line beneath it
     # does not shuffle while it lands.
     fw = L.word_font(max(8, int(L.f_word_pt * (0.88 + 0.12 * _ease_out_back(p)))))
@@ -774,10 +772,8 @@ def _text(img, L, t):
     wb = L.ink(WORDMARK, fw, sw)
     wx = L.text_x(wb[2] - wb[0]) - wb[0]
     wy = y + L.wh / 2 - (wb[3] - wb[1]) / 2 - wb[1]
-    for run, fill in ((WORDMARK.split()[0], CLIPS), (WORDMARK.split()[1], KITTY)):
-        dx = 0 if fill is CLIPS else d.textlength(WORDMARK.split()[0] + " ", font=fw)
-        d.text((wx + dx, wy), run, font=fw, fill=(*fill, a),
-               stroke_width=sw, stroke_fill=(*STROKE, a))
+    d.text((wx, wy), WORDMARK, font=fw, fill=(*WORD_FILL, a),
+           stroke_width=sw, stroke_fill=(*STROKE, a))
     y += L.wh + L.gap_tag
 
     q = _seg(t, TEXT_IN + 0.20, TEXT_IN + 0.45)

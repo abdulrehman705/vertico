@@ -235,5 +235,5 @@ def test_the_transport_sends_its_user_agent_and_timeouts(monkeypatch):
     monkeypatch.setattr(requests, "request", fake_request)
     discord_http.Http().request("GET", "https://discord.com/api/v10/users/@me", headers={"Authorization": "Bearer x"})
     assert seen["timeout"] == (5, 15)
-    assert seen["headers"]["User-Agent"].startswith("ClipsKitty")
+    assert seen["headers"]["User-Agent"].startswith("Vertico")
     assert seen["headers"]["Authorization"] == "Bearer x"

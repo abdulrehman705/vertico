@@ -81,7 +81,7 @@ def count_url(template, listing_id) -> str | None:
 
 
 def _get(url: str) -> None:
-    request = urllib.request.Request(url, headers={"User-Agent": "Clips-Kitty"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Vertico"})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             response.read(64 * 1024)
